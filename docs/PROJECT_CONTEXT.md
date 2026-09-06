@@ -17,16 +17,21 @@ When a user opens a new browser tab, rather than seeing a generic search page or
 
 ---
 
-## 3. Current Project State (Phase 1: Architecture & Specification)
+## 3. Current Project State (Phase 2: Foundation Scaffolding Complete)
 - **Phase 0 (Initialization):** Completed. Git repository isolated, master rules (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) and persistent project memory established.
 - **Phase 1 (Specification):** Completed. Full functional specification, user journey, strict MVP boundary, data schemas, theme engine design, extension lifecycle, and design tokens fully defined.
-- **Implementation Status:** Architecture and specifications documented. Ready to begin Phase 2 scaffolding (toolchain & core foundation) upon user sign-off.
+- **Phase 2 (Extension Foundation & Toolchain Scaffolding):** Completed.
+  - Manifest V3 configuration (`public/manifest.json`) targeting `newtab` override with only `"storage"` permission.
+  - Build pipeline verified with Vite 6 + React 19 + TypeScript (strict) + Tailwind CSS v4.
+  - Dual-mode storage service (`IStorageService`) with `ChromeStorageAdapter` and `LocalStorageAdapter`.
+  - Design token foundation with OKLCH CSS variables, dark baseline, and glassmorphism utility classes.
+  - ErrorBoundary and dynamic ThemeProvider operational.
+  - Test suite (Vitest) and type checker passing with 0 errors.
+- **Implementation Status:** Foundational shell verified. Ready for Phase 3 (Persona Registry & Dynamic Theme Engine) upon user approval.
 
 ---
 
-## 4. Repository Structure & Feature Organization
-The codebase follows a **feature-oriented architecture** to maintain strict modularity, high cohesion, and ease of maintenance across multiple AI agents:
-
+## 4. Current Repository File Structure
 ```
 persona/
 ├── .git/
@@ -42,34 +47,44 @@ persona/
 │   ├── ROADMAP.md             # Phased execution plan & milestones
 │   ├── DECISIONS.md           # Architecture Decision Records (ADRs)
 │   └── CHANGELOG.md           # Chronological log of changes
-├── public/                    # Static extension assets & manifest.json
-│   ├── icons/                 # Extension toolbar and store icons
+├── public/                    # Extension static assets
+│   ├── icons/                 # Extension PNG icons (16px, 48px, 128px)
 │   └── manifest.json          # Chrome Extension Manifest V3
-├── src/                       # Application source code
-│   ├── core/                  # Cross-cutting foundational infrastructure
-│   │   ├── storage/           # Chrome storage wrapper & local fallback
-│   │   ├── types/             # Shared TypeScript models & schemas
-│   │   ├── constants/         # Default configurations & settings
-│   │   └── utils/             # Formatters, sound utilities, date helpers
-│   ├── features/              # Feature-oriented domain modules
-│   │   ├── persona/           # Persona registry, switcher modal, persona context
-│   │   ├── theme/             # OKLCH token manager, dynamic ThemeProvider
-│   │   ├── dashboard/         # Clock, contextual greeting, search bar, quote banner
-│   │   ├── quicklinks/        # Quick links dock, add/edit modal, favicon helper
-│   │   ├── missions/          # Daily quest board, mission item, priority tags
-│   │   ├── progression/       # XP engine, level calculation, streak tracker, HUD
-│   │   └── settings/          # Settings slide-over drawer, JSON export/import
-│   ├── newtab/                # Main entrypoint HTML, React root, layout shell
-│   └── styles/                # Tailwind CSS v4 entrypoint, base design tokens
-├── package.json
-├── tsconfig.json
-└── vite.config.ts
+├── src/
+│   ├── core/                  # Foundational cross-cutting infrastructure
+│   │   ├── constants/         # App storage keys, default state (defaults.ts)
+│   │   ├── storage/           # Dual-mode IStorageService (storageService.ts)
+│   │   ├── types/             # TypeScript interfaces (storage, persona, mission, progression)
+│   │   └── utils/             # Platform detection, safe JSON parsing, validation
+│   ├── features/              # Domain-specific feature modules
+│   │   └── theme/             # Dynamic ThemeProvider & OKLCH token manager
+│   ├── newtab/                # New Tab application entrypoint
+│   │   ├── App.tsx            # Foundation verification shell
+│   │   ├── ErrorBoundary.tsx  # Graceful UI error boundary
+│   │   └── main.tsx           # React 19 root mount
+│   └── styles/                # Tailwind CSS v4 and OKLCH CSS variables (index.css)
+├── tests/                     # Unit test suites (Vitest)
+│   ├── platform.test.ts
+│   ├── storage.test.ts
+│   └── validation.test.ts
+├── dist/                      # Production extension build (loadable into Chrome)
+│   ├── assets/                # Minified and bundled JS/CSS
+│   ├── icons/                 # Extension icons
+│   ├── index.html             # New Tab entrypoint
+│   └── manifest.json          # Manifest V3
+├── eslint.config.js           # ESLint flat configuration
+├── index.html                 # Root development HTML template
+├── package.json               # Dependencies and scripts
+├── postcss.config.mjs         # Isolated PostCSS boundary
+├── tsconfig.json              # Strict TypeScript configuration
+└── vite.config.ts             # Vite 6 configuration with Tailwind v4 and relative paths
 ```
 
 ---
 
-## 5. Multi-AI Collaboration & Development Protocol
-1. **Source of Truth:** Never rely on conversation memory alone; inspect the repository and `/docs/` at the start of every session.
-2. **Phase Boundary:** Do not skip ahead or implement unapproved features. Build incrementally following `docs/ROADMAP.md`.
-3. **No Bloat:** Keep dependencies minimal. Every package must be justified against the <80ms cold start performance budget.
-4. **Local-First Privacy:** All user data remains strictly local in `chrome.storage.local`. Zero remote telemetry.
+## 5. Development Commands
+- `npm run dev` — Launch Vite local development server with HMR
+- `npm run build` — Typecheck and build production extension bundle to `dist/`
+- `npm run typecheck` — Run TypeScript compiler check (`tsc --noEmit`)
+- `npm run lint` — Run ESLint check
+- `npm test` — Run Vitest unit test suite

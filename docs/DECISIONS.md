@@ -17,7 +17,7 @@
 - **Context:** While Next.js is a premier full-stack framework, a Chrome New Tab extension must render in under 80 milliseconds from local disk without network calls or server hydration.
 - **Decision:** Adopt **Vite 6** with **React 19**, **TypeScript** (strict mode), and **Tailwind CSS v4**.
 - **Consequences:**
-  - *Pros:* Sub-second builds, instant development HMR, static single-page bundle without hydration lag, full MV3 CSP compatibility, tiny footprint (< 350KB).
+  - *Pros:* Sub-second builds, instant development HMR, static single-page bundle without hydration lag, full MV3 CSP compatibility, tiny footprint (< 250KB uncompressed).
   - *Cons:* No built-in SSR (unnecessary for a client-side extension).
 
 ---
@@ -109,3 +109,13 @@
 - **Consequences:**
   - *Pros:* Clean mathematics, low cognitive overhead, predictable milestones (Lvl 1: 0 XP, Lvl 2: 100 XP, Lvl 3: 400 XP, Lvl 4: 900 XP, Lvl 5: 1,600 XP).
   - *Cons:* Linear XP gains make higher levels noticeably harder without streak multipliers.
+
+---
+
+## ADR-012: Isolated PostCSS Boundary for Build Stability
+- **Status:** Accepted
+- **Context:** When Vite builds in nested user directories on Windows, it walks up the directory tree looking for `postcss.config.*`. If a parent folder contains an external configuration (e.g. referencing uninstalled plugins), Vite crashes during asset compilation.
+- **Decision:** Explicitly define an empty local `postcss.config.mjs` and configure `css.postcss: {}` in `vite.config.ts` to isolate the project build boundary.
+- **Consequences:**
+  - *Pros:* 100% hermetic build environment immune to parent directory configuration leaks.
+  - *Cons:* Requires maintaining explicit config isolation.

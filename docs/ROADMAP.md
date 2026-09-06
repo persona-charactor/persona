@@ -5,10 +5,10 @@
 ## Roadmap Overview & Phases
 
 ```
-[Phase 0: Initialization] ──▶ [Phase 1: Architecture & Specification] ──▶ [Phase 2: Foundation Scaffolding]
-                                                                                      │
-                                                                                      ▼
-[Phase 4: Dashboard Core] ◀── [Phase 3: Persona & Theme Engine] ◀─────────────────────┘
+[Phase 0: Initialization] ──▶ [Phase 1: Architecture & Specs] ──▶ [Phase 2: Foundation & Scaffolding]
+                                                                                │
+                                                                                ▼
+[Phase 4: Dashboard Core] ◀── [Phase 3: Persona & Theme Engine] ◀───────────────┘
          │
          ▼
 [Phase 5: Mission & Progression RPG] ──▶ [Phase 6: Settings & Polish] ──▶ [Phase 7: Store Release]
@@ -39,21 +39,30 @@
 
 ---
 
-## Phase 2: Core Foundation & Toolchain Scaffolding (Proposed Next)
-- [ ] Initialize project configuration files: `package.json`, `tsconfig.json`, `vite.config.ts`.
-- [ ] Install lean production dependencies: `react`, `react-dom`, `lucide-react`, `tailwindcss@4`, `@tailwindcss/vite`.
-- [ ] Implement Chrome Extension Manifest V3 configuration (`public/manifest.json`).
-- [ ] Implement typed dual-mode storage service (`src/core/storage/storageService.ts`).
-- [ ] Implement base TypeScript domain models (`src/core/types/`).
-- [ ] Verify clean builds (`npm run build`), dev server (`npm run dev`), and type checking (`npm run typecheck`).
+## Phase 2: Core Extension Foundation & Scaffolding (Completed)
+- [x] Initialize project configuration files: `package.json`, `tsconfig.json`, `vite.config.ts`.
+- [x] Install lean production dependencies: `react 19`, `react-dom 19`, `lucide-react`, `tailwindcss@4`, `@tailwindcss/vite`.
+- [x] Implement Chrome Extension Manifest V3 configuration (`public/manifest.json`).
+- [x] Implement typed dual-mode storage service (`src/core/storage/storageService.ts`).
+- [x] Implement base TypeScript domain models (`src/core/types/`).
+- [x] Create design token baseline, CSS custom variables, and ErrorBoundary.
+- [x] Create foundation verification shell (`src/newtab/App.tsx`).
+- [x] Set up Vitest test suite with 11 passing tests.
+- [x] Verify clean builds (`npm run build`), type checking (`npm run typecheck`), and linting (`npm run lint`).
+- [x] Record ADR-012 (Isolated PostCSS Boundary).
 
 ---
 
-## Phase 3: Persona Registry & Dynamic Theme Engine
-- [ ] Author initial 4 built-in archetype definitions (The Vigilante, The Stoic, The Strategist, The Ronin).
-- [ ] Build dynamic `ThemeProvider` applying OKLCH CSS variables to the document root.
-- [ ] Implement `PersonaContext` and `usePersona` hook for active persona state.
-- [ ] Build Persona Switcher modal previewing visual atmosphere and core philosophies.
+## Phase 3: Persona Registry & Dynamic Theme Engine (Proposed Next)
+- [ ] Implement full definition registry for the 4 built-in archetypes:
+  1. **The Vigilante** (Tactical nocturnal focus, obsidian, amber HUD)
+  2. **The Stoic** (Emotional clarity, roman basalt, marble stone, bronze accent)
+  3. **The Strategist** (Cold calculation, foresight, midnight navy, gold accent)
+  4. **The Ronin** (Solitary mastery, sumi-e ink, vermilion accent)
+- [ ] Implement `PersonaContext` and `usePersona` hook for reactive persona selection and persistence.
+- [ ] Connect `PersonaContext` to `IStorageService` to persist active persona across browser tabs.
+- [ ] Build Persona Switcher modal previewing visual swatches, taglines, and philosophies.
+- [ ] Implement smooth OKLCH theme transition without layout jumps.
 
 ---
 

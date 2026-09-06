@@ -5,6 +5,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.3.0] - 2026-09-06 — Extension Foundation & Scaffolding (Phase 2)
+
+### Added
+- **Core Toolchain & Pipeline:**
+  - Configured `package.json`, `tsconfig.json` (strict mode), and `vite.config.ts`.
+  - Installed `react 19`, `react-dom 19`, `lucide-react`, `tailwindcss@4`, `@tailwindcss/vite`, and `vitest`.
+  - Added hermetic build boundary via `postcss.config.mjs` and `css.postcss: {}` ([ADR-012](./DECISIONS.md#adr-012-isolated-postcss-boundary-for-build-stability)).
+- **Chrome Extension Manifest V3:**
+  - Created `public/manifest.json` overriding `chrome_url_overrides.newtab`.
+  - Configured strictly minimal permissions (`"storage"` only) and CSP (`script-src 'self'`).
+  - Generated valid extension icons (16px, 48px, 128px) via `scripts/generate-icons.mjs`.
+- **Storage Abstraction Service:**
+  - Implemented `IStorageService` with `ChromeStorageAdapter` (using `chrome.storage.local`) and `LocalStorageAdapter` (using `window.localStorage` with in-memory fallback).
+  - Implemented safe parsing and data validation normalizer (`src/core/utils/validation.ts`).
+  - Implemented platform detection utility (`src/core/utils/platform.ts`).
+- **Design Tokens & Theme Foundation:**
+  - Defined OKLCH CSS variables on `:root` in `src/styles/index.css`.
+  - Created base `ThemeProvider` with dynamic token application to `document.documentElement.style`.
+  - Created `ErrorBoundary` with graceful reload and error display.
+  - Implemented foundational verification shell (`src/newtab/App.tsx`).
+- **Automated Verification Suite:**
+  - Authored 11 unit tests across `platform.test.ts`, `storage.test.ts`, and `validation.test.ts` (100% passing).
+  - Confirmed production build: total bundle size ~234 KB uncompressed (~71 KB gzip), well within the 350 KB budget.
+
+---
+
 ## [0.2.0] - 2026-09-06 — Product Architecture & Specification (Phase 1)
 
 ### Added
@@ -16,7 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Storage Strategy:** Dual-mode abstraction layer (`IStorageService`) targeting `chrome.storage.local` with browser `localStorage` fallback.
 - **Design System Blueprint:** Detailed token scales for Spacing, Radius, Glassmorphism, Typography, Buttons, Cards, Search Pill, and Quest Board.
 - **Extension Architecture:** Zero-background-worker Manifest V3 configuration prioritizing instant startup (<80ms) and local privacy.
-- **Architecture Decision Records:** Added ADR-007 (Feature-Oriented Architecture), ADR-008 (Zero Background Worker in MVP), ADR-009 (Strict MVP Boundaries), ADR-010 (Decoupled Future AI Interface), and ADR-011 (Quadratic Leveling Formula).
+- **Architecture Decision Records:** Added ADR-007 through ADR-011.
 
 ---
 
@@ -28,10 +54,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Created master operational guide in [`/AGENTS.md`](../AGENTS.md).
   - Created platform-specific references in [`/CLAUDE.md`](../CLAUDE.md) and [`/GEMINI.md`](../GEMINI.md).
 - **Core Architecture & Philosophy Documentation:**
-  - [`docs/PROJECT_CONTEXT.md`](./PROJECT_CONTEXT.md): Repository state, environment overview (Node v22, npm 10), and target directory structure.
-  - [`docs/PRODUCT_VISION.md`](./PRODUCT_VISION.md): Defined the core identity loop (`PERSONA → ENVIRONMENT → MISSION → BEHAVIOR → PROGRESSION`), behavioral psychology foundations, archetypes, and long-term vision.
-  - [`docs/ARCHITECTURE.md`](./ARCHITECTURE.md): Technical architecture specification covering Chrome Extension MV3, Vite + React 19 + TypeScript + Tailwind CSS v4 stack, data models, and local-first storage.
-  - [`docs/DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md): "Apple Elegance meets Retro RPG" design framework, OKLCH color tokens, archetype atmospheric presets, typography hierarchy, and component blueprints.
-  - [`docs/ROADMAP.md`](./ROADMAP.md): Detailed 6-phase implementation roadmap from MVP to Chrome Web Store readiness and future horizons.
-  - [`docs/DECISIONS.md`](./DECISIONS.md): Initial Architecture Decision Records (ADRs 001 through 006).
-  - [`docs/CHANGELOG.md`](./CHANGELOG.md): Initialized project changelog.
+  - Created initial documentation suite (`PROJECT_CONTEXT.md`, `PRODUCT_VISION.md`, `ARCHITECTURE.md`, `DESIGN_SYSTEM.md`, `ROADMAP.md`, `DECISIONS.md`, `CHANGELOG.md`).
+  - Added ADR-001 through ADR-006.
