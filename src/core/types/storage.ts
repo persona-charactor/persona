@@ -10,7 +10,7 @@ export interface QuickLinkItem {
 }
 
 export interface AppSettings {
-  searchEngine: 'google' | 'duckduckgo' | 'brave' | 'bing';
+  searchEngine: 'google' | 'duckduckgo' | 'brave' | 'bing' | 'ecosia';
   clockFormat: '12h' | '24h';
   showSeconds: boolean;
   soundEffectsEnabled: boolean;

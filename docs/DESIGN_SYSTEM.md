@@ -61,19 +61,29 @@ Each persona delivers an immediate atmospheric shift via dynamic CSS tokens on `
 
 ---
 
-## 3. UI Component Blueprint: Persona Switcher
+## 3. UI Component Blueprint: Dashboard Components
 
-### 3.1 Persona Switcher Modal (`PersonaSwitcherModal.tsx`)
-- **Overlay:** Fixed backdrop scrim with `backdrop-filter: blur(16px)` and dark tint (`bg-black/60`).
-- **Container:** `max-w-5xl` centered glass window with 24px internal padding (`p-6 md:p-8`), rounded-3xl (`24px`), and dynamic accent box shadow.
-- **Header:** Title *"Choose Your Alter Ego"*, subtitle explanation, and circular `X` close button.
-- **Keyboard Shortcut:** `Escape` key closes the modal; clicking backdrop dismisses modal.
+### 3.1 Digital Clock & Typography Scale
+- **Display Size:** `text-6xl sm:text-7xl md:text-8xl` (64px to 96px).
+- **Weight:** Ultralight (`font-weight: 200`), tracking `-0.04em`.
+- **Text Shadow:** `0 4px 24px rgba(0, 0, 0, 0.4)` to maintain contrast against any dynamic background.
+- **Period Pill (12h):** Monospace 12px uppercase tag styled with muted secondary text.
 
-### 3.2 Persona Preview Card (`PersonaCard.tsx`)
-- **Container:** 1px hairline border, rounded-2xl (`16px`), glass surface.
-- **Active State:** Glowing accent ring, checkmark badge, and heightened drop shadow.
-- **Trait Meters:** Horizontal telemetry bars (height: 6px, rounded-full) displaying trait percentages (e.g., `Preparation: 95%`) with animated width transitions.
-- **CTA:** "Current Alter Ego" (when selected) or "Embody Mindset" (instant activation).
+### 3.2 Command Search Bar (`SearchBar.tsx`)
+- **Container:** Floating glass pill (`h-12 rounded-full px-4`).
+- **Focus State:** Scale `1.01`, box shadow `0 12px 32px -8px var(--accent-glow)`, border `var(--border-focus)`.
+- **Hotkey Indicator:** Subtle `<kbd>/</kbd>` pill inside the search bar.
+- **Engine Pill:** Clickable dropdown trigger with icon and label.
+
+### 3.3 Quick Links Dock (`QuickLinksDock.tsx`)
+- **Item Pill:** Rounded-xl (`12px`) with 16px favicon image and label.
+- **Hover Action:** Subtle scale `1.05`, border brightness elevation, revealing delete trigger (`×`).
+- **Add Trigger:** Dashed border glass pill (`+ Add`).
+
+### 3.4 Ambient Lighting Architecture
+- **Glow Radius:** Fixed `blur-[140px]` positioned centrally behind the clock stack.
+- **Opacity:** Controlled at `15%` to prevent washing out high-contrast text.
+- **Color:** Seamlessly binds to `var(--accent)`.
 
 ---
 

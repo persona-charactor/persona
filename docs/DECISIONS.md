@@ -17,7 +17,7 @@
 - **Context:** While Next.js is a premier full-stack framework, a Chrome New Tab extension must render in under 80 milliseconds from local disk without network calls or server hydration.
 - **Decision:** Adopt **Vite 6** with **React 19**, **TypeScript** (strict mode), and **Tailwind CSS v4**.
 - **Consequences:**
-  - *Pros:* Sub-second builds, instant development HMR, static single-page bundle without hydration lag, full MV3 CSP compatibility, tiny footprint (< 270KB uncompressed).
+  - *Pros:* Sub-second builds, instant development HMR, static single-page bundle without hydration lag, full MV3 CSP compatibility, tiny footprint (< 290KB uncompressed).
   - *Cons:* No built-in SSR (unnecessary for a client-side extension).
 
 ---
@@ -129,3 +129,13 @@
 - **Consequences:**
   - *Pros:* Tiny storage footprint (< 100 bytes for persona state), zero migration headaches when built-in archetype text updates, instant reactive multi-tab sync.
   - *Cons:* Custom user-created personas must be registered into the registry upon application boot before ID resolution.
+
+---
+
+## ADR-014: Isolated Clock Tick Lifecycle
+- **Status:** Accepted
+- **Context:** The digital clock updates once per second (1,000ms). If time state is held at the root dashboard level, the entire DOM tree (search input, quick links dock, principle card, background layer) re-evaluates every second, consuming CPU cycles and risking input latency.
+- **Decision:** Confine the 1-second interval to a self-contained hook `useClock` mounted exclusively inside the `<Clock />` and `<Greeting />` leaf components.
+- **Consequences:**
+  - *Pros:* Zero CPU jitter on typing in search, 0 redundant React renders for search and dock, optimal laptop battery conservation.
+  - *Cons:* Any other component requiring current seconds must mount its own timer or subscribe explicitly.

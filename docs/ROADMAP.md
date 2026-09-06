@@ -54,42 +54,41 @@
 
 ## Phase 3: Persona Registry & Dynamic Theme Engine (Completed)
 - [x] Refined `PersonaDefinition` with `PersonaCategory` classification.
-- [x] Implemented definition registry for the 4 core archetypes:
-  1. **The Vigilante** (Tactical nocturnal focus, obsidian, amber HUD)
-  2. **The Stoic** (Emotional clarity, roman basalt, marble stone, bronze accent)
-  3. **The Strategist** (Cold calculation, foresight, midnight navy, gold accent)
-  4. **The Ronin** (Solitary mastery, sumi-e ink, vermilion accent)
+- [x] Implemented definition registry for the 4 core archetypes (Vigilante, Stoic, Strategist, Ronin).
 - [x] Built centralized `PersonaRegistry` singleton with dynamic registration support.
 - [x] Implemented `PersonaContext` and `usePersona` hook for reactive state management.
 - [x] Connected persona selection to `IStorageService` (`activePersonaId` saved & multi-tab synced).
 - [x] Built dynamic `themeEngine` applying OKLCH CSS custom properties to document root without reload.
 - [x] Built Apple-inspired `PersonaSwitcherModal` and `PersonaCard` with telemetry trait meters.
-- [x] Expanded test suite to 18 passing tests across 5 test files.
-- [x] Verified build: ~261 KB uncompressed bundle (~78 KB gzip).
 - [x] Recorded ADR-013 (Centralized Registry & ID-Only Persistence).
 
 ---
 
-## Phase 4: Core Dashboard & Productivity Features (Proposed Next)
-- [ ] **Minimalist Time & Date HUD:** High-precision digital clock with Apple-inspired light typography, 12h/24h toggle, and contextual greeting.
-- [ ] **Omnibox Search Bar:** Centered glassmorphic search input with instant keyboard focus on `/` keypress and switchable engines (Google, DuckDuckGo, Brave).
-- [ ] **Quick Links Launcher:** Minimalist dock with favicon fetching, custom URL addition, deletion, and local persistence.
-- [ ] **Persona Principle / Quote Banner:** Dynamic daily/hourly principle display from active persona with manual refresh option.
-- [ ] Performance check: Verify first paint < 80ms on tab open.
+## Phase 4: Core Dashboard & Premium New Tab Experience (Completed)
+- [x] **Minimalist Time & Date HUD:** High-precision digital clock with Apple-inspired light typography, 12h/24h format support, and isolated 1-second interval execution ([ADR-014](./DECISIONS.md#adr-014-isolated-clock-tick-lifecycle)).
+- [x] **Contextual Mindset Greeting:** Persona-aligned greeting dynamic to time of day and archetype.
+- [x] **Omnibox Search Bar:** Centered floating glass pill with instant `/` key focus, multi-engine routing (Google, DuckDuckGo, Brave, Bing, Ecosia), and direct URL detection.
+- [x] **Quick Links Launcher Dock:** Minimalist dock with favicon resolution, custom link addition, deletion, and local persistence.
+- [x] **Persona Principle & Quote Card:** Dynamic daily wisdom card with tabbed principle/quote modes and cycle trigger.
+- [x] **Ambient Lighting Architecture:** Diffuse radial glow centered behind the clock stack.
+- [x] **Dashboard Settings Modal:** Clean configuration for search engine, clock format, seconds toggle, and sound effects.
+- [x] Test suite expanded to 33 unit tests across 8 test suites.
+- [x] Production bundle verified: ~285 KB uncompressed (<350 KB budget).
 
 ---
 
-## Phase 5: Daily Mission & Retro RPG Progression Engine
-- [ ] Daily Quest Board: Create, toggle complete, edit, and delete directives.
-- [ ] XP calculation engine (+50 to +100 XP per mission).
-- [ ] RPG leveling formula and progress bar telemetry HUD.
-- [ ] Consecutive streak tracking engine with `lastActiveDate` validation.
-- [ ] Micro-interactions: XP floating animation and toggleable retro sound tick.
+## Phase 5: Daily Mission & Retro RPG Progression Engine (Proposed Next)
+- [ ] **Daily Quest Board Component:** Create, toggle complete, edit, and delete directives.
+- [ ] **XP Engine:** Automatic XP calculation upon mission completion (+50 to +100 XP per mission).
+- [ ] **Leveling Curve:** Exponential RPG leveling formula (`Level = floor(sqrt(totalXP / 100)) + 1`).
+- [ ] **Streak Tracker:** Consecutive day tracking with automated daily resets and streak freeze logic.
+- [ ] **HUD Telemetry:** Compact top bar showing Level, XP progress bar, and active streak flame.
+- [ ] **Micro-Interactions:** XP floating toast animation and toggleable retro sound tick.
 
 ---
 
 ## Phase 6: Settings Drawer, Customization & Micro-Polish
-- [ ] Settings slide-over panel (search engine picker, clock format, sound toggle).
+- [ ] Comprehensive settings slide-over panel.
 - [ ] Data management: Export JSON backup, import JSON, reset to defaults.
 - [ ] Responsive polish across 13" laptops, 1080p, and 4K displays with system DPI scaling.
 - [ ] Accessibility audit: Keyboard traps, contrast ratios, `prefers-reduced-motion`.

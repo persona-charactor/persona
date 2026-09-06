@@ -17,19 +17,21 @@ When a user opens a new browser tab, rather than seeing a generic search page or
 
 ---
 
-## 3. Current Project State (Phase 3: Persona Registry & Theme Engine Complete)
+## 3. Current Project State (Phase 4: Core Dashboard Experience Complete)
 - **Phase 0 (Initialization):** Completed.
 - **Phase 1 (Specification):** Completed.
 - **Phase 2 (Extension Foundation & Toolchain Scaffolding):** Completed.
 - **Phase 3 (Persona Registry & Dynamic Theme Engine):** Completed.
-  - Reusable `PersonaDefinition` model with `PersonaCategory` classification (`ORIGINAL_ARCHETYPE`, `FICTIONAL_CHARACTER`, `ANIME_CHARACTER`, `GAME_CHARACTER`, `LICENSED_CHARACTER`, `USER_CREATED`).
-  - Centralized `PersonaRegistry` initialized with 4 built-in original archetypes (*The Vigilante*, *The Stoic*, *The Strategist*, *The Ronin*), extensible for future packs and custom personas.
-  - `PersonaContext` and `usePersona` hook for reactive state management.
-  - Connected persona selection to `IStorageService` (`activePersonaId` persisted and synced across tabs).
-  - Dynamic `themeEngine` applying OKLCH design tokens to `document.documentElement.style` without page reload.
-  - Apple-inspired `PersonaSwitcherModal` and `PersonaCard` with telemetry trait meters and keyboard navigation (`Esc`).
-  - 18 automated unit tests passing across 5 test suites.
-- **Implementation Status:** Persona Engine and Theme Engine fully operational. Ready for Phase 4 (Core Dashboard & Productivity Features) upon user approval.
+- **Phase 4 (Core Dashboard & Premium New Tab Experience):** Completed.
+  - Apple-inspired ultralight digital clock with isolated 1-second interval rendering.
+  - Contextual mindset greeting aware of time of day and active persona archetype.
+  - Command Search Bar with `/` shortcut focus, multi-engine routing (Google, DuckDuckGo, Brave, Bing, Ecosia), and direct URL detection.
+  - Quick Links launcher dock with automated favicon resolution and CRUD modal.
+  - Persona Principle & Quote Card with cycling and tabbed reflection modes.
+  - Dynamic ambient lighting backdrop radiating the active persona's accent color.
+  - Dashboard Settings Modal allowing customization of search engine, clock format (12h/24h), seconds toggle, and audio preferences.
+  - 33 automated unit tests passing across 8 test suites.
+- **Implementation Status:** Full interactive dashboard operational. Ready for Phase 5 (Daily Mission & Retro RPG Progression Engine) upon user approval.
 
 ---
 
@@ -54,29 +56,42 @@ persona/
 │   └── manifest.json          # Chrome Extension Manifest V3
 ├── src/
 │   ├── core/                  # Foundational cross-cutting infrastructure
-│   │   ├── constants/         # App storage keys, default state (defaults.ts)
+│   │   ├── constants/         # Storage keys, default schema state (defaults.ts)
 │   │   ├── storage/           # Dual-mode IStorageService (storageService.ts)
 │   │   ├── types/             # TypeScript schemas (persona, storage, mission, progression)
-│   │   └── utils/             # Platform detection, safe JSON parsing, validation
+│   │   └── utils/             # Platform detection, safe parsing, validation
 │   ├── features/              # Domain-specific feature modules
+│   │   ├── dashboard/         # Dashboard domain module
+│   │   │   ├── components/    # Clock, Greeting, SearchBar, PersonaPrincipleCard, Header, Settings
+│   │   │   ├── hooks/         # useClock hook (isolated re-rendering)
+│   │   │   ├── types.ts       # Search engines, clock types
+│   │   │   └── index.ts       # Module barrel export
+│   │   ├── quicklinks/        # Quick links domain module
+│   │   │   ├── components/    # QuickLinksDock, AddQuickLinkModal
+│   │   │   ├── hooks/         # useQuickLinks hook with storage persistence
+│   │   │   ├── utils/         # Favicon and domain extraction
+│   │   │   └── index.ts       # Module barrel export
 │   │   ├── persona/           # Persona domain module
-│   │   │   ├── components/    # PersonaCard.tsx, PersonaSwitcherModal.tsx
-│   │   │   ├── context/       # PersonaContext.tsx, usePersona hook
+│   │   │   ├── components/    # PersonaCard, PersonaSwitcherModal
+│   │   │   ├── context/       # PersonaContext, usePersona hook
 │   │   │   ├── data/          # Built-in archetype definitions (builtInPersonas.ts)
-│   │   │   ├── services/      # PersonaRegistry.ts (centralized registry)
+│   │   │   ├── services/      # PersonaRegistry (centralized registry)
 │   │   │   └── index.ts       # Module barrel export
 │   │   └── theme/             # Theme domain module
 │   │       ├── themeEngine.ts # Dynamic OKLCH CSS token applicator
 │   │       ├── ThemeProvider.tsx # Base theme context
 │   │       └── index.ts       # Module barrel export
 │   ├── newtab/                # New Tab application entrypoint
-│   │   ├── App.tsx            # Alter ego command center demonstration
+│   │   ├── App.tsx            # Complete alter ego command center dashboard
 │   │   ├── ErrorBoundary.tsx  # Graceful UI error boundary
 │   │   └── main.tsx           # React 19 root mount with PersonaProvider
 │   └── styles/                # Tailwind CSS v4 and OKLCH CSS variables (index.css)
 ├── tests/                     # Unit test suites (Vitest)
+│   ├── clock.test.ts
 │   ├── personaRegistry.test.ts
 │   ├── platform.test.ts
+│   ├── quicklinks.test.ts
+│   ├── search.test.ts
 │   ├── storage.test.ts
 │   ├── themeEngine.test.ts
 │   └── validation.test.ts
@@ -96,4 +111,4 @@ persona/
 - `npm run build` — Typecheck and build production extension bundle to `dist/`
 - `npm run typecheck` — Run TypeScript compiler check (`tsc --noEmit`)
 - `npm run lint` — Run ESLint check
-- `npm test` — Run Vitest unit test suite (18 tests passing)
+- `npm test` — Run Vitest unit test suite (33 tests passing)
