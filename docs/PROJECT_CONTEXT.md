@@ -17,17 +17,19 @@ When a user opens a new browser tab, rather than seeing a generic search page or
 
 ---
 
-## 3. Current Project State (Phase 2: Foundation Scaffolding Complete)
-- **Phase 0 (Initialization):** Completed. Git repository isolated, master rules (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) and persistent project memory established.
-- **Phase 1 (Specification):** Completed. Full functional specification, user journey, strict MVP boundary, data schemas, theme engine design, extension lifecycle, and design tokens fully defined.
+## 3. Current Project State (Phase 3: Persona Registry & Theme Engine Complete)
+- **Phase 0 (Initialization):** Completed.
+- **Phase 1 (Specification):** Completed.
 - **Phase 2 (Extension Foundation & Toolchain Scaffolding):** Completed.
-  - Manifest V3 configuration (`public/manifest.json`) targeting `newtab` override with only `"storage"` permission.
-  - Build pipeline verified with Vite 6 + React 19 + TypeScript (strict) + Tailwind CSS v4.
-  - Dual-mode storage service (`IStorageService`) with `ChromeStorageAdapter` and `LocalStorageAdapter`.
-  - Design token foundation with OKLCH CSS variables, dark baseline, and glassmorphism utility classes.
-  - ErrorBoundary and dynamic ThemeProvider operational.
-  - Test suite (Vitest) and type checker passing with 0 errors.
-- **Implementation Status:** Foundational shell verified. Ready for Phase 3 (Persona Registry & Dynamic Theme Engine) upon user approval.
+- **Phase 3 (Persona Registry & Dynamic Theme Engine):** Completed.
+  - Reusable `PersonaDefinition` model with `PersonaCategory` classification (`ORIGINAL_ARCHETYPE`, `FICTIONAL_CHARACTER`, `ANIME_CHARACTER`, `GAME_CHARACTER`, `LICENSED_CHARACTER`, `USER_CREATED`).
+  - Centralized `PersonaRegistry` initialized with 4 built-in original archetypes (*The Vigilante*, *The Stoic*, *The Strategist*, *The Ronin*), extensible for future packs and custom personas.
+  - `PersonaContext` and `usePersona` hook for reactive state management.
+  - Connected persona selection to `IStorageService` (`activePersonaId` persisted and synced across tabs).
+  - Dynamic `themeEngine` applying OKLCH design tokens to `document.documentElement.style` without page reload.
+  - Apple-inspired `PersonaSwitcherModal` and `PersonaCard` with telemetry trait meters and keyboard navigation (`Esc`).
+  - 18 automated unit tests passing across 5 test suites.
+- **Implementation Status:** Persona Engine and Theme Engine fully operational. Ready for Phase 4 (Core Dashboard & Productivity Features) upon user approval.
 
 ---
 
@@ -54,30 +56,37 @@ persona/
 │   ├── core/                  # Foundational cross-cutting infrastructure
 │   │   ├── constants/         # App storage keys, default state (defaults.ts)
 │   │   ├── storage/           # Dual-mode IStorageService (storageService.ts)
-│   │   ├── types/             # TypeScript interfaces (storage, persona, mission, progression)
+│   │   ├── types/             # TypeScript schemas (persona, storage, mission, progression)
 │   │   └── utils/             # Platform detection, safe JSON parsing, validation
 │   ├── features/              # Domain-specific feature modules
-│   │   └── theme/             # Dynamic ThemeProvider & OKLCH token manager
+│   │   ├── persona/           # Persona domain module
+│   │   │   ├── components/    # PersonaCard.tsx, PersonaSwitcherModal.tsx
+│   │   │   ├── context/       # PersonaContext.tsx, usePersona hook
+│   │   │   ├── data/          # Built-in archetype definitions (builtInPersonas.ts)
+│   │   │   ├── services/      # PersonaRegistry.ts (centralized registry)
+│   │   │   └── index.ts       # Module barrel export
+│   │   └── theme/             # Theme domain module
+│   │       ├── themeEngine.ts # Dynamic OKLCH CSS token applicator
+│   │       ├── ThemeProvider.tsx # Base theme context
+│   │       └── index.ts       # Module barrel export
 │   ├── newtab/                # New Tab application entrypoint
-│   │   ├── App.tsx            # Foundation verification shell
+│   │   ├── App.tsx            # Alter ego command center demonstration
 │   │   ├── ErrorBoundary.tsx  # Graceful UI error boundary
-│   │   └── main.tsx           # React 19 root mount
+│   │   └── main.tsx           # React 19 root mount with PersonaProvider
 │   └── styles/                # Tailwind CSS v4 and OKLCH CSS variables (index.css)
 ├── tests/                     # Unit test suites (Vitest)
+│   ├── personaRegistry.test.ts
 │   ├── platform.test.ts
 │   ├── storage.test.ts
+│   ├── themeEngine.test.ts
 │   └── validation.test.ts
 ├── dist/                      # Production extension build (loadable into Chrome)
-│   ├── assets/                # Minified and bundled JS/CSS
-│   ├── icons/                 # Extension icons
-│   ├── index.html             # New Tab entrypoint
-│   └── manifest.json          # Manifest V3
 ├── eslint.config.js           # ESLint flat configuration
 ├── index.html                 # Root development HTML template
 ├── package.json               # Dependencies and scripts
 ├── postcss.config.mjs         # Isolated PostCSS boundary
 ├── tsconfig.json              # Strict TypeScript configuration
-└── vite.config.ts             # Vite 6 configuration with Tailwind v4 and relative paths
+└── vite.config.ts             # Vite 6 configuration with Tailwind v4
 ```
 
 ---
@@ -87,4 +96,4 @@ persona/
 - `npm run build` — Typecheck and build production extension bundle to `dist/`
 - `npm run typecheck` — Run TypeScript compiler check (`tsc --noEmit`)
 - `npm run lint` — Run ESLint check
-- `npm test` — Run Vitest unit test suite
+- `npm test` — Run Vitest unit test suite (18 tests passing)

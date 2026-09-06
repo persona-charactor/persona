@@ -1,3 +1,11 @@
+export type PersonaCategory =
+  | 'ORIGINAL_ARCHETYPE'
+  | 'FICTIONAL_CHARACTER'
+  | 'ANIME_CHARACTER'
+  | 'GAME_CHARACTER'
+  | 'LICENSED_CHARACTER'
+  | 'USER_CREATED';
+
 export interface PersonaColors {
   bgPrimary: string;
   bgSecondary: string;
@@ -6,6 +14,7 @@ export interface PersonaColors {
   textSecondary: string;
   textMuted?: string;
   accent: string;
+  accentContrast?: string;
   accentGlow: string;
   border: string;
   cardBg?: string;
@@ -22,8 +31,16 @@ export interface PersonaTheme {
     fontFamilyMono: string;
   };
   borderRadius: 'sm' | 'md' | 'lg' | 'none';
-  ambientGlowIntensity: number;
-  grainOpacity: number;
+  ambientGlowIntensity: number; // 0.0 to 1.0
+  grainOpacity: number;         // 0.0 to 0.15
+  retroIntensity?: 'minimal' | 'subtle' | 'moderate';
+  density?: 'compact' | 'comfortable' | 'spacious';
+}
+
+export interface PersonaTrait {
+  name: string;
+  value: number; // 0 to 100 scale for UI telemetry meters
+  description?: string;
 }
 
 export interface PersonaPrinciple {
@@ -46,13 +63,24 @@ export interface PersonaMissionPreset {
   xpReward: number;
 }
 
+export interface PersonaProgressionConfig {
+  rankTitles: string[];
+}
+
+export interface PersonaContentConfig {
+  sourceInspiration?: string;
+  motivationalSummary: string;
+}
+
 export interface PersonaDefinition {
   id: string;
   name: string;
+  displayName: string;
   archetype: string;
   tagline: string;
   description: string;
-  traits: string[];
+  category: PersonaCategory;
+  traits: PersonaTrait[];
   principles: PersonaPrinciple[];
   quotes: PersonaQuote[];
   greetings: {
@@ -63,8 +91,7 @@ export interface PersonaDefinition {
   };
   theme: PersonaTheme;
   defaultMissions: PersonaMissionPreset[];
-  progressionConfig: {
-    rankTitles: string[];
-  };
+  progressionConfig: PersonaProgressionConfig;
+  contentConfig?: PersonaContentConfig;
   isCustom?: boolean;
 }

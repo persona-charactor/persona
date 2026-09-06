@@ -1,112 +1,53 @@
-import { useEffect, useState } from 'react';
-import { Shield, Database, Cpu, Sparkles, CheckCircle2, RefreshCw } from 'lucide-react';
-import { getStorageService } from '../core/storage/storageService';
+import { useState } from 'react';
+import {
+  Shield,
+  Sparkles,
+  Compass,
+  ArrowRight,
+  Quote,
+  CheckCircle2,
+  Terminal,
+  Activity
+} from 'lucide-react';
+import { usePersona } from '../features/persona/context/PersonaContext';
+import { PersonaSwitcherModal } from '../features/persona/components/PersonaSwitcherModal';
 import { getPlatformType } from '../core/utils/platform';
-import { useTheme, BASE_VIGILANTE_COLORS } from '../features/theme/ThemeProvider';
-import type { AppStorageSchema } from '../core/types/storage';
-import type { PersonaTheme } from '../core/types/persona';
-
-const STOIC_PRESET: PersonaTheme = {
-  id: 'stoic-preview',
-  name: 'The Stoic (Preview)',
-  mode: 'dark',
-  colors: {
-    ...BASE_VIGILANTE_COLORS,
-    bgPrimary: 'oklch(0.14 0.01 60)',
-    bgSecondary: 'oklch(0.18 0.012 60 / 0.70)',
-    bgHover: 'oklch(0.24 0.015 60 / 0.85)',
-    accent: 'oklch(0.72 0.12 75)',
-    accentGlow: 'oklch(0.72 0.12 75 / 0.20)'
-  },
-  typography: {
-    fontFamilyHeading: 'Georgia, serif',
-    fontFamilyBody: '-apple-system, BlinkMacSystemFont, sans-serif',
-    fontFamilyMono: 'monospace'
-  },
-  borderRadius: 'md',
-  ambientGlowIntensity: 0.15,
-  grainOpacity: 0.03
-};
-
-const VIGILANTE_PRESET: PersonaTheme = {
-  id: 'vigilante-preview',
-  name: 'The Vigilante (Preview)',
-  mode: 'dark',
-  colors: BASE_VIGILANTE_COLORS,
-  typography: {
-    fontFamilyHeading: '-apple-system, BlinkMacSystemFont, sans-serif',
-    fontFamilyBody: '-apple-system, BlinkMacSystemFont, sans-serif',
-    fontFamilyMono: 'monospace'
-  },
-  borderRadius: 'lg',
-  ambientGlowIntensity: 0.2,
-  grainOpacity: 0.04
-};
 
 export function App() {
   const platform = getPlatformType();
-  const { activeTheme, setTheme } = useTheme();
-  const [storageData, setStorageData] = useState<AppStorageSchema | null>(null);
-  const [storageStatus, setStorageStatus] = useState<'testing' | 'ready' | 'error'>('testing');
-  const [testCount, setTestCount] = useState<number>(0);
+  const { currentPersona, isLoading } = usePersona();
+  const [isSwitcherOpen, setIsSwitcherOpen] = useState<boolean>(false);
 
-  useEffect(() => {
-    const storage = getStorageService();
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#0b0c10] text-[#9ca3af] font-mono text-sm">
+        Initializing Persona Engine...
+      </div>
+    );
+  }
 
-    // Verify storage initialization and read
-    storage
-      .getAll()
-      .then((data) => {
-        setStorageData(data);
-        setStorageStatus('ready');
-      })
-      .catch((err) => {
-        console.error('Storage initialization failed:', err);
-        setStorageStatus('error');
-      });
-
-    // Subscribe to reactive storage changes
-    const unsubscribe = storage.subscribe((changes) => {
-      setStorageData((prev) => (prev ? { ...prev, ...changes } : null));
-    });
-
-    return () => {
-      unsubscribe();
-    };
-  }, []);
-
-  const handleTestWrite = async () => {
-    const storage = getStorageService();
-    const nextCount = testCount + 1;
-    setTestCount(nextCount);
-
-    try {
-      if (storageData) {
-        await storage.set('settings', {
-          ...storageData.settings,
-          clockFormat: storageData.settings.clockFormat === '24h' ? '12h' : '24h'
-        });
-      }
-    } catch (err) {
-      console.error('Test write failed:', err);
-    }
+  const { theme, principles, quotes } = currentPersona;
+  const primaryQuote = quotes[0] || {
+    quote: 'Action defines the character.',
+    authorOrSource: 'Unknown'
   };
-
-  const toggleThemePreset = () => {
-    if (activeTheme?.id === 'stoic-preview') {
-      setTheme(VIGILANTE_PRESET);
-    } else {
-      setTheme(STOIC_PRESET);
-    }
+  const primaryPrinciple = principles[0] || {
+    id: 'fallback-p',
+    statement: 'Master the internal. Dismiss the external.',
+    category: 'discipline' as const,
+    context: 'Focus on what is within your control.'
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between p-8 select-none transition-colors duration-300">
-      {/* Header telemetry HUD */}
+    <div
+      className="min-h-screen flex flex-col justify-between p-6 md:p-10 select-none transition-colors duration-300"
+      style={{ backgroundColor: 'var(--bg-primary)' }}
+    >
+      {/* Top Header Telemetry HUD */}
       <header className="flex items-center justify-between max-w-5xl mx-auto w-full">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3.5">
           <div
-            className="w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200"
+            className="w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300 shadow-sm"
             style={{
               backgroundColor: 'var(--bg-secondary)',
               border: '1px solid var(--border-subtle)',
@@ -116,155 +57,214 @@ export function App() {
             <Shield className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
-              PERSONA NEW TAB
-            </h1>
+            <div className="flex items-center gap-2">
+              <h1 className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
+                {currentPersona.displayName.toUpperCase()}
+              </h1>
+              <span
+                className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full"
+                style={{
+                  backgroundColor: 'var(--bg-hover)',
+                  color: 'var(--accent)',
+                  border: '1px solid var(--border-subtle)'
+                }}
+              >
+                {currentPersona.category.replace('_', ' ')}
+              </span>
+            </div>
             <p className="text-[11px] font-mono text-[var(--text-secondary)]">
-              PHASE 2 FOUNDATION • MV3 ACTIVE
+              {currentPersona.archetype}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div
-            className="glass-pill px-3 py-1.5 flex items-center gap-2 text-xs font-mono"
-            style={{ color: 'var(--text-secondary)' }}
+        {/* Persona Switcher Trigger Button */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setIsSwitcherOpen(true)}
+            className="glass-pill px-4 py-2 flex items-center gap-2 text-xs font-mono font-medium hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer shadow-sm"
+            style={{
+              backgroundColor: 'var(--bg-secondary)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-primary)'
+            }}
           >
+            <Compass className="w-3.5 h-3.5 text-[var(--accent)]" />
+            <span>Switch Mindset</span>
             <span
-              className="w-2 h-2 rounded-full animate-pulse"
+              className="w-2 h-2 rounded-full ml-1"
               style={{ backgroundColor: 'var(--accent)' }}
             />
-            {platform === 'chrome_extension' ? 'CHROME EXTENSION RUNTIME' : 'BROWSER DEV PREVIEW'}
-          </div>
+          </button>
         </div>
       </header>
 
-      {/* Center Foundation Readiness Matrix */}
-      <main className="max-w-5xl mx-auto w-full my-12 space-y-6">
-        <div className="text-center space-y-2 mb-8">
+      {/* Central Command Center Demonstration */}
+      <main className="max-w-5xl mx-auto w-full my-8 space-y-8">
+        {/* Active Alter Ego Hero Banner */}
+        <div
+          className="glass-panel p-8 md:p-10 relative overflow-hidden transition-all duration-300"
+          style={{
+            backgroundColor: 'var(--bg-secondary)',
+            borderColor: 'var(--border-subtle)',
+            boxShadow: '0 20px 50px -15px var(--accent-glow)'
+          }}
+        >
+          {/* Subtle Ambient Radial Glow */}
           <div
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium tracking-wide"
-            style={{
-              backgroundColor: 'var(--bg-secondary)',
-              border: '1px solid var(--border-subtle)',
-              color: 'var(--accent)'
-            }}
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            Core Extension Toolchain Operational
+            className="absolute -right-20 -top-20 w-80 h-80 rounded-full blur-3xl pointer-events-none opacity-20"
+            style={{ backgroundColor: 'var(--accent)' }}
+          />
+
+          <div className="relative z-10 space-y-4 max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono tracking-wide"
+              style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                color: 'var(--accent)',
+                border: '1px solid var(--border-subtle)'
+              }}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              Dynamic Mindset Active
+            </div>
+
+            <h2 className="text-3xl md:text-4xl font-light tracking-tight text-[var(--text-primary)]">
+              {currentPersona.tagline}
+            </h2>
+
+            <p className="text-sm md:text-base text-[var(--text-secondary)] leading-relaxed">
+              {currentPersona.description}
+            </p>
+
+            {/* Trait Meters */}
+            <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {currentPersona.traits.map((trait) => (
+                <div
+                  key={trait.name}
+                  className="p-3.5 rounded-xl border border-[var(--border-subtle)] space-y-1.5"
+                  style={{ backgroundColor: 'var(--bg-hover)' }}
+                >
+                  <div className="flex justify-between items-center text-[11px] font-mono">
+                    <span className="text-[var(--text-secondary)]">{trait.name}</span>
+                    <span style={{ color: 'var(--accent)' }} className="font-semibold">
+                      {trait.value}%
+                    </span>
+                  </div>
+                  <div className="w-full h-1.5 rounded-full bg-white/5 overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-500"
+                      style={{
+                        width: `${trait.value}%`,
+                        backgroundColor: 'var(--accent)'
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <h2 className="text-3xl font-light tracking-tight text-[var(--text-primary)]">
-            Foundation Ready for Persona Engine
-          </h2>
-          <p className="text-sm max-w-lg mx-auto text-[var(--text-secondary)]">
-            Chrome Manifest V3, React 19, strict TypeScript, Tailwind v4, and dual-mode local
-            storage abstraction verified.
-          </p>
         </div>
 
-        {/* Verification Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Card 1: Platform & Extension */}
-          <div className="glass-panel glass-panel-hover p-6 space-y-4">
+        {/* Dual Insight Cards: Principles & Quotes */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Core Guiding Principle Card */}
+          <div
+            className="glass-panel p-6 space-y-3 transition-all duration-300"
+            style={{
+              backgroundColor: 'var(--bg-secondary)',
+              borderColor: 'var(--border-subtle)'
+            }}
+          >
             <div className="flex items-center justify-between">
-              <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center"
-                style={{ backgroundColor: 'var(--bg-hover)', color: 'var(--accent)' }}
-              >
-                <Cpu className="w-4 h-4" />
-              </div>
-              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                Connected
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5">
+                <Terminal className="w-3.5 h-3.5 text-[var(--accent)]" /> Operating Principle
               </span>
-            </div>
-            <div>
-              <h3 className="text-sm font-medium text-[var(--text-primary)]">Runtime Engine</h3>
-              <p className="text-xs text-[var(--text-secondary)] mt-1">
-                Manifest V3 override with zero background worker memory overhead.
-              </p>
-            </div>
-            <div className="pt-2 border-t border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-secondary)] flex items-center justify-between">
-              <span>Platform</span>
-              <span className="text-[var(--text-primary)]">{platform}</span>
-            </div>
-          </div>
-
-          {/* Card 2: Storage Service */}
-          <div className="glass-panel glass-panel-hover p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center"
-                style={{ backgroundColor: 'var(--bg-hover)', color: 'var(--accent)' }}
-              >
-                <Database className="w-4 h-4" />
-              </div>
-              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3" />
-                {storageStatus.toUpperCase()}
-              </span>
-            </div>
-            <div>
-              <h3 className="text-sm font-medium text-[var(--text-primary)]">Storage Service</h3>
-              <p className="text-xs text-[var(--text-secondary)] mt-1">
-                Type-safe dual-mode storage with reactive subscription listeners.
-              </p>
-            </div>
-            <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between">
-              <button
-                type="button"
-                onClick={handleTestWrite}
-                className="text-[11px] font-mono text-[var(--accent)] hover:underline inline-flex items-center gap-1 cursor-pointer"
-              >
-                <RefreshCw className="w-3 h-3" />
-                Trigger State Write ({testCount})
-              </button>
-              <span className="text-[11px] font-mono text-[var(--text-secondary)]">
-                {storageData?.settings.clockFormat}
-              </span>
-            </div>
-          </div>
-
-          {/* Card 3: Dynamic Theme Engine */}
-          <div className="glass-panel glass-panel-hover p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center"
-                style={{ backgroundColor: 'var(--bg-hover)', color: 'var(--accent)' }}
-              >
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                OKLCH Live
-              </span>
-            </div>
-            <div>
-              <h3 className="text-sm font-medium text-[var(--text-primary)]">Theme Engine</h3>
-              <p className="text-xs text-[var(--text-secondary)] mt-1">
-                Active: {activeTheme?.name}. Dynamic CSS variable injection.
-              </p>
-            </div>
-            <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between">
-              <button
-                type="button"
-                onClick={toggleThemePreset}
-                className="text-[11px] font-mono text-[var(--accent)] hover:underline cursor-pointer"
-              >
-                Toggle Atmosphere
-              </button>
               <span
-                className="w-3.5 h-3.5 rounded-full border border-white/20"
-                style={{ backgroundColor: 'var(--accent)' }}
-              />
+                className="text-[10px] font-mono uppercase px-2 py-0.5 rounded"
+                style={{
+                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                  color: 'var(--accent)'
+                }}
+              >
+                {primaryPrinciple.category}
+              </span>
             </div>
+
+            <p className="text-lg font-medium tracking-tight text-[var(--text-primary)]">
+              "{primaryPrinciple.statement}"
+            </p>
+            {primaryPrinciple.context && (
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                {primaryPrinciple.context}
+              </p>
+            )}
           </div>
+
+          {/* Inspirational Quote Card */}
+          <div
+            className="glass-panel p-6 space-y-3 transition-all duration-300"
+            style={{
+              backgroundColor: 'var(--bg-secondary)',
+              borderColor: 'var(--border-subtle)'
+            }}
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5">
+                <Quote className="w-3.5 h-3.5 text-[var(--accent)]" /> Mindset Anchor
+              </span>
+              <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                {primaryQuote.authorOrSource}
+              </span>
+            </div>
+
+            <p className="text-lg font-light italic tracking-tight text-[var(--text-primary)] leading-relaxed">
+              "{primaryQuote.quote}"
+            </p>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Anchors mental discipline during focus sessions.
+            </p>
+          </div>
+        </div>
+
+        {/* Phase 3 Architecture Telemetry */}
+        <div
+          className="glass-panel p-5 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[var(--text-secondary)]"
+          style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-subtle)' }}
+        >
+          <div className="flex items-center gap-2">
+            <Activity className="w-4 h-4 text-[var(--accent)]" />
+            <span>THEME ENGINE:</span>
+            <span className="text-[var(--text-primary)]">{theme.name}</span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <span>STORAGE SYNC:</span>
+            <span className="text-[var(--text-primary)]">ACTIVE</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsSwitcherOpen(true)}
+            className="text-[var(--accent)] hover:underline inline-flex items-center gap-1 cursor-pointer font-medium"
+          >
+            Browse All 4 Archetypes <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
       </main>
 
-      {/* Footer minimal info */}
+      {/* Footer */}
       <footer className="max-w-5xl mx-auto w-full flex items-center justify-between text-xs text-[var(--text-muted)] border-t border-[var(--border-subtle)] pt-4">
-        <span>Persona New Tab • Alter Ego Command Center</span>
-        <span className="font-mono">v0.1.0 • Phase 2 Verified</span>
+        <span>Persona New Tab • Phase 3 Engine Verified</span>
+        <span className="font-mono">{platform} • React 19 Strict</span>
       </footer>
+
+      {/* Persona Switcher Modal */}
+      <PersonaSwitcherModal
+        isOpen={isSwitcherOpen}
+        onClose={() => setIsSwitcherOpen(false)}
+      />
     </div>
   );
 }

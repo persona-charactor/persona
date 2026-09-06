@@ -17,7 +17,7 @@
 - **Context:** While Next.js is a premier full-stack framework, a Chrome New Tab extension must render in under 80 milliseconds from local disk without network calls or server hydration.
 - **Decision:** Adopt **Vite 6** with **React 19**, **TypeScript** (strict mode), and **Tailwind CSS v4**.
 - **Consequences:**
-  - *Pros:* Sub-second builds, instant development HMR, static single-page bundle without hydration lag, full MV3 CSP compatibility, tiny footprint (< 250KB uncompressed).
+  - *Pros:* Sub-second builds, instant development HMR, static single-page bundle without hydration lag, full MV3 CSP compatibility, tiny footprint (< 270KB uncompressed).
   - *Cons:* No built-in SSR (unnecessary for a client-side extension).
 
 ---
@@ -119,3 +119,13 @@
 - **Consequences:**
   - *Pros:* 100% hermetic build environment immune to parent directory configuration leaks.
   - *Cons:* Requires maintaining explicit config isolation.
+
+---
+
+## ADR-013: Centralized Registry & ID-Only Persistence Strategy
+- **Status:** Accepted
+- **Context:** Personas carry rich static metadata (themes, palettes, typography, quotes, principles, default missions). Duplicating this entire JSON object into `chrome.storage.local` on every persona switch causes storage bloat, data synchronization divergence, and migration friction.
+- **Decision:** Maintain full persona definitions in the centralized `PersonaRegistry`. Store exclusively the `activePersonaId` string (e.g. `'vigilante'`) in `chrome.storage.local`. Hydrate metadata dynamically on tab open.
+- **Consequences:**
+  - *Pros:* Tiny storage footprint (< 100 bytes for persona state), zero migration headaches when built-in archetype text updates, instant reactive multi-tab sync.
+  - *Cons:* Custom user-created personas must be registered into the registry upon application boot before ID resolution.

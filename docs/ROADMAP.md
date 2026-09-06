@@ -5,7 +5,7 @@
 ## Roadmap Overview & Phases
 
 ```
-[Phase 0: Initialization] ──▶ [Phase 1: Architecture & Specs] ──▶ [Phase 2: Foundation & Scaffolding]
+[Phase 0: Initialization] ──▶ [Phase 1: Architecture & Specs] ──▶ [Phase 2: Foundation Scaffolding]
                                                                                 │
                                                                                 ▼
 [Phase 4: Dashboard Core] ◀── [Phase 3: Persona & Theme Engine] ◀───────────────┘
@@ -48,30 +48,34 @@
 - [x] Create design token baseline, CSS custom variables, and ErrorBoundary.
 - [x] Create foundation verification shell (`src/newtab/App.tsx`).
 - [x] Set up Vitest test suite with 11 passing tests.
-- [x] Verify clean builds (`npm run build`), type checking (`npm run typecheck`), and linting (`npm run lint`).
 - [x] Record ADR-012 (Isolated PostCSS Boundary).
 
 ---
 
-## Phase 3: Persona Registry & Dynamic Theme Engine (Proposed Next)
-- [ ] Implement full definition registry for the 4 built-in archetypes:
+## Phase 3: Persona Registry & Dynamic Theme Engine (Completed)
+- [x] Refined `PersonaDefinition` with `PersonaCategory` classification.
+- [x] Implemented definition registry for the 4 core archetypes:
   1. **The Vigilante** (Tactical nocturnal focus, obsidian, amber HUD)
   2. **The Stoic** (Emotional clarity, roman basalt, marble stone, bronze accent)
   3. **The Strategist** (Cold calculation, foresight, midnight navy, gold accent)
   4. **The Ronin** (Solitary mastery, sumi-e ink, vermilion accent)
-- [ ] Implement `PersonaContext` and `usePersona` hook for reactive persona selection and persistence.
-- [ ] Connect `PersonaContext` to `IStorageService` to persist active persona across browser tabs.
-- [ ] Build Persona Switcher modal previewing visual swatches, taglines, and philosophies.
-- [ ] Implement smooth OKLCH theme transition without layout jumps.
+- [x] Built centralized `PersonaRegistry` singleton with dynamic registration support.
+- [x] Implemented `PersonaContext` and `usePersona` hook for reactive state management.
+- [x] Connected persona selection to `IStorageService` (`activePersonaId` saved & multi-tab synced).
+- [x] Built dynamic `themeEngine` applying OKLCH CSS custom properties to document root without reload.
+- [x] Built Apple-inspired `PersonaSwitcherModal` and `PersonaCard` with telemetry trait meters.
+- [x] Expanded test suite to 18 passing tests across 5 test files.
+- [x] Verified build: ~261 KB uncompressed bundle (~78 KB gzip).
+- [x] Recorded ADR-013 (Centralized Registry & ID-Only Persistence).
 
 ---
 
-## Phase 4: Core Dashboard & Productivity Features
-- [ ] High-precision digital clock HUD with Apple-inspired light typography.
-- [ ] Contextual greeting engine dynamic to active persona and time of day.
-- [ ] Omnibox search bar with `/` keyboard activation and multi-engine routing (Google, DuckDuckGo, Brave).
-- [ ] Persona Principle & Quote banner with refresh action.
-- [ ] Quick links launcher dock with URL addition and favicon integration.
+## Phase 4: Core Dashboard & Productivity Features (Proposed Next)
+- [ ] **Minimalist Time & Date HUD:** High-precision digital clock with Apple-inspired light typography, 12h/24h toggle, and contextual greeting.
+- [ ] **Omnibox Search Bar:** Centered glassmorphic search input with instant keyboard focus on `/` keypress and switchable engines (Google, DuckDuckGo, Brave).
+- [ ] **Quick Links Launcher:** Minimalist dock with favicon fetching, custom URL addition, deletion, and local persistence.
+- [ ] **Persona Principle / Quote Banner:** Dynamic daily/hourly principle display from active persona with manual refresh option.
+- [ ] Performance check: Verify first paint < 80ms on tab open.
 
 ---
 
