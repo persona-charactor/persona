@@ -4,21 +4,21 @@
 
 ## ADR-001: Chrome Extension Manifest V3 as Delivery Vehicle
 - **Status:** Accepted
-- **Context:** The product requires intercepting every new browser tab to provide an immersive, immediate mindset shift. Users open tabs dozens of times daily.
+- **Context:** The product requires intercepting every new browser tab to provide an immediate mindset shift. Users open tabs dozens of times daily.
 - **Decision:** Target Google Chrome Extension Manifest V3 using `chrome_url_overrides.newtab`.
 - **Consequences:**
-  - *Pros:* Deep operating system and browser integration, zero friction (opens instantaneously on `Ctrl+T` / `Cmd+T`), direct access to `chrome.storage` and browser tabs.
-  - *Cons:* Strict Manifest V3 CSP rules (no remote scripts, no inline `eval`), service worker lifecycle management instead of persistent background pages.
+  - *Pros:* Deep browser integration, instant opening via `Ctrl+T` / `Cmd+T`, direct access to `chrome.storage`.
+  - *Cons:* Strict Manifest V3 CSP rules (no remote scripts, no inline `eval`).
 
 ---
 
 ## ADR-002: Vite 6 + React 19 + TypeScript + Tailwind CSS v4 vs Next.js
 - **Status:** Accepted
-- **Context:** While Next.js is a premier full-stack framework, a Chrome New Tab extension has unique physical constraints: it must render in under 80 milliseconds directly from local extension disk space without network calls or server hydration.
+- **Context:** While Next.js is a premier full-stack framework, a Chrome New Tab extension must render in under 80 milliseconds from local disk without network calls or server hydration.
 - **Decision:** Adopt **Vite 6** with **React 19**, **TypeScript** (strict mode), and **Tailwind CSS v4**.
 - **Consequences:**
   - *Pros:* Sub-second builds, instant development HMR, static single-page bundle without hydration lag, full MV3 CSP compatibility, tiny footprint (< 350KB).
-  - *Cons:* No built-in SSR (which is unnecessary for a client-side extension anyway).
+  - *Cons:* No built-in SSR (unnecessary for a client-side extension).
 
 ---
 
@@ -45,7 +45,7 @@
 ## ADR-005: Theme Engine via Dynamic OKLCH CSS Variables
 - **Status:** Accepted
 - **Context:** The application must switch themes dynamically when the persona changes, modifying backgrounds, text colors, card borders, and ambient glows without causing layout thrashing or requiring component remounts.
-- **Decision:** Inject CSS custom properties using the **OKLCH** color space onto the document root (`:root` or `html[data-persona="..."]`), integrated with Tailwind v4 theme configuration.
+- **Decision:** Inject CSS custom properties using the **OKLCH** color space onto the document root (`document.documentElement.style`), integrated with Tailwind v4 theme configuration.
 - **Consequences:**
   - *Pros:* Smooth transitions, native hardware acceleration, perceptually uniform color adjustments, instant switching.
   - *Cons:* Requires modern browser support (all modern Chromium browsers fully support OKLCH).
@@ -59,3 +59,53 @@
 - **Consequences:**
   - *Pros:* Feels sophisticated, modern, and intrinsically motivating.
   - *Cons:* Requires high discipline during UI design to avoid feature creep or visual clutter.
+
+---
+
+## ADR-007: Feature-Oriented Codebase Architecture
+- **Status:** Accepted
+- **Context:** As the project expands across multiple AI agents, placing all components in a flat `components/` folder leads to tight coupling, high merge conflict risk, and ambiguity.
+- **Decision:** Organize code by domain features under `src/features/` (`persona`, `theme`, `dashboard`, `missions`, `progression`, `settings`, `quicklinks`) with shared infrastructure under `src/core/`.
+- **Consequences:**
+  - *Pros:* Clean domain boundaries, isolated feature testing, straightforward agent assignment.
+  - *Cons:* Requires disciplined import discipline to prevent circular dependencies.
+
+---
+
+## ADR-008: Zero Background Worker Overhead in MVP
+- **Status:** Accepted
+- **Context:** Manifest V3 extensions often register a service worker in `background.js`. However, for a pure New Tab override, keeping a service worker alive or handling idle wakeups adds needless memory consumption and permission complexity.
+- **Decision:** Do not include a background service worker for the MVP. All state, streak calculations, and mission logic execute directly within the New Tab page lifecycle.
+- **Consequences:**
+  - *Pros:* Zero background memory usage, zero battery drain when tabs are closed, simpler extension packaging.
+  - *Cons:* Periodic alarms (if needed later) will require a service worker in post-MVP phases.
+
+---
+
+## ADR-009: Strict MVP Boundaries & Feature Prioritization
+- **Status:** Accepted
+- **Context:** Productivity tools often fail by trying to build too much at once (AI coaching, cloud sync, marketplace, complex analytics), resulting in half-baked features.
+- **Decision:** Strictly limit MVP to: New Tab override, 4 built-in archetypes, dynamic theme engine, clock, omnibox search, daily quest board, XP/level calculation, and local storage. All AI and cloud capabilities are deferred to post-MVP.
+- **Consequences:**
+  - *Pros:* Fast time-to-market, rock-solid stability, sub-80ms launch speed.
+  - *Cons:* Postpones advanced intelligence features.
+
+---
+
+## ADR-010: Decoupled Future AI Architecture (`IPersonaCoachService`)
+- **Status:** Accepted
+- **Context:** While AI coaching is a key differentiator in the long-term vision, making the MVP depend on external API keys or cloud LLMs would destroy the instant-open performance budget and compromise local privacy.
+- **Decision:** Define an interface `IPersonaCoachService` in architecture specifications for future plug-in, but implement zero AI runtime code in MVP.
+- **Consequences:**
+  - *Pros:* Preserves 100% offline privacy, zero latency, and zero ongoing cloud server costs.
+  - *Cons:* Users cannot interact with an AI coach in V1.
+
+---
+
+## ADR-011: Quadratic Leveling Progression Curve
+- **Status:** Accepted
+- **Context:** The progression system needs an intuitive mathematical model where early levels feel fast and rewarding, while higher levels require sustained consistency over weeks and months.
+- **Decision:** Adopt the quadratic formula $\text{Level} = \lfloor \sqrt{\text{Total XP} / 100} \rfloor + 1$.
+- **Consequences:**
+  - *Pros:* Clean mathematics, low cognitive overhead, predictable milestones (Lvl 1: 0 XP, Lvl 2: 100 XP, Lvl 3: 400 XP, Lvl 4: 900 XP, Lvl 5: 1,600 XP).
+  - *Cons:* Linear XP gains make higher levels noticeably harder without streak multipliers.

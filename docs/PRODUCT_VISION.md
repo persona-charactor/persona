@@ -6,91 +6,145 @@
 ---
 
 ## 1. Executive Summary
-**Persona New Tab** is a premium Chrome New Tab extension that replaces the default blank or distraction-prone browser landing page with an empowering, character-inspired command center.
+**Persona New Tab** is a premium Google Chrome New Tab extension that transforms the browser's default blank or distraction-prone landing page into an empowering, character-inspired command center.
 
-Modern knowledge workers and students open new browser tabs 50 to 150 times per day. In traditional browsers, each new tab is an invitation to distraction (algorithmic feeds, clickbait, chaotic bookmarks). Persona New Tab reclaims this prime cognitive real estate. By allowing users to adopt an intentional persona or archetype, every tab open serves as an environmental cue that snaps the user back into focus, agency, and disciplined action.
+Modern knowledge workers, developers, and students open new browser tabs 50 to 150 times per day. In default browsers, each tab open represents an cognitive disruption—inviting algorithmic distractions, news feeds, or chaotic bookmarks. Persona New Tab reclaims this high-frequency cognitive real estate. By allowing users to step into an intentional alter ego or archetype (e.g., *The Vigilante*, *The Stoic*, *The Strategist*, *The Ronin*), every new tab acts as an environmental anchor that snaps the user back into poise, focus, and purposeful action.
 
 ---
 
 ## 2. The Core Mechanism
 
-```mermaid
-graph LR
-    P[PERSONA] --> E[ENVIRONMENT]
-    E --> M[MISSION]
-    M --> B[BEHAVIOR]
-    B --> PR[PROGRESSION]
-    PR --> P
+```
++─────────────────────────────────────────────────────────────────────────+
+|                               PERSONA                                   |
+|                          (Chosen Identity)                              |
++─────────────────────────────────────────────────────────────────────────+
+                                    │
+                                    ▼
++─────────────────────────────────────────────────────────────────────────+
+|                             ENVIRONMENT                                 |
+|               (Visual Atmosphere, OKLCH Tokens, Mood)                   |
++─────────────────────────────────────────────────────────────────────────+
+                                    │
+                                    ▼
++─────────────────────────────────────────────────────────────────────────+
+|                               MISSION                                   |
+|                (Character-Aligned Quests & Directives)                  |
++─────────────────────────────────────────────────────────────────────────+
+                                    │
+                                    ▼
++─────────────────────────────────────────────────────────────────────────+
+|                                ACTION                                   |
+|                (Focused Execution, Minimal Distraction)                 |
++─────────────────────────────────────────────────────────────────────────+
+                                    │
+                                    ▼
++─────────────────────────────────────────────────────────────────────────+
+|                              PROGRESSION                                |
+|                 (XP, Leveling, Streaks, Ranks, Status)                  |
++─────────────────────────────────────────────────────────────────────────+
+                                    │
+                                    ▼
++─────────────────────────────────────────────────────────────────────────+
+|                               IDENTITY                                  |
+|            (Reinforced Self-Image: "This is who I am")                  |
++─────────────────────────────────────────────────────────────────────────+
 ```
 
-1. **PERSONA (Identity):** The user selects who they want to embody (e.g., *The Stoic*, *The Strategist*, *The Vigilante*, *The Ronin*).
-2. **ENVIRONMENT (Atmosphere):** The new tab shifts its visual atmosphere, typography, color scheme, ambient background, and tone to mirror that persona.
-3. **MISSION (Action):** The persona reframes daily tasks as character-aligned missions and challenges.
-4. **BEHAVIOR (Consistency):** The environmental trigger primes the user to act according to the persona's core principles.
-5. **PROGRESSION (Reinforcement):** Completed missions grant XP, build streaks, unlock ranks, and visually reinforce the developing identity.
-
 ---
 
-## 3. The Psychology of Identity-Based Productivity
+## 3. Competitive Differentiation: The Triad of Transformation
 
-Persona New Tab is grounded in behavioral science and identity psychology:
+Most new tab extensions fail to sustain long-term habit transformation because they isolate single features:
 
-1. **The Alter Ego Effect (Todd Herman):** High performers across athletics and business utilize alter egos to activate latent traits, overcome self-doubt, and operate with poise under pressure.
-2. **Identity-Based Habits (James Clear, *Atomic Habits*):** Lasting change comes from shifting self-identity (*"I am a focused builder"* vs. *"I'm trying to work on this"*). Every tab opened is a visual vote for the chosen identity.
-3. **Environmental Priming:** Cognitive cues in one's immediate digital workspace profoundly impact attention span, stress levels, and decision quality.
-
----
-
-## 4. Persona Framework & Archetypes
-
-### Character Inspiration vs. Original Archetypes
-To ensure legal robustness, commercial viability, and universal resonance, the application is anchored on **Original Archetypes** while accommodating cultural inspirations:
-
-| Original Archetype | Mindset & Traits | Atmospheric Mood | Cultural / Pop-Culture Parallels |
+| Extension Type | Typical Experience | Core Limitation | How Persona New Tab Wins |
 | :--- | :--- | :--- | :--- |
-| **The Vigilante** | Relentless discipline, preparation, nocturnal focus, tactical precision | Midnight carbon, tactical obsidian, faint amber HUD | Batman, John Wick |
-| **The Stoic** | Equanimity, emotional control, clarity, focus on the controllable | Minimalist marble, warm neutral grays, classic serif | Marcus Aurelius, Seneca |
-| **The Strategist** | Long-range planning, cold logic, foresight, psychological poise | Deep navy, subtle gold accents, analytical grids | Thomas Shelby, L, Erwin Smith |
-| **The Ronin** | Uncompromising craftsmanship, solitude, single-minded execution | Ink wash monochrome, vermilion accents, raw textures | Zoro, Miyamoto Musashi, Levi |
-| **The Champion** | High energy, indomitable will, boundary-breaking intensity | Sunset amber, electric fire, bold typography | Goku, Naruto, Luffy |
-| **The Iconoclast** | Disruption, raw truth, rejection of trivia, minimalist rebellion | Gritty raw concrete, neon spray accents, stark contrast | Tyler Durden |
+| **Wallpaper Extensions** | Pretty landscape photo with a clock. | Passive background art with zero behavioral utility or identity drive. | **Active Atmosphere:** Visuals are coupled to an intentional mindset, core principles, and active directives. |
+| **Generic Dashboards** (e.g., Momentum) | Generic to-do list, generic greeting, weather widget. | Sterile, corporate, repetitive; lacks emotional resonance and progression. | **Alter Ego Psychology:** Transforms chores into heroic missions backed by XP, streaks, and archetypal aesthetics. |
+| **Gamified Habit Trackers** (e.g., Habitica) | Pixel-art retro 8-bit RPG sprites and health bars. | Visually noisy, childish, and distracting for professional desktop environments. | **Apple-Level Sophistication:** Restrained, premium minimalism with subtle retro RPG telemetry. |
+| **Quote Extensions** | Random inspirational quotes from historical figures. | Passive reading without an action mechanism or accountability loop. | **Action-Oriented Principles:** Principles directly tie to daily mission categories (Focus, Discipline, Craft). |
+
+### Our Core Formula:
+$$\text{TRANSFORMATION} = \text{IDENTITY} + \text{ENVIRONMENT} + \text{ACTION}$$
 
 ---
 
-## 5. Feature Horizon & Evolution
+## 4. End-to-End User Journey
 
-### Stage 1: Core MVP (Current Focus)
-- Fast-loading Chrome New Tab override (<100ms)
-- Persona selection with distinct archetypes
-- Dynamic theme engine (colors, typography, ambient textures)
-- Elegant clock, date, and greeting system
-- Fast search bar with keyboard shortcut (`/`)
-- Minimalist quick-link bookmark launcher
-- Daily quest/mission board with local-first persistence
-- Persona quote & guiding principles
-- Clean settings drawer with local backup/restore
+### 4.1 First-Time User Experience (Day 1)
+```
+[Install Extension]
+       │
+       ▼
+[First Tab Open] ──▶ [Minimalist Onboarding Flow (2 steps)]
+                           │
+                           ├─ Step 1: "Choose Your Mindset"
+                           │  (Select from The Vigilante, The Stoic, The Strategist, The Ronin)
+                           │
+                           └─ Step 2: "Prime Your First Directive"
+                              (Pre-populate 2 starter missions or enter today's core focus)
+                                   │
+                                   ▼
+[Arrival on Command Center] ──▶ User completes first directive
+                                   │
+                                   ▼
+[Micro-Reward Event] ─────────▶ Visual +50 XP toast + subtle retro audio tick + progress bar fills
+```
 
-### Stage 2: Gamification & Progression (Phase 4)
-- XP calculation engine based on task difficulty
-- Leveling progression curve with character ranks
-- Daily streak tracker and consistency multiplier
-- Subtle retro RPG badges and sound effects (toggleable)
+### 4.2 Returning Daily Experience (Day 2+)
+1. **Instant Cold Mount (<80ms):** Zero flicker, zero skeleton delay. The dashboard renders immediately with the active persona's atmosphere.
+2. **Contextual Mindset Greeting:** High-impact greeting dynamic to the time of day and archetype (e.g., *"Dawn breaks, Ronin. Sharpen your craft."*).
+3. **Streak Continuity Engine:**
+   - Evaluates `lastActiveDate`.
+   - If consecutive day: Streak increments (`🔥 2 DAYS`), visual flame pulse.
+   - If a day was missed: Soft reset to Day 1 with encouraging, stoic copy (no punitive guilt).
+4. **Focused Execution:**
+   - User hits `/` to focus the omnibox search.
+   - User reviews today's active missions, checks off completed milestones, and adds ad-hoc tasks with `Enter`.
 
-### Stage 3: Customization & Extensibility
-- Custom Persona Builder (user-provided imagery, custom principles, custom missions)
-- Audio soundscapes (ambient rainfall, city hum, lo-fi beats)
-- Theme token editor
-
-### Stage 4: Advanced Intelligence & Ecosystem (Long-Term)
-- Local/Private AI Persona Coach (offering principle-based advice and task decomposition)
-- Cross-device sync via encrypted Chrome storage
-- Persona community marketplace for user-created archetype packs
+### 4.3 UI States & Edge Conditions
+- **Empty States:**
+  - *No Missions:* "No active directives. Add a mission below to begin your campaign."
+  - *No Quick Links:* Subtle "+ Add Link" glass pill.
+- **Loading State:** Zero-spinner architecture. Synchronous reads from local storage cache; zero Cumulative Layout Shift (CLS = 0).
+- **Error States:** Graceful in-memory fallback if storage access fails, accompanied by an unobtrusive warning toast.
 
 ---
 
-## 6. Non-Goals (What This Product Is NOT)
+## 5. Archetype Framework & Presets
 
-- **NOT a static wallpaper gallery:** Visuals exist to support identity, not distract.
-- **NOT an 8-bit game clone:** Retro RPG elements are refined, minimal, and subtle — never visually overwhelming or childish.
-- **NOT a complex project management tool:** We are not replacing Jira or Notion. Missions are high-leverage daily imperatives.
-- **NOT a heavy web app inside an iframe:** Must run locally, offline-first, with zero lag on every tab open.
+| Archetype | Mindset & Traits | Atmospheric Mood | Cultural Inspirations |
+| :--- | :--- | :--- | :--- |
+| **The Vigilante** | Relentless discipline, preparation, nocturnal focus, tactical precision | Midnight carbon, tactical obsidian, amber HUD | Batman, John Wick |
+| **The Stoic** | Equanimity, emotional clarity, control of self, deliberate thought | Roman basalt, marble stone, imperial bronze | Marcus Aurelius, Seneca |
+| **The Strategist** | Long-range foresight, cold calculation, psychological poise | Deep midnight navy, frost crystal, royal gold | Thomas Shelby, L, Erwin Smith |
+| **The Ronin** | Uncompromising craft, solitary discipline, razor focus | Japanese sumi ink, stark monochrome, temple vermilion | Zoro, Musashi, Levi |
+| **The Champion** *(Phase 2+)* | High energy, indomitable courage, boundary-breaking intensity | Solar flare, sunset amber, energetic contrast | Goku, Luffy, Naruto |
+| **The Iconoclast** *(Phase 2+)* | Radical authenticity, elimination of trivia, raw grit | Raw concrete, stencil aesthetics, neon spray | Tyler Durden |
+
+---
+
+## 6. Future AI Integration Strategy (Post-MVP)
+
+*AI is an enhancement to the core product, never a runtime dependency.*
+
+```
++───────────────────────────────────────────────────────────+
+|                 Persona New Tab Core Engine               |
+|            (100% Offline, Local-First, Fast)              |
++───────────────────────────────────────────────────────────+
+                              ▲
+                              │ Optional Plug-in Interface (IPersonaCoachService)
+                              ▼
++───────────────────────────────────────────────────────────+
+|              Future AI Persona Coach Layer                |
+|  • Local Chrome Built-in LLM (Gemini Nano via window.ai)  |
+|  • User-Provided API Keys (OpenAI, Anthropic, Gemini)     |
+|  • Private Local Model (Ollama / WebLLM)                  |
++───────────────────────────────────────────────────────────+
+```
+
+### Planned AI Capabilities:
+1. **Archetype Persona Coaching:** Conversational reflection in the voice of the active persona (e.g., asking The Stoic for guidance during high-stress work).
+2. **Intelligent Mission Decomposition:** Converting a vague project ("Build marketing page") into 3 actionable persona-aligned micro-directives.
+3. **Daily Evening Debrief:** Automated reflection summarizing completed missions, XP gained, and tomorrow's focus.

@@ -3,7 +3,7 @@
 ## 1. Project Overview
 **Persona New Tab** is a high-performance, premium Google Chrome New Tab extension (Manifest V3) centered around personality-, archetype-, and character-inspired mindset experiences.
 
-When a user opens a new browser tab, rather than seeing a generic search page or static wallpaper, they step into a command center tailored to an alter ego or archetype they aspire to emulate. The environment actively reinforces the user's desired traits through atmospheric design, identity principles, daily quests/missions, and RPG progression.
+When a user opens a new browser tab, rather than seeing a generic search page or distracting feed, they enter an alter-ego command center. The environment actively reinforces the user's desired identity traits through atmospheric design, persona principles, actionable daily quests, and subtle retro RPG progression.
 
 ---
 
@@ -17,14 +17,16 @@ When a user opens a new browser tab, rather than seeing a generic search page or
 
 ---
 
-## 3. Current Project State (Phase 0: Initialization)
-- **Codebase Status:** Freshly initialized Git repository.
-- **Documentation:** Persistent project memory structure established under `/docs/`, `/AGENTS.md`, `/CLAUDE.md`, and `/GEMINI.md`.
-- **Implementation Status:** Architecture, design system, and MVP roadmap formulated. No UI or feature code implemented yet; awaiting architectural review and alignment before starting Phase 1 scaffolding.
+## 3. Current Project State (Phase 1: Architecture & Specification)
+- **Phase 0 (Initialization):** Completed. Git repository isolated, master rules (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) and persistent project memory established.
+- **Phase 1 (Specification):** Completed. Full functional specification, user journey, strict MVP boundary, data schemas, theme engine design, extension lifecycle, and design tokens fully defined.
+- **Implementation Status:** Architecture and specifications documented. Ready to begin Phase 2 scaffolding (toolchain & core foundation) upon user sign-off.
 
 ---
 
-## 4. Repository Structure (Target Layout)
+## 4. Repository Structure & Feature Organization
+The codebase follows a **feature-oriented architecture** to maintain strict modularity, high cohesion, and ease of maintenance across multiple AI agents:
+
 ```
 persona/
 ├── .git/
@@ -40,26 +42,25 @@ persona/
 │   ├── ROADMAP.md             # Phased execution plan & milestones
 │   ├── DECISIONS.md           # Architecture Decision Records (ADRs)
 │   └── CHANGELOG.md           # Chronological log of changes
-├── src/                       # Extension source code (Phase 1+)
-│   ├── assets/                # Icons, ambient audio cues, fonts
-│   ├── background/            # MV3 background service worker (if needed)
-│   ├── components/            # UI components (dashboard, clock, quest board, etc.)
-│   │   ├── common/            # Buttons, inputs, modals, cards
-│   │   ├── dashboard/         # Clock, search, quick links, quote banner
-│   │   ├── missions/          # Quest cards, streak meter, XP bar
-│   │   └── settings/          # Persona selector, theme customization
-│   ├── config/                # App constants, defaults
-│   ├── data/                  # Persona definitions, archetype presets, quotes
-│   │   ├── archetypes/        # Original built-in archetypes
-│   │   └── schema.ts          # Persona and mission TypeScript schemas
-│   ├── hooks/                 # Custom React hooks (storage, theme, clock)
-│   ├── newtab/                # Main New Tab HTML entrypoint & root React tree
-│   ├── services/              # Chrome storage wrapper, mission engine, streak engine
-│   ├── styles/                # Tailwind CSS v4 entrypoint, theme tokens
-│   └── types/                 # TypeScript interfaces and type definitions
 ├── public/                    # Static extension assets & manifest.json
 │   ├── icons/                 # Extension toolbar and store icons
 │   └── manifest.json          # Chrome Extension Manifest V3
+├── src/                       # Application source code
+│   ├── core/                  # Cross-cutting foundational infrastructure
+│   │   ├── storage/           # Chrome storage wrapper & local fallback
+│   │   ├── types/             # Shared TypeScript models & schemas
+│   │   ├── constants/         # Default configurations & settings
+│   │   └── utils/             # Formatters, sound utilities, date helpers
+│   ├── features/              # Feature-oriented domain modules
+│   │   ├── persona/           # Persona registry, switcher modal, persona context
+│   │   ├── theme/             # OKLCH token manager, dynamic ThemeProvider
+│   │   ├── dashboard/         # Clock, contextual greeting, search bar, quote banner
+│   │   ├── quicklinks/        # Quick links dock, add/edit modal, favicon helper
+│   │   ├── missions/          # Daily quest board, mission item, priority tags
+│   │   ├── progression/       # XP engine, level calculation, streak tracker, HUD
+│   │   └── settings/          # Settings slide-over drawer, JSON export/import
+│   ├── newtab/                # Main entrypoint HTML, React root, layout shell
+│   └── styles/                # Tailwind CSS v4 entrypoint, base design tokens
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts
@@ -67,8 +68,8 @@ persona/
 
 ---
 
-## 5. Collaboration & Session Workflow
-1. **Always read `AGENTS.md` and `docs/PROJECT_CONTEXT.md` first.**
-2. **Review `docs/DECISIONS.md` before proposing architecture changes.**
-3. **Keep `docs/CHANGELOG.md` updated with completed changes.**
-4. **Adhere to local-first Chrome extension performance requirements (<100ms load time).**
+## 5. Multi-AI Collaboration & Development Protocol
+1. **Source of Truth:** Never rely on conversation memory alone; inspect the repository and `/docs/` at the start of every session.
+2. **Phase Boundary:** Do not skip ahead or implement unapproved features. Build incrementally following `docs/ROADMAP.md`.
+3. **No Bloat:** Keep dependencies minimal. Every package must be justified against the <80ms cold start performance budget.
+4. **Local-First Privacy:** All user data remains strictly local in `chrome.storage.local`. Zero remote telemetry.

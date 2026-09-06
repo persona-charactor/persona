@@ -5,6 +5,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.2.0] - 2026-09-06 — Product Architecture & Specification (Phase 1)
+
+### Added
+- **User Journey Specification:** Defined complete first-time onboarding, active daily session, and returning user streak validation workflows.
+- **Strict MVP Boundaries:** Documented ruthless classification into MUST HAVE, SHOULD HAVE, LATER, and FUTURE categories with rationale.
+- **Persona & Theme Engine Models:** Formalized TypeScript schemas for Personas, Traits, Principles, Greetings, and dynamic OKLCH theme tokens.
+- **Mission & Quest Domain:** Specified mission CRUD schema, completion mechanics, and daily reset rules.
+- **Progression & RPG Engine:** Formulated quadratic leveling formula ($\text{Level} = \lfloor \sqrt{\text{Total XP} / 100} \rfloor + 1$), XP values, and consecutive streak validation algorithm.
+- **Storage Strategy:** Dual-mode abstraction layer (`IStorageService`) targeting `chrome.storage.local` with browser `localStorage` fallback.
+- **Design System Blueprint:** Detailed token scales for Spacing, Radius, Glassmorphism, Typography, Buttons, Cards, Search Pill, and Quest Board.
+- **Extension Architecture:** Zero-background-worker Manifest V3 configuration prioritizing instant startup (<80ms) and local privacy.
+- **Architecture Decision Records:** Added ADR-007 (Feature-Oriented Architecture), ADR-008 (Zero Background Worker in MVP), ADR-009 (Strict MVP Boundaries), ADR-010 (Decoupled Future AI Interface), and ADR-011 (Quadratic Leveling Formula).
+
+---
+
 ## [0.1.0] - 2026-09-06 — Project Initialization (Phase 0)
 
 ### Added

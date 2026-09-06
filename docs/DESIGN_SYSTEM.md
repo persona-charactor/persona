@@ -2,132 +2,128 @@
 
 ---
 
-## 1. Aesthetic Philosophy: "Apple Elegance Meets Retro RPG"
+## 1. Aesthetic Foundation: Apple Polish + Retro RPG
 
-Persona New Tab fuses two distinct design disciplines into a unified visual language:
-
-```
-+───────────────────────────────────────────────────────────+
-│                 APPLE-INSPIRED FOUNDATION                 │
-│   • Generous whitespace         • Restrained hierarchy    │
-│   • Flawless typography         • Subtle glassmorphism    │
-│   • Ultra-smooth 60fps springs  • Minimalist chrome       │
-+───────────────────────────────────────────────────────────+
-                              +
-+───────────────────────────────────────────────────────────+
-│                   RETRO RPG STATUS LAYER                  │
-│   • XP progress bars            • Level badges & ranks    │
-│   • Daily quest cards           • Streak indicators       │
-│   • Monospace stat readouts     • Micro-gamified feedback │
-+───────────────────────────────────────────────────────────+
-                              +
-+───────────────────────────────────────────────────────────+
-│                PERSONA-SPECIFIC ATMOSPHERE                │
-│   • Contextual color tokens     • Ambient lighting/glows  │
-│   • Dynamic quotes & principles • Mindset-shifting mood   │
-+───────────────────────────────────────────────────────────+
-```
+The design language reconciles two complementary aesthetics:
+1. **Apple-Inspired Foundation:** Generous whitespace, refined typographic scale, subtle glassmorphism, hairline borders, restrained visual hierarchy, and 60fps physics-based transitions.
+2. **Retro RPG Telemetry Layer:** Clean monospace statistics, segmented XP bars, rank badges, streak indicators, and micro-gamified completion cues.
+3. **Persona Atmosphere:** Perceptually uniform OKLCH color palettes, subtle ambient glows, and contextual principles.
 
 ---
 
-## 2. Core Tokens & Color System
+## 2. Design Tokens
 
-To achieve maximum visual fidelity across both light and dark displays, colors are defined using the **OKLCH** color space. Dark mode is the primary baseline.
+### 2.1 Spacing Scale
+| Token | Value | Rem | Typical Usage |
+| :--- | :--- | :--- | :--- |
+| `space-1` | 4px | 0.25rem | Micro-gap between badge and icon |
+| `space-2` | 8px | 0.5rem | Inline tag padding, icon button padding |
+| `space-3` | 12px | 0.75rem | Mission row vertical padding |
+| `space-4` | 16px | 1.0rem | Standard card internal padding |
+| `space-5` | 20px | 1.25rem | Input horizontal padding |
+| `space-6` | 24px | 1.5rem | Grid gap between modules |
+| `space-8` | 32px | 2.0rem | Section spacing |
+| `space-12`| 48px | 3.0rem | Hero clock to search bar margin |
+| `space-16`| 64px | 4.0rem | Top/bottom viewport padding |
 
-### 2.1 Universal Base Tokens
-- **Surface Elevation:**
-  - `bg-canvas`: The deepest atmospheric background layer.
-  - `surface-glass`: `rgba(var(--card-rgb), 0.60)` with `backdrop-filter: blur(24px) saturate(180%)`.
-  - `surface-glass-hover`: `rgba(var(--card-rgb), 0.75)` with enhanced border luminance.
-  - `border-subtle`: `oklch(1 0 0 / 0.08)` (hairline 1px border for high-precision division).
-  - `border-focus`: `oklch(var(--accent-lch) / 0.5)` with `box-shadow: 0 0 16px var(--accent-glow)`.
+### 2.2 Border Radius Scale
+| Token | Value | Usage |
+| :--- | :--- | :--- |
+| `radius-sm` | 8px | Small buttons, status badges, tooltips |
+| `radius-md` | 14px | Mission items, quick link pills |
+| `radius-lg` | 20px | Module cards, modals, search pill |
+| `radius-full`| 9999px | Circular avatars, streak counter pill |
 
----
-
-## 3. Archetype Atmospheric Presets
-
-Each persona delivers a tailored visual atmosphere via CSS tokens:
-
-### 1. The Vigilante (Tactical Night)
-- **Mood:** Tactical nocturnal focus, shadows, high-tech command center.
-- **Background:** Deep obsidian / carbon (`oklch(0.10 0.01 260)`).
-- **Surface:** Translucent tactical charcoal (`oklch(0.15 0.01 260 / 0.70)`).
-- **Accent:** Tactical Amber HUD (`oklch(0.75 0.16 65)`).
-- **Glow:** Subdued amber radiance (`oklch(0.75 0.16 65 / 0.18)`).
-- **Typography:** Sleek, sharp sans-serif with monospace telemetry.
-
-### 2. The Stoic (Marble & Stone)
-- **Mood:** Serenity, contemplation, timeless classical clarity.
-- **Background:** Warm basalt & Roman marble (`oklch(0.14 0.01 60)`).
-- **Surface:** Smooth stone glass (`oklch(0.20 0.01 60 / 0.65)`).
-- **Accent:** Imperial Bronze (`oklch(0.72 0.11 75)`).
-- **Glow:** Subtle warm bronze halo (`oklch(0.72 0.11 75 / 0.15)`).
-- **Typography:** Elegant editorial serif for principles, clean neutral sans for tasks.
-
-### 3. The Strategist (Deep Ocean & Gold)
-- **Mood:** Cold calculation, grand vision, quiet psychological supremacy.
-- **Background:** Midnight navy (`oklch(0.11 0.03 250)`).
-- **Surface:** Frosted navy crystal (`oklch(0.17 0.03 250 / 0.70)`).
-- **Accent:** Refined Royal Gold (`oklch(0.80 0.14 85)`).
-- **Glow:** Soft golden luminescence (`oklch(0.80 0.14 85 / 0.16)`).
-- **Typography:** High-legibility precision sans-serif.
-
-### 4. The Ronin (Ink & Vermilion)
-- **Mood:** Solitary discipline, martial focus, iron willpower.
-- **Background:** Japanese sumi-e ink charcoal (`oklch(0.12 0.005 0)`).
-- **Surface:** Textured ink glass (`oklch(0.18 0.005 0 / 0.75)`).
-- **Accent:** Temple Vermilion (`oklch(0.60 0.22 25)`).
-- **Glow:** Striking crimson-vermilion pulse (`oklch(0.60 0.22 25 / 0.20)`).
-- **Typography:** Stark, disciplined typography with deliberate spacing.
+### 2.3 Glassmorphism & Elevation
+- **Canvas Base:** `var(--bg-primary)` — deepest background layer.
+- **Glass Surface:** `backdrop-filter: blur(24px) saturate(180%); background-color: var(--card-bg); border: 1px solid var(--border-subtle);`
+- **Glass Surface Hover:** `background-color: var(--bg-hover); border-color: oklch(1 0 0 / 0.15); box-shadow: 0 8px 32px -8px var(--accent-glow);`
+- **Focus Ring:** `outline: none; box-shadow: 0 0 0 2px var(--border-focus), 0 0 16px var(--accent-glow);`
 
 ---
 
-## 4. Typography Hierarchy
+## 3. Typography Hierarchy
 
-| Level | Size | Weight | Line Height | Tracking | Usage |
+| Level | Font Stack | Size | Weight | Tracking | Purpose |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Hero Display** | 64px–80px | 200 (Ultralight) / 300 (Light) | 1.05 | -0.03em | Central Time / Clock |
-| **Heading 1** | 24px–28px | 600 (Semibold) | 1.2 | -0.02em | Section titles, Persona Name |
-| **Heading 2** | 18px–20px | 500 (Medium) | 1.3 | -0.01em | Card headers, Modal titles |
-| **Body Large** | 16px | 400 (Regular) / 500 | 1.5 | 0 | Persona Quotes & Principles |
-| **Body Base** | 14px | 400 (Regular) | 1.4 | 0 | Quest titles, search input, quick links |
-| **Caption / Mono** | 11px–12px | 500 (Mono) | 1.2 | +0.05em | XP metrics, streak count, level tags |
+| **Hero Display** | System Sans (SF Pro / Inter) | 72px | 200 (Light) | -0.035em | Main Digital Clock |
+| **Heading 1** | System Sans | 24px | 600 (Semibold) | -0.02em | Section Titles, Modal Headers |
+| **Heading 2** | System Sans | 18px | 500 (Medium) | -0.01em | Card Titles, Drawer Titles |
+| **Body Large** | System Sans / Serif Accent | 16px | 400 (Regular) | 0.0em | Persona Quotes & Principles |
+| **Body Base** | System Sans | 14px | 400 (Regular) | 0.0em | Mission Text, Search Input |
+| **Telemetry / Mono**| System Mono (SF Mono / JetBrains) | 12px | 500 (Medium) | +0.05em | XP Counters, Level Tags, Dates |
+| **Micro Caption** | System Mono | 10px | 600 (Semibold) | +0.08em | Category Badges (`[FOCUS]`) |
 
 ---
 
-## 5. Component Blueprints
+## 4. UI Component Specifications
 
-### 5.1 Persona HUD & Progression Bar (Top Bar)
-- **Position:** Fixed or floating at top header.
-- **Left:** Active Persona Badge (e.g., `[ THE VIGILANTE ]`) with subtle click-to-switch modal trigger.
-- **Center:** Level & XP Indicator (e.g., `LVL 04` • `[======----] 450/1000 XP`).
-- **Right:** Streak Flame (e.g., `🔥 7 DAYS`) and Settings Gear.
+### 4.1 Digital Clock & Contextual Greeting
+- **Clock:** Clean 12h/24h readout with ultra-light typography (`font-weight: 200`). Colon pulse is subtle or static.
+- **Greeting:** Elegant secondary text below the clock:
+  - Format: `[TIME OF DAY GREETING], [PERSONA TITLE]. [CONTEXTUAL DIRECTIVE].`
+  - Example: *"Good morning, Ronin. Focus your blade."*
 
-### 5.2 Central Command Hub (Middle Section)
-- **Digital Clock:** Large, Apple-style minimalist typography with optional seconds and date format.
-- **Contextual Greeting:** Mindset statement tailored to time of day and active persona.
-- **Omnibox Search Bar:** Minimal pill with glassmorphism, instant focus on `/` keypress, switchable engines (Google, DuckDuckGo, Brave).
+### 4.2 Omnibox Search Bar
+- **Dimensions:** Width: `min(100%, 540px)`, Height: `48px`.
+- **Styling:** Floating glass pill with 1px border.
+- **Micro-Interaction:** Pressing `/` anywhere on the page instantly activates focus and selects existing text.
+- **Placeholder:** Dynamic indicator showing active engine: *"Search Google or enter URL (Press / to focus)..."*
 
-### 5.3 Daily Quests / Mission Board (Interactive Grid)
-- Structured as daily missions rather than mundane to-dos.
-- Categorized by tag: `[DISCIPLINE]`, `[FOCUS]`, `[PHYSICAL]`, `[CRAFT]`.
-- Interactive completion checkbox triggers a subtle retro audio tick and an animated `+50 XP` floating pill.
-- Clean input field to quickly dispatch new missions.
+### 4.3 Daily Quest Board (Mission Component)
+- **Container:** Glass card with header: `ACTIVE DIRECTIVES` + count indicator `(3/5)`.
+- **Mission Row:**
+  - Left: Interactive checkbox with subtle retro checkmark and tactile click.
+  - Middle: Mission title (crosses out with smooth opacity reduction when completed).
+  - Right: Category badge (`[FOCUS]`, `[DISCIPLINE]`) + XP reward tag (`+50 XP`).
+  - Hover: Reveals quick delete button (`×`).
+- **Quick-Add Input:** Inline bottom input: *"Enter new directive and press Enter..."* (+ category selector).
 
-### 5.4 Identity Principle & Quote Banner (Bottom Section)
-- Displays an impactful thought, principle, or quote associated with the active persona.
-- Subtle fade-in animation on mount.
-- Option to refresh quote or view the underlying core principle.
+### 4.4 Retro RPG HUD (Top Header)
+- **Persona Indicator:** Glass badge on the left: `[ THE VIGILANTE ]` with click handler to open Persona Switcher.
+- **Progression Bar (Center):**
+  - Level badge: `LVL 04`
+  - Segmented/smooth progress bar: 140px width, 6px height, rounded ends.
+  - XP readout: `450 / 900 XP` in monospace font.
+- **Streak Flame (Right):** Orange-amber flame icon with consecutive day counter: `🔥 7 DAYS`.
+- **Settings Trigger:** Minimal gear icon button.
 
-### 5.5 Quick Links Launcher (Dock)
-- Minimalist icon pills with favicon integration and subtle hover elevation.
-- Clean "+ Add" modal for frequently accessed URLs.
-- Fully keyboard accessible (1-9 numeric shortcuts optional).
+### 4.5 Persona Switcher Modal
+- **Overlay:** Backdrop blur with dark scrim.
+- **Cards Grid:** 4 archetypes rendered side-by-side:
+  - Atmospheric preview swatch.
+  - Persona title and archetype subtitle.
+  - Core philosophy tagline.
+  - "Embody Mindset" primary action button.
+
+### 4.6 Settings Slide-Over Drawer
+- **Position:** Slides in smoothly from right viewport edge (380px width).
+- **Controls:**
+  - Search engine dropdown (Google, DuckDuckGo, Brave, Bing).
+  - Clock format toggle (12-hour vs 24-hour, show seconds).
+  - Sound effects toggle (tactile mission audio cues).
+  - Data management: Export JSON, Import JSON, Reset Data.
 
 ---
 
-## 6. Micro-Interactions & Animation Guidelines
+## 5. Responsiveness & Scaling
 
-- **Duration:** All transitions must complete within `150ms–250ms` to prevent sluggishness.
-- **Easing:** Standard Apple ease-out cubic-bezier: `cubic-bezier(0.16, 1, 0.3, 1)`.
-- **Haptic / Sound (Optional):** Crisp, subtle 8-bit or tactile mechanical clicks on mission completion (always toggleable in Settings).
+- **Target Breakpoints:**
+  - Standard Laptops: 1280×800 to 1440×900
+  - Desktop 1080p: 1920×1080
+  - Widescreen 1440p / 4K: 2560×1440, 3840×2160
+- **Windows Display Scaling:** Tested and optimized for 125%, 150%, and 175% system DPI scaling.
+- **Centering Strategy:** Main command hub is centered vertically (`min-h-screen flex flex-col justify-between`) with a constrained max width (`max-w-5xl mx-auto px-6`). Content never requires vertical scrolling on standard laptop displays.
+
+---
+
+## 6. Accessibility & Usability Standards
+
+- **Contrast Ratios:** All body text meets or exceeds WCAG AA standard (minimum 4.5:1 against dark backgrounds).
+- **Full Keyboard Navigation:**
+  - `Tab` / `Shift+Tab`: Logical flow through all interactive elements.
+  - `/`: Focus search input.
+  - `Space` / `Enter`: Toggle mission completion.
+  - `Escape`: Close modals and drawers.
+- **Reduced Motion:** Fully honors `@media (prefers-reduced-motion: reduce)` by disabling ambient glows and animated transitions.
+- **Semantic ARIA:** Proper labels for icon buttons (`aria-label="Settings"`), quest checkboxes (`role="checkbox" aria-checked="true"`), and modals (`role="dialog"`).
