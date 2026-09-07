@@ -1,6 +1,12 @@
 import type { PersonaDefinition } from './persona';
 import type { Mission } from './mission';
 import type { UserProgression } from './progression';
+import type { UserPreferences } from './preferences';
+import type { LocalProfile } from './profile';
+import type { UserIdentity } from './identity';
+import type { Goal } from './goal';
+import type { Habit } from './habit';
+import type { AIMemoryItem, AISettings } from './ai';
 
 export interface QuickLinkItem {
   id: string;
@@ -20,12 +26,20 @@ export interface AppSettings {
 
 export interface AppStorageSchema {
   version: number;
+  identity: UserIdentity;
+  profile: LocalProfile;
+  preferences: UserPreferences;
   activePersonaId: string;
   customPersonas: PersonaDefinition[];
   missions: Mission[];
   progression: UserProgression;
   quickLinks: QuickLinkItem[];
   settings: AppSettings;
+  goals: Goal[];
+  habits: Habit[];
+  aiMemories: AIMemoryItem[];
+  aiSettings: AISettings;
+  stickyNotes?: import('./stickyNote').StickyNote[];
 }
 
 export type StorageKey = keyof AppStorageSchema;

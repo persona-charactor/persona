@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="spRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f87171" />
+      <stop offset="50%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+    <linearGradient id="spBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="60%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+  <!-- Atmospheric Web Circle -->
+  <circle cx="300" cy="380" r="280" fill="url(#spRed)" opacity="0.2" />
+
+  <!-- Torso & Blue Insets -->
+  <path d="M160 460 C200 410 400 410 440 460 L480 780 L120 780 Z" fill="url(#spBlue)" />
+  <path d="M220 430 L380 430 L350 780 L250 780 Z" fill="url(#spRed)" />
+
+  <!-- Spider Chest Emblem -->
+  <path d="M300 460 L292 485 L285 495 C285 515 292 535 300 545 C308 535 315 515 315 495 L308 485 Z" fill="#0f172a" />
+  <path d="M292 480 L265 450 L240 470" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none" />
+  <path d="M308 480 L335 450 L360 470" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none" />
+  <path d="M290 500 L250 490 L230 520" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none" />
+  <path d="M310 500 L350 490 L370 520" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none" />
+
+  <!-- Head & Mask -->
+  <path d="M220 250 C220 140 380 140 380 250 C380 340 340 380 300 380 C260 380 220 340 220 250 Z" fill="url(#spRed)" stroke="#991b1b" stroke-width="3" />
+
+  <!-- Web Lines on Mask -->
+  <path d="M300 150 L300 380" stroke="#0f172a" stroke-width="2.5" />
+  <path d="M220 250 L380 250" stroke="#0f172a" stroke-width="2.5" />
+  <path d="M240 180 L360 320" stroke="#0f172a" stroke-width="2" />
+  <path d="M360 180 L240 320" stroke="#0f172a" stroke-width="2" />
+  <!-- Concentric Web Rings -->
+  <circle cx="300" cy="250" r="35" stroke="#0f172a" stroke-width="2" fill="none" />
+  <circle cx="300" cy="250" r="75" stroke="#0f172a" stroke-width="2" fill="none" />
+
+  <!-- Expressive White Spider-Lenses -->
+  <path d="M240 220 C270 215 285 240 288 275 C275 285 250 280 235 255 Z" fill="#ffffff" stroke="#0f172a" stroke-width="6" stroke-linejoin="round" />
+  <path d="M360 220 C330 215 315 240 312 275 C325 285 350 280 365 255 Z" fill="#ffffff" stroke="#0f172a" stroke-width="6" stroke-linejoin="round" />
+</svg>

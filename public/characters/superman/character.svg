@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="hcSolar" cx="50%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.45" />
+      <stop offset="35%" stop-color="#0284c7" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#030712" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hcSuit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="50%" stop-color="#1e40af" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="hcCape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dc2626" />
+      <stop offset="60%" stop-color="#991b1b" />
+      <stop offset="100%" stop-color="#450a0a" />
+    </linearGradient>
+    <linearGradient id="hcGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+  </defs>
+
+  <!-- Radiant Solar Backlight -->
+  <circle cx="300" cy="300" r="280" fill="url(#hcSolar)" />
+
+  <!-- Crimson Billowing Cape draped over broad shoulders -->
+  <path d="M120 780 C110 440 180 340 220 330 L380 330 C420 340 490 440 480 780 Z" fill="url(#hcCape)" />
+
+  <!-- Sculpted Athletic Torso (Textured Man of Steel suit) -->
+  <path d="M180 420 L160 480 L190 780 L410 780 L440 480 L420 420 Z" fill="url(#hcSuit)" stroke="#1e3a8a" stroke-width="2" />
+
+  <!-- The Iconic Kryptonian "S" Shield of Hope (House of El) -->
+  <polygon points="300,430 385,465 355,570 300,600 245,570 215,465" fill="#dc2626" stroke="url(#hcGold)" stroke-width="6" stroke-linejoin="round" />
+  <polygon points="300,442 370,472 345,558 300,582 255,558 230,472" fill="url(#hcGold)" />
+  <!-- Red S Glyphs in Negative Space -->
+  <path d="M335 485 C320 475 285 470 270 490 C250 515 310 525 315 540 C320 560 280 570 260 555" stroke="#dc2626" stroke-width="14" stroke-linecap="round" fill="none" />
+
+  <!-- Strong Heroic Cavill Neck & Chiseled Jawline -->
+  <path d="M260 330 L260 410 C285 425 315 425 340 410 L340 330 Z" fill="#fed7aa" />
+  <path d="M235 240 C235 340 265 365 300 365 C335 365 365 340 365 240 C365 200 345 190 300 190 C255 190 235 200 235 240 Z" fill="#fed7aa" />
+
+  <!-- Chiseled Henry Cavill Features -->
+  <path d="M255 258 L285 264" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round" />
+  <ellipse cx="270" cy="274" rx="11" ry="7" fill="#ffffff" />
+  <circle cx="271" cy="274" r="5" fill="#0284c7" />
+  <circle cx="271" cy="274" r="2.2" fill="#090d16" />
+
+  <path d="M345 258 L315 264" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round" />
+  <ellipse cx="330" cy="274" rx="11" ry="7" fill="#ffffff" />
+  <circle cx="329" cy="274" r="5" fill="#0284c7" />
+  <circle cx="329" cy="274" r="2.2" fill="#090d16" />
+
+  <!-- Classic Dark Swept-Back Hair with Signature Spit-Curl -->
+  <path d="M230 220 C230 140 370 140 370 220 C370 170 330 160 300 160 C260 160 240 180 230 220 Z" fill="#090d16" />
+  <!-- Signature Spit Curl on Forehead -->
+  <path d="M295 180 Q305 215 290 230 Q285 210 295 180 Z" fill="#090d16" />
+</svg>

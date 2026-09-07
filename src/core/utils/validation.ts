@@ -26,6 +26,52 @@ export function validateStorageData(data: unknown): AppStorageSchema {
 
   return {
     version: typeof record['version'] === 'number' ? record['version'] : DEFAULT_STORAGE_DATA.version,
+    identity:
+      record['identity'] && typeof record['identity'] === 'object'
+        ? { ...DEFAULT_STORAGE_DATA.identity, ...(record['identity'] as object) }
+        : DEFAULT_STORAGE_DATA.identity,
+    profile:
+      record['profile'] && typeof record['profile'] === 'object'
+        ? { ...DEFAULT_STORAGE_DATA.profile, ...(record['profile'] as object) }
+        : DEFAULT_STORAGE_DATA.profile,
+    preferences:
+      record['preferences'] && typeof record['preferences'] === 'object'
+        ? {
+            ...DEFAULT_STORAGE_DATA.preferences,
+            appearance: {
+              ...DEFAULT_STORAGE_DATA.preferences.appearance,
+              ...((record['preferences'] as Record<string, unknown>)['appearance'] as object || {})
+            },
+            dashboard: {
+              ...DEFAULT_STORAGE_DATA.preferences.dashboard,
+              ...((record['preferences'] as Record<string, unknown>)['dashboard'] as object || {})
+            },
+            search: {
+              ...DEFAULT_STORAGE_DATA.preferences.search,
+              ...((record['preferences'] as Record<string, unknown>)['search'] as object || {})
+            },
+            clock: {
+              ...DEFAULT_STORAGE_DATA.preferences.clock,
+              ...((record['preferences'] as Record<string, unknown>)['clock'] as object || {})
+            },
+            quickLinks: {
+              ...DEFAULT_STORAGE_DATA.preferences.quickLinks,
+              ...((record['preferences'] as Record<string, unknown>)['quickLinks'] as object || {})
+            },
+            missions: {
+              ...DEFAULT_STORAGE_DATA.preferences.missions,
+              ...((record['preferences'] as Record<string, unknown>)['missions'] as object || {})
+            },
+            progression: {
+              ...DEFAULT_STORAGE_DATA.preferences.progression,
+              ...((record['preferences'] as Record<string, unknown>)['progression'] as object || {})
+            },
+            accessibility: {
+              ...DEFAULT_STORAGE_DATA.preferences.accessibility,
+              ...((record['preferences'] as Record<string, unknown>)['accessibility'] as object || {})
+            }
+          }
+        : DEFAULT_STORAGE_DATA.preferences,
     activePersonaId:
       typeof record['activePersonaId'] === 'string' && record['activePersonaId'].length > 0
         ? record['activePersonaId']
@@ -42,6 +88,13 @@ export function validateStorageData(data: unknown): AppStorageSchema {
     settings:
       record['settings'] && typeof record['settings'] === 'object'
         ? { ...DEFAULT_STORAGE_DATA.settings, ...(record['settings'] as object) }
-        : DEFAULT_STORAGE_DATA.settings
+        : DEFAULT_STORAGE_DATA.settings,
+    goals: Array.isArray(record['goals']) ? record['goals'] : DEFAULT_STORAGE_DATA.goals,
+    habits: Array.isArray(record['habits']) ? record['habits'] : DEFAULT_STORAGE_DATA.habits,
+    aiMemories: Array.isArray(record['aiMemories']) ? record['aiMemories'] : DEFAULT_STORAGE_DATA.aiMemories,
+    aiSettings:
+      record['aiSettings'] && typeof record['aiSettings'] === 'object'
+        ? { ...DEFAULT_STORAGE_DATA.aiSettings, ...(record['aiSettings'] as object) }
+        : DEFAULT_STORAGE_DATA.aiSettings
   };
 }

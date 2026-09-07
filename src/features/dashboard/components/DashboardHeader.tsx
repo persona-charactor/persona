@@ -1,74 +1,129 @@
 import React from 'react';
-import { Compass, Settings, Shield } from 'lucide-react';
+import { Settings, Bot, SlidersHorizontal, CheckSquare, Compass } from 'lucide-react';
 import { usePersona } from '../../persona/context/PersonaContext';
+import { useMissions } from '../../missions/hooks/useMissions';
 
 interface DashboardHeaderProps {
   onOpenPersonaSwitcher: () => void;
   onOpenSettings: () => void;
+  onOpenAIAssistant?: () => void;
+  onOpenCommandCenter?: () => void;
+  onToggleMissions?: () => void;
+  isMissionsOpen?: boolean;
+  missionsButtonRef?: React.RefObject<HTMLButtonElement | null>;
 }
 
 export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
   onOpenPersonaSwitcher,
-  onOpenSettings
+  onOpenSettings,
+  onOpenAIAssistant,
+  onOpenCommandCenter,
+  onToggleMissions,
+  isMissionsOpen = false,
+  missionsButtonRef
 }) => {
   const { currentPersona } = usePersona();
+  const { missions } = useMissions({ personaId: currentPersona.id });
+  const activeMissionCount = missions.filter((m) => !m.completed).length;
 
   return (
-    <header className="flex items-center justify-between w-full max-w-5xl mx-auto py-4 select-none">
-      {/* Active Persona Pill / Trigger */}
-      <button
-        type="button"
-        onClick={onOpenPersonaSwitcher}
-        title="Switch Mindset Persona"
-        className="group flex items-center gap-3 px-3.5 py-2 rounded-2xl transition-all duration-200 border border-[var(--border-subtle)] hover:border-white/20 cursor-pointer shadow-sm"
-        style={{
-          backgroundColor: 'var(--bg-secondary)',
-          backdropFilter: 'blur(20px)'
-        }}
-      >
-        <div
-          className="w-7 h-7 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105"
-          style={{
-            backgroundColor: 'var(--bg-hover)',
-            color: 'var(--accent)',
-            border: '1px solid var(--border-subtle)'
-          }}
-        >
-          <Shield className="w-3.5 h-3.5" />
-        </div>
-
-        <div className="text-left">
-          <div className="flex items-center gap-1.5">
-            <span className="text-xs font-semibold tracking-tight text-[var(--text-primary)]">
-              {currentPersona.displayName}
-            </span>
-            <span
-              className="w-1.5 h-1.5 rounded-full"
-              style={{ backgroundColor: 'var(--accent)' }}
-            />
-          </div>
-          <p className="text-[10px] font-mono text-[var(--text-muted)] tracking-wider">
-            {currentPersona.archetype}
-          </p>
-        </div>
-
-        <Compass className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent)] ml-1 transition-colors" />
-      </button>
-
-      {/* Settings Action Button */}
+    <header className="flex items-center justify-end w-full px-4 sm:px-6 md:px-8 py-2.5 select-none z-30 flex-shrink-0">
+      {/* Action Controls Group: [ Characters ] [ ✓ Missions ] [ Intel ] [ ⚙ ] */}
       <div className="flex items-center gap-2">
         <button
           type="button"
-          onClick={onOpenSettings}
-          title="Dashboard Settings"
-          aria-label="Dashboard Settings"
-          className="w-9 h-9 rounded-2xl flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20 transition-all border border-[var(--border-subtle)] cursor-pointer shadow-sm"
+          onClick={onOpenPersonaSwitcher}
+          title="Characters & Mindset Selection (C)"
+          aria-label="Characters & Mindset Selection"
+          className="group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20 transition-all border border-[var(--border-subtle)] cursor-pointer shadow-sm text-xs font-mono"
           style={{
             backgroundColor: 'var(--bg-secondary)',
             backdropFilter: 'blur(20px)'
           }}
         >
-          <Settings className="w-4 h-4 hover:rotate-45 transition-transform duration-300" />
+          <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent)] group-hover:rotate-90 transition-transform duration-300" />
+          <span>Characters</span>
+        </button>
+
+        {onToggleMissions && (
+          <button
+            ref={missionsButtonRef}
+            type="button"
+            onClick={onToggleMissions}
+            title="Missions & Objectives"
+            aria-label="Missions & Objectives"
+            className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono border transition-all cursor-pointer shadow-sm ${
+              isMissionsOpen
+                ? 'border-[var(--accent)] text-[var(--text-primary)]'
+                : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20'
+            }`}
+            style={{
+              backgroundColor: isMissionsOpen ? 'var(--bg-hover)' : 'var(--bg-secondary)',
+              backdropFilter: 'blur(20px)'
+            }}
+          >
+            <CheckSquare className="w-3.5 h-3.5 text-[var(--accent)] group-hover:scale-110 transition-transform" />
+            <span>Missions</span>
+            {activeMissionCount > 0 && (
+              <span
+                className="text-[10px] font-mono px-1.5 py-0.2 rounded font-semibold leading-tight"
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  color: 'var(--accent-contrast, #000)'
+                }}
+              >
+                {activeMissionCount}
+              </span>
+            )}
+          </button>
+        )}
+
+        {onOpenCommandCenter && (
+          <button
+            type="button"
+            onClick={onOpenCommandCenter}
+            title="Life Command Center (O)"
+            aria-label="Life Command Center"
+            className="group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20 transition-all border border-[var(--border-subtle)] cursor-pointer shadow-sm text-xs font-mono"
+            style={{
+              backgroundColor: 'var(--bg-secondary)',
+              backdropFilter: 'blur(20px)'
+            }}
+          >
+            <Compass className="w-3.5 h-3.5 text-[var(--accent)] group-hover:rotate-45 transition-transform duration-300" />
+            <span className="hidden sm:inline">Life OS</span>
+          </button>
+        )}
+
+        {onOpenAIAssistant && (
+          <button
+            type="button"
+            onClick={onOpenAIAssistant}
+            title="Ask Persona Companion (Cmd+K / Ctrl+J)"
+            aria-label="Ask Persona Companion"
+            className="group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20 transition-all border border-[var(--border-subtle)] cursor-pointer shadow-sm text-xs font-mono"
+            style={{
+              backgroundColor: 'var(--bg-secondary)',
+              backdropFilter: 'blur(20px)'
+            }}
+          >
+            <Bot className="w-3.5 h-3.5 text-[var(--accent)] group-hover:scale-110 transition-transform" />
+            <span className="hidden sm:inline">Intel</span>
+          </button>
+        )}
+
+        <button
+          type="button"
+          onClick={onOpenSettings}
+          title="Dashboard Settings (,)"
+          aria-label="Dashboard Settings"
+          className="w-8 h-8 rounded-xl flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20 transition-all border border-[var(--border-subtle)] cursor-pointer shadow-sm"
+          style={{
+            backgroundColor: 'var(--bg-secondary)',
+            backdropFilter: 'blur(20px)'
+          }}
+        >
+          <Settings className="w-3.5 h-3.5 hover:rotate-45 transition-transform duration-300" />
         </button>
       </div>
     </header>

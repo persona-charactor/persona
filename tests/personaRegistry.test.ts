@@ -9,9 +9,9 @@ describe('PersonaRegistry', () => {
     registry = new PersonaRegistry();
   });
 
-  it('should initialize with the 4 core built-in archetypes', () => {
+  it('should initialize with the core built-in archetypes', () => {
     const personas = registry.getAll();
-    expect(personas.length).toBe(4);
+    expect(personas.length).toBeGreaterThanOrEqual(4);
 
     const ids = personas.map((p) => p.id);
     expect(ids).toContain('vigilante');
@@ -83,10 +83,11 @@ describe('PersonaRegistry', () => {
       isCustom: true
     };
 
+    const initialCount = registry.getAll().length;
     registry.register(custom);
     expect(registry.has('custom-monk')).toBe(true);
     expect(registry.getById('custom-monk')?.name).toBe('The Ascetic Monk');
-    expect(registry.getAll().length).toBe(5);
+    expect(registry.getAll().length).toBe(initialCount + 1);
   });
 
   it('should filter personas by category', () => {

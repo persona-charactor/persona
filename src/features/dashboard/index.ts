@@ -5,4 +5,7 @@ export * from './components/Greeting';
 export * from './components/SearchBar';
 export * from './components/PersonaPrincipleCard';
 export * from './components/DashboardHeader';
-export * from './components/SettingsModalStub';
+export * from './components/CharacterEnvironmentBackground';
+export * from './components/characterArtworks';
+export * from './components/TimeWeatherPanel';
+export * from './components/CenterCharacterHero';

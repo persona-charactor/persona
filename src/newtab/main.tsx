@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom/client';
 import { App } from './App';
 import { ErrorBoundary } from './ErrorBoundary';
 import { PersonaProvider } from '../features/persona';
+import { PreferencesProvider } from '../features/settings';
+import { AuthProvider } from '../core/auth/AuthContext';
 import '../styles/index.css';
 
 const rootElement = document.getElementById('root');
@@ -14,9 +16,13 @@ if (!rootElement) {
 ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
     <ErrorBoundary>
-      <PersonaProvider>
-        <App />
-      </PersonaProvider>
+      <AuthProvider>
+        <PreferencesProvider>
+          <PersonaProvider>
+            <App />
+          </PersonaProvider>
+        </PreferencesProvider>
+      </AuthProvider>
     </ErrorBoundary>
   </React.StrictMode>
 );

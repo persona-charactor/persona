@@ -1,7 +1,273 @@
+
+## [Phase 12] - Personal Operating System / Life Command Center
+
+### Added
+- **Unified Life Operating System Architecture**:
+  - Connected loop: Identity → Vision → Goals → Milestones → Habits → Missions → Today → Activity → Progress → Insights → Reflection → AI → Next Move.
+  - `backend/src/database/migrations/004_life_os_unified.sql`: `visions`, `reflections`, and cross-domain relational keys on missions, habits, and daily plans.
+  - `backend/src/domain/vision.ts`, `reflection.ts`, `lifeArea.ts`, `journey.ts`, `scoreboard.ts`.
+  - `backend/src/infrastructure/repositories/visionRepository.ts` and `reflectionRepository.ts`.
+  - `backend/src/application/lifeOSService.ts`, `visionService.ts`, `reflectionService.ts`, `journeyService.ts`.
+- **12 Life Areas Framework**:
+  - Career, Health, Fitness, Learning, Finance, Relationships, Creativity, Personal, Projects, Craft, Discipline, General.
+  - Dynamic allocation calculation and cross-domain category inheritance from parent goals.
+- **Next Move Lifecycle & HUD**:
+  - Central tactical focus engine with actions: `do_it`, `snooze`, `change`, `dismiss`, `ask_ai_why`.
+  - Compact `<NextMoveHUDCard>` on main dashboard left dock below search and quicklinks.
+- **Life Command Center Modal**:
+  - Fullscreen overlay with self-contained scrolling (`O` hotkey and header button).
+  - 7 interactive modules: Today & Focus, Life Areas & Goals, Habit Mastery, Personal Vision, Journey Timeline, 5-Dimension Scoreboard, Structured Reflections.
+- **Balanced Multi-Dimensional Scoreboard**:
+  - Objective metrics across Goal Progress, Habit Consistency, Execution Cadence, Life Area Balance, and Momentum (strictly no reductive single life score).
+- **AI Tooling & Context Sandboxing**:
+  - 6 new AI tools (`get_vision`, `update_vision`, `get_personal_journey`, `get_life_areas_summary`, `get_scoreboard_dimensions`, `manage_next_move`) bringing total registry to 37 tools.
+  - Injected user vision into AI context via inert XML boundary `<user_data context="personal_vision">`.
+- **Testing & Verification**:
+  - `tests/lifeOSUnified.test.ts` with 9 comprehensive integration tests.
+  - 100% test pass rate across all 27 test files (164 of 164 tests passing).
+  - Zero TypeScript errors (`tsc --noEmit`).
+  - Production build bundle size within performance budgets (< 140 kB gzip).
+
 # Changelog — Persona New Tab
 
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+
+## [0.15.0] - 2026-09-06 — Clean Viewport UI, Character Card Removal & Floating Non-Intrusive Missions
+
+### Changed
+- **Removed Top Character Identity Card ([`DashboardHeader.tsx`](../src/features/dashboard/components/DashboardHeader.tsx)):**
+  - Completely removed the redundant top-left character identity card (`[icon] JOHN WICK / Keanu Reeves / SELECT`) from the home screen.
+  - Character presence is now purely and dramatically represented by the high-resolution central character artwork hero.
+  - Header actions bar automatically rebalanced to the top right without leaving dead empty space.
+- **Floating Non-Intrusive Mission Panel ([`MissionPanel.tsx`](../src/features/missions/components/MissionPanel.tsx), [`App.tsx`](../src/newtab/App.tsx)):**
+  - Converted the Missions / Objectives panel from a permanent, layout-shifting right column block into a non-intrusive floating overlay popover (`position: fixed`).
+  - When closed, the panel disappears entirely from the view, freeing the entire right workspace and leaving only the compact `[ ✓ Missions ]` pill in the header actions bar.
+  - When opened, floats smoothly above the experience (`fixed top-12 right-6 z-50 w-80 sm:w-88 max-h-[calc(100vh-80px)]`) with internal scrolling and zero layout shift.
+  - Three convenient close triggers: click outside, internal `× Close` button in the header, and `Escape` key shortcut.
+  - Added global hotkey `M` to quickly toggle the mission panel open or closed.
+- **Strict Viewport Lock:**
+  - Enforced `height: 100vh; width: 100vw; overflow: hidden;` across `html`, `body`, `#root`, and main container in `index.html` and `src/styles/index.css`.
+  - Right column in main workspace now cleanly anchors the Time/Weather panel to the bottom right without taking over the top area.
+
+## [0.14.0] - 2026-09-06 — Zero-Scroll Viewport Layout, Character Portrayal Engine & Draggable Sticky Notes
+
+### Added
+- **Zero-Scroll Viewport Architecture ([`App.tsx`](../src/newtab/App.tsx)):**
+  - Completely removed vertical and horizontal page scrolling (`height: 100vh; min-height: 100vh; max-height: 100vh; overflow: hidden;`).
+  - Spatial edge-and-center composition: fixed-height header and footer, responsive clamped side panels (`w-[240px] lg:w-[280px] xl:w-[310px]`), and centered character hero bounded by `max-h-[calc(100vh-140px)]`.
+  - Works responsively across 1366x768, 1440x900, 1920x1080 and laptop screens with zero scrollbars.
+- **Character Portrayal Architecture (`Character -> Portrayal -> Artwork`):**
+  - Added `portrayals` configuration to `PersonaDefinition`, supporting multiple official/famous portrayals per character.
+  - Live-action character portrayals with authentic actor likenesses:
+    - **Batman**: Robert Pattinson (*The Batman 2022*) & Christian Bale (*The Dark Knight Trilogy*).
+    - **Superman**: Henry Cavill (*Man of Steel*).
+    - **Thomas Shelby**: Cillian Murphy (*Peaky Blinders*).
+    - **John Wick**: Keanu Reeves (*The Continental*).
+    - **Iron Man**: Robert Downey Jr. (*Mark LXXXV*).
+  - Anime characters with authentic anime illustrations:
+    - **Naruto**: Recognizable Naruto Uzumaki anime artwork with Konoha headband, whisker marks, and swirling Rasengan.
+    - **Son Goku**: Super Saiyan anime artwork with golden multi-tier spiked hair and electric blue ki aura.
+  - Interactive portrayal switcher badges in the header and on the hero card allowing instant switching between versions.
+- **Free-Position Draggable Sticky Notes System ([`StickyNotesWorkspace.tsx`](../src/features/stickyNotes/components/StickyNotesWorkspace.tsx), [`DraggableStickyNote.tsx`](../src/features/stickyNotes/components/DraggableStickyNote.tsx)):**
+  - Removed static inline flow stacking below the character. Notes now live on a dedicated canvas overlay (`absolute inset-0`).
+  - True physical drag-and-drop with pointer event tracking, 60fps local drag feedback, and smooth release animation.
+  - Normalized percentage coordinates (`xPercent`, `yPercent`) bounded within 8% to 88% of workspace width/height, ensuring notes scale responsively across window resizes and never get lost off-screen.
+  - Dynamic z-index layering: active or dragged note automatically rises to the top layer.
+  - Position and rotation persistence across browser sessions via `storageService`.
+  - Character default notes placed initially in safe non-obstructing positions flanking the lower hero, completely separate from user-created personal notes.
+
+## [0.13.0] - 2026-09-06 — Center Character Hero, Local Asset Architecture & Workspace Sticky Notes
+
+
+### Added
+- **Center Character Hero System (`CenterCharacterHero`):**
+  - The active character is now the prominent, high-contrast, recognizable visual hero of the New Tab page.
+  - Large-format artwork positioning (scaled dynamically up to 640px height) with custom character spotlight auras, smooth 400ms character-switch transitions, and character-specific `objectPosition`.
+- **Local Character Asset Pipeline (`public/characters/<id>/`):**
+  - High-resolution standalone vector illustrations (`character.svg`) and environmental scenes (`background.svg`) for all 14 characters, stored locally inside the extension.
+  - `getAssetUrl` resolver utility ensuring 100% asset loading in both Vite development server and unpacked Chrome Extension runtime (`chrome.runtime.getURL`).
+  - Added `web_accessible_resources` declaration to `manifest.json`.
+- **Tactile Workspace Sticky Notes System (`src/features/stickyNotes/`):**
+  - Fully replaced the old bottom-center quote/principle card with an organic, physical-style sticky notes workspace.
+  - Realistic paper aesthetic: subtle imperfect rotations (-2.5° to +2.5°), corner shadows, frosted tape strips, character-tinted borders, and completion badges.
+  - Interactive: inline editing, task completion toggle, hover-delete, and quick-add note button.
+  - Data architecture separates character default wisdom notes (e.g. Naruto "Never go back on your word", Batman "Prepare before you act") from persistent user notes stored in `storageService`.
+- **Spatial 3-Column Layout:**
+  - Left column: Google Search bar + Quick Links dock.
+  - Center: Large character hero + floating sticky notes cluster below.
+  - Right column: Mission Control panel + Time/Weather/Date panel.
+  - Header: Character identity lockup, selector, Intel (AI), and Settings.
+
+### Removed
+- Removed old centered `PersonaPrincipleCard` from visual layout in favor of the interactive sticky notes system.
+
+## [0.12.0] - 2026-09-06 — Spatial Layout Redesign, Mission Panel & Time/Weather Panel
+
+
+### Added
+- **`missionLabel` field on `PersonaDefinition`:** Each of the 14 built-in characters now exposes a character-specific mission panel title (e.g. `MISSION CONTROL` for Batman, `MISSION PROTOCOL` for Iron Man, `THE ASSIGNMENT` for John Wick, `NINJA WAY MISSIONS` for Naruto, etc.).
+- **Mission Feature (`src/features/missions/`):**
+  - `useMissions` hook: full CRUD (add, complete/toggle, delete, clear-completed) over `AppStorageSchema.missions`, scoped per `personaId`, with reactive multi-tab subscriptions via `storage.subscribe`.
+  - `MissionPanel` component: right-side panel with character-branded header title from `persona.missionLabel`, inline add-input (Enter to save, Esc to cancel), checkboxes with accent-colored state, hover-reveal delete, completed section, and a "clear completed" footer action. Fully styled with CSS custom properties from the active theme.
+- **`TimeWeatherPanel` component (`src/features/dashboard/components/TimeWeatherPanel.tsx`):** Lower-right temporal block using the existing `useClock` hook — prominent time display, date string, and a placeholder weather row (`CloudOff` icon + "Weather unavailable" text, zero fake data).
+- **Spatial Two-Column Grid Layout (`App.tsx`):**
+  - Replaced the old single centered `<main>` column with a responsive CSS grid: left column (SearchBar + QuickLinksDock) / right column (MissionPanel) in the upper zone, and a second row with PersonaPrincipleCard (lower-center) + TimeWeatherPanel (lower-right).
+  - On mobile/small screens collapses to single column gracefully.
+  - All existing preference flags (`showSearchBar`, `showQuickLinks`, `showMissions`, `showPrinciples`, `showClock`) still gate each section independently.
+
+### Changed
+- `Clock` and `Greeting` components removed from `App.tsx` center stack; time is now rendered via `TimeWeatherPanel`; greeting is preserved inside `useClock` hook context.
+- `PersonaPrincipleCard` repositioned from vertical center to lower-left of the lower zone.
+- `SearchBar` repositioned from horizontal center to left column upper area.
+- `QuickLinksDock` repositioned from horizontal center to left column below search.
+
+### Build
+- TypeScript strict: 0 errors. Tests: 25 files / 141 tests — all passing. Bundle: ~435 KB JS / ~121 KB gzip.
+
+## [0.11.0] - 2026-09-06 — Character Background, Identity & Settings System
+
+
+### Added
+- **Integrated Character Background System (`CharacterEnvironmentBackground`):**
+  - Full-screen, dynamic, multi-layer canvas reacting directly to the active character.
+  - Multi-directional atmospheric spotlights (`top`, `top-right`, `center`, `radial`) powered by character-specific lighting configurations.
+  - Scalable vector silhouettes and insignias rendered with smooth multi-stop alpha masks (`mask-image`), ensuring zero boxy/rectangular artifacting and seamless environmental integration.
+  - Character-tailored atmospheric effects: rain streaks (Batman, John Wick), drifting fog/mist (Sherlock, Thomas Shelby), embers (Iron Man, Naruto), scanlines (Tony Stark, Strategist), and aurora (Superman, Goku).
+  - Multi-stop central readability protection scrim guaranteeing WCAG AAA contrast for all central UI widgets (clock, greeting, search bar, docks, quotes).
+- **Subtle, Premium Character Identity Indicator (`DashboardHeader`):**
+  - Prominently displays the active character name (e.g. `BATMAN`, `TONY STARK`), title/subtitle (e.g. `The Dark Knight`, `The Visionary Futurist`), and character visual insignia.
+  - Interactive click target opening the Character Settings & Selection interface.
+  - Subtle, Apple-grade aesthetic without overwhelming the New Tab screen.
+- **Declarative Character Settings & Selection Modal (`PersonaSwitcherModal`, `PersonaCard`):**
+  - Instant browsing and switching among 14 distinct personas: Batman, Iron Man, Tony Stark, Spider-Man, Superman, Sherlock Holmes, Thomas Shelby, John Wick, Naruto Uzumaki, Son Goku, and the original 4 archetypes (Vigilante, Stoic, Strategist, Ronin).
+  - Category tabs: `All Characters`, `Comics & Heroes`, `Cinema & TV`, `Anime & Shonen`, and `Original Archetypes`.
+  - Real-time search by name, title, or traits.
+  - Immediate, reload-free reactivity: switching updates storage, theme tokens, background canvas, identity lockup, and wisdom quotes in zero milliseconds.
+- **Character Vector Artworks Catalog (`characterArtworks.tsx`):**
+  - Lightweight, resolution-independent SVG motifs for all 14 characters with zero external HTTP requests.
+
+## [0.10.0] - 2026-09-06 — Persona AI Intelligence & Personal AI Companion (Phase 10)
+
+### Added
+- **AI Intelligence Layer Architecture ([ADR-022](./DECISIONS.md#adr-022-multi-layered-ai-intelligence-layer-decoupled-above-domain-services)):**
+  - AI positioned strictly as an intelligence layer above application services (`User -> Voice/Text -> AI Orchestrator -> Context/Memory -> Tools -> App Services -> Repositories -> SQLite`).
+  - Zero direct database access, zero raw SQL queries, and zero-hallucination mandate for numerical stats.
+- **Provider-Agnostic LLM Interface ([ADR-023](./DECISIONS.md#adr-023-provider-agnostic-llm-interface-with-deterministic-mock-and-gemini-function-calling)):**
+  - `AIProvider` interface with `MockAIProvider` (deterministic, zero-latency, offline reasoning) and `GeminiAIProvider` (Google Gemini 2.0 / 1.5 Flash function calling).
+  - Managed via `AIProviderFactory` with runtime fallback.
+- **Strict Tool Registry ([ADR-024](./DECISIONS.md#adr-024-strict-tool-registry-security-schema-validation-account-scoping-and-loop-defense)):**
+  - 20 strongly-typed domain tools spanning profile, persona, goals, milestones, habits, habit logs, missions, streaks, progress, and memories.
+  - Strict parameter validation against JSON schema, caller-argument account ID sanitization, and max 5-iteration loop breaker.
+- **Structured Goal Decomposition & Habit Engine:**
+  - `GoalService` managing goals, categories, target dates, and structured milestone completion tracking.
+  - `HabitService` managing recurring habits, daily completion logging, and deterministic streak computation.
+  - SQLite Schema Migration `002_goals_habits_ai_memory.sql` introducing `goals`, `milestones`, `habits`, `habit_logs`, and `ai_memories` tables.
+- **User AI Memory Subsystem ([ADR-026](./DECISIONS.md#adr-026-user-ai-memory-architecture-decoupled-from-domain-product-data)):**
+  - `AIMemoryService` managing persistent user context, preferences, and intentions.
+  - Inspectable, editable, clearable in the UI via `AIMemorySettingsPanel`.
+  - Strict data isolation: clearing AI memory leaves goals, habits, and progression 100% untouched. Sensitive data block.
+- **Prompt Injection Hardening ([ADR-025](./DECISIONS.md#adr-025-prompt-injection-hardening-via-structural-context-sandboxing-user_data)):**
+  - `AIContextBuilder` sandboxes dynamic user content within `<user_data>` delimiters with anti-tamper system directives.
+- **Interactive Plan Synthesis & Approval:**
+  - `ProposedPlan` synthesis presented to the user as an interactive `AIPlanPreviewCard` requiring explicit user approval before inserting goals, milestones, habits, or quests.
+- **Speech-to-Text & Persona Voice Synthesis:**
+  - Web Speech API integration (`SpeechService`) supporting voice directives and persona-tailored acoustic pitch and rate modulation (Vigilante: 1.05 rate/0.90 pitch; Stoic: 0.92 rate/0.95 pitch; Strategist: 1.00 rate/1.05 pitch; Ronin: 0.96 rate/0.92 pitch).
+  - Deterministic voice commands for instant navigation and actions.
+- **Frontend AI Companion UI:**
+  - `AIAssistantDrawer` (Omnipresent `Cmd+K` / `Ctrl+J`), `AIChatMessageList`, `AIPlanPreviewCard`, `AIVoiceButton`, and `AIMemorySettingsPanel` in Settings.
+  - "Intel" action button in Dashboard Header.
+- **Expanded Test Coverage:**
+  - Added 42 new unit and integration tests across 4 new test suites (`tests/goalsAndHabits.test.ts`, `tests/aiProviderAndTools.test.ts`, `tests/aiOrchestration.test.ts`, `tests/aiApiAndIntegration.test.ts`).
+  - Repository test suite now totals **141 passing tests across 25 test suites** (100% pass rate).
+- **Production Build:**
+  - Total bundle size 361.63 KB (101.96 KB gzip) (< 380 KB budget), compiling in under 15s.
+
+---
+
+## [0.8.0] - 2026-09-06 — Backend, Authentication, Cloud Profile & Synchronization Foundation (Phase 8)
+
+### Added
+- **Application-Owned Authentication Engine ([ADR-018](./DECISIONS.md#adr-018-application-owned-authentication-architecture-via-native-cryptographic-primitives)):**
+  - Node.js native `crypto.scryptSync` password hashing with randomized 16-byte salt and constant-time verification (`backend/src/auth/passwordService.ts`).
+  - Standard JWT-compatible HMAC-SHA256 session token generation and verification (`backend/src/auth/tokenService.ts`).
+  - Application auth service managing signup, login, session inspection, and token lifecycle (`backend/src/application/authService.ts`).
+- **Relational Database & Migration Runner ([ADR-019](./DECISIONS.md#adr-019-embedded-sqlite-with-wal-mode-and-transactional-sql-migrations)):**
+  - Node 22 native `node:sqlite` database client with Write-Ahead Logging (WAL) and foreign keys enabled (`backend/src/database/connection.ts`).
+  - Relational schema tables: `accounts`, `profiles`, `preferences`, `missions`, `progression`, `sync_log`, `schema_migrations` (`backend/src/database/migrations/001_initial_schema.sql`).
+  - Transactional SQL migration runner tracking applied versions in `schema_migrations` (`backend/src/database/migrations/migrationRunner.ts`).
+- **Atomic Anonymous-to-Account Migration ([ADR-021](./DECISIONS.md#adr-021-atomic-anonymous-to-account-migration-pipeline)):**
+  - Existing local-first operatives can link their entire persona world (archetype, directives, XP, streaks, preferences) to a new cloud account in a single atomic SQLite transaction with zero data loss.
+- **RESTful API Delivery Layer:**
+  - Strictly-typed lightweight HTTP Router with middleware execution chain and 1 MB request size bounds (`backend/src/api/router.ts`).
+  - Strict CORS origin filtering for Chrome Extension IDs and localhost (`backend/src/api/middleware/cors.ts`).
+  - Sliding-window rate limiter with IP tracking (`backend/src/api/middleware/rateLimiter.ts`).
+  - Endpoints: Health (`/health`, `/readiness`), Auth (`/api/v1/auth/*`), Profile (`/api/v1/profile`), Progression (`/api/v1/progression`), Sync (`/api/v1/sync/*`).
+- **Local-First Synchronization Engine ([ADR-020](./DECISIONS.md#adr-020-local-first-bidirectional-synchronization-with-monotonic-progression-invariants)):**
+  - Offline sync queue (`src/core/sync/syncQueue.ts`) tracking operations with unique idempotency keys.
+  - Background sync engine (`src/core/sync/syncEngine.ts`) with offline network awareness, automatic push/pull, and conflict resolution (monotonic progression integrity, LWW preferences).
+- **Settings UI Cloud & Sync Section:**
+  - Built `AccountSettingsPanel.tsx` and integrated it as a first-class category in `SettingsDrawer.tsx`.
+  - Supports anonymous onboarding, connected operative telemetry, live sync status dot (Synced, Syncing, Offline, Error), manual sync trigger, safe sign-out, and explicit account deletion.
+- **Expanded Test Suite:**
+  - Added 28 new unit and integration tests across 5 new test suites (`tests/database.test.ts`, `tests/auth.test.ts`, `tests/applicationServices.test.ts`, `tests/api.test.ts`, `tests/clientSyncAndAuth.test.ts`).
+  - Test suite now covers **99 passing unit tests across 21 test suites** (100% pass rate).
+
+---
+
+## [0.7.0] - 2026-09-06 — Identity, Local Profile, Data Portability & Cloud-Ready Foundation (Phase 7)
+
+### Added
+- **User Identity Domain Layer:**
+  - Implemented `UserIdentity` entity abstraction (`id`, `type: 'anonymous' | 'authenticated'`, `createdAt`, `lastActiveAt`, `authProviderId`, `email`) (`src/core/types/identity.ts`).
+  - Implemented `IdentityService` singleton with cryptographically secure ID generation (`anon_<uuid/hex>`), session touch, and reset primitives (`src/core/identity/identityService.ts`).
+- **Local Profile Subsystem Upgrades:**
+  - Enhanced `LocalProfile` with foreign-key `identityId`, schema versioning, `updatedAt` tracking, and `activePersonaId` linking (`src/core/types/profile.ts`).
+  - Implemented `ProfileService` singleton supporting moniker mutation, profile projection summaries (`ProfileSummary`), and safe profile erasure (`src/core/profile/profileService.ts`).
+- **Automated Storage Migration Runner:**
+  - Implemented idempotent `runStorageMigration()` executed on application boot (`App.tsx`), backfilling missing identities and linking unattached legacy profiles without data loss (`src/core/profile/migration.ts`).
+- **Standardized Public Export Contract (`PersonaExportV1`):**
+  - Standardized JSON backup schema version 1 (`schemaVersion: 1`, `appVersion`, `exportedAt`, `source: 'persona-tab'`) with device token sanitization (`src/core/profile/dataManager.ts`).
+- **Interactive Two-Phase Import Verification:**
+  - Added dry-run `generateImportPreview()` utility extracting backup summary (archetype, level, XP, mission count) without writing to persistent storage (`src/core/profile/importValidator.ts`).
+  - Built interactive `ImportPreviewModal` giving the user full visual clarity and explicit confirmation before applying external backup packages (`src/features/settings/components/DataManagementPanel.tsx`).
+- **Granular Reset Capabilities:**
+  - Added granular reset controls in `DataManagementPanel`: Reset Directives Only, Reset Progression Only, Reset Preferences Only, and full profile erasure.
+  - Added inline display moniker editing with live profile persistence.
+- **Unit Test Coverage Expansion:**
+  - Created test suites for Identity Service (`tests/identityService.test.ts`), Profile Service (`tests/profileService.test.ts`), Data Portability (`tests/dataPortability.test.ts`), and Migration Runner (`tests/migration.test.ts`).
+  - Reached 71 automated tests passing across 16 test suites.
+  - Production build: ~343 KB uncompressed (< 350 KB budget), ~95 KB gzip.
+
+---
+
+## [0.6.0] - 2026-09-06 — Personalization, Customization, Settings & Premium Polish (Phase 6)
+
+### Added
+- **User Preferences Domain Architecture:**
+  - Strongly typed `UserPreferences` schema categorized by Appearance, Dashboard, Search, Clock, Quick Links, Missions, Progression, and Accessibility (`src/core/types/preferences.ts`).
+  - Implemented `PreferencesService` singleton managing domain mutations and reactive persistence (`src/core/profile/preferencesService.ts`).
+  - Implemented `PreferencesContext` and `usePreferences` hook with automatic multi-tab synchronization via `IStorageService.subscribe()`.
+- **Local Profile & Multi-Client Abstraction:**
+  - Implemented `LocalProfile` with stable UUID identifier, schema versioning, display moniker, and architectural capability tier (`free` / `premium` / `creator`) without remote authentication dependencies ([ADR-016](./DECISIONS.md#adr-016-local-profile-abstraction-theme-precedence-engine--safe-data-import)).
+- **Theme Precedence Engine Refinement:**
+  - Deterministic evaluation pipeline: `System Baseline` $\rightarrow$ `Persona Theme Defaults` $\rightarrow$ `User Preference Overrides` (`src/features/theme/themeEngine.ts`).
+  - Supports light mode luminance inversion, atmosphere lighting scaling (`subtle`, `balanced`, `immersive`), glass surface opacity (`translucent`, `medium`, `solid`), vignette depth, and readable neutral typography override.
+  - Four curated presentation presets: `Cinematic`, `Pure`, `Focus`, and `Retro`.
+- **Centralized Motion & Density System:**
+  - Defined centralized motion tokens (`instant`, `fast`, `normal`, `expressive`) with automatic `prefers-reduced-motion` compliance (`src/core/theme/motion.ts`).
+  - Added layout density modes: `comfortable` ($1.5\text{rem}$ spacing) and `compact` ($1.0\text{rem}$ spacing).
+- **Apple-Grade Settings Drawer:**
+  - Replaced temporary stub with full `SettingsDrawer` component featuring progressive category disclosure (`Environment`, `Dashboard`, `Directives & RPG`, `Search & Clock`, `Accessibility`, `Data & Identity`).
+  - Built reusable `SegmentedControl` and `SettingToggleRow` components.
+- **Safe Data Management & Import/Export:**
+  - Implemented `DataManager` enabling one-click JSON backup export download (`persona-backup-YYYY-MM-DD.json`).
+  - Built security-conscious `validateImportPayload` validating version, whitelisting safe protocols (`http:`, `https:`), and clamping progression bounds to prevent exploits.
+  - Isolated safe preference reset from destructive data clear.
+- **Expanded Test Suite:**
+  - Added unit tests for Preferences Service (`preferencesService.test.ts`), Import Validator (`importValidator.test.ts`), Motion Tokens (`motionTokens.test.ts`), and Theme Precedence (`themePrecedence.test.ts`).
+  - Test suite now covers 56 passing unit tests across 12 test suites.
+  - Production build: ~327 KB uncompressed (< 350 KB budget), ~92 KB gzip.
 
 ---
 

@@ -124,9 +124,9 @@ $$\text{TRANSFORMATION} = \text{IDENTITY} + \text{ENVIRONMENT} + \text{ACTION}$$
 
 ---
 
-## 6. Future AI Integration Strategy (Post-MVP)
+## 6. AI Intelligence & Personal AI Companion (Phase 10 Implemented)
 
-*AI is an enhancement to the core product, never a runtime dependency.*
+*AI is an intelligence layer positioned strictly above the domain and application services, never a direct manipulator of the database.*
 
 ```
 +───────────────────────────────────────────────────────────+
@@ -134,17 +134,40 @@ $$\text{TRANSFORMATION} = \text{IDENTITY} + \text{ENVIRONMENT} + \text{ACTION}$$
 |            (100% Offline, Local-First, Fast)              |
 +───────────────────────────────────────────────────────────+
                               ▲
-                              │ Optional Plug-in Interface (IPersonaCoachService)
+                              │ AI Orchestrator & Tool Registry (20 Tools)
                               ▼
 +───────────────────────────────────────────────────────────+
-|              Future AI Persona Coach Layer                |
-|  • Local Chrome Built-in LLM (Gemini Nano via window.ai)  |
-|  • User-Provided API Keys (OpenAI, Anthropic, Gemini)     |
-|  • Private Local Model (Ollama / WebLLM)                  |
+|               Personal AI Companion Intelligence          |
+|  • Deterministic Mock Engine (Offline / Anonymous)        |
+|  • Google Gemini 2.0 / 1.5 Flash Function Calling API     |
+|  • Layered Context Builder with Prompt Injection Defense  |
+|  • Web Speech API Speech-to-Text & Persona Voice Synthesis|
+|  • Decomposed Plan Synthesis with Interactive Approval    |
 +───────────────────────────────────────────────────────────+
 ```
 
-### Planned AI Capabilities:
-1. **Archetype Persona Coaching:** Conversational reflection in the voice of the active persona (e.g., asking The Stoic for guidance during high-stress work).
-2. **Intelligent Mission Decomposition:** Converting a vague project ("Build marketing page") into 3 actionable persona-aligned micro-directives.
-3. **Daily Evening Debrief:** Automated reflection summarizing completed missions, XP gained, and tomorrow's focus.
+### Implemented AI Capabilities:
+1. **Archetype Persona Guidance:** Grounded conversational debrief in the voice and acoustic tone of the active persona (The Vigilante, The Stoic, The Strategist, The Ronin).
+2. **Interactive Plan Decomposition:** Decomposing complex goals into milestones, daily habits, and quests presented as a `ProposedPlan` preview card requiring user approval.
+3. **Daily Intel & Weekly Reflection:** Summarizing today's directives and generating weekly reflections strictly grounded in real database stats (zero hallucination).
+4. **Inspectable AI Memory:** Remembering user preferences, intentions, and life context with transparent user editing and total product data isolation.
+
+---
+
+## 7. Multi-Client Identity Platform & Local Profile Abstraction
+
+Persona is architected as an identity-driven personal productivity environment across multiple potential clients:
+$$\text{PERSONA} = \text{Identity} + \text{Environment} + \text{Productivity} + \text{Missions} + \text{Progression}$$
+
+### 7.1 Client Architecture:
+1. **Chrome Extension (Client 1):** High-frequency ambient new tab command center.
+2. **Future Desktop Client (Electron / Tauri):** Full-screen workstation environment.
+3. **Future Mobile Companion:** On-the-go directive tracking and reflection.
+
+### 7.2 Identity Architecture:
+```
+Anonymous User ──▶ Local Profile (UUID) ──▶ Preferences & State ──▶ [Future Encrypted Cloud Sync]
+```
+- **Local-First Sovereign Data:** The user does not require an account, email, or third-party login. All state resides securely in the browser's `chrome.storage.local`.
+- **Architectural Capability Tiers:** The `LocalProfile` model incorporates `tier: 'free' | 'premium' | 'creator'` to establish future extension boundaries cleanly without paywalls or artificial lockouts in the local experience.
+

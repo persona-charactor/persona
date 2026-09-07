@@ -102,3 +102,42 @@ Each persona delivers an immediate atmospheric shift via dynamic CSS tokens on `
 | `accent-glow` | `--accent-glow` | Diffuse atmospheric radial glow |
 | `border-subtle` | `--border-subtle` | Hairline translucent border (1px) |
 | `radius-card` | `--radius-card` | Configurable card corner radius (`8px` to `20px`) |
+| `space-stack` | `--space-stack` | Adaptive vertical spacing (`1.0rem` to `1.5rem`) |
+| `motion-duration` | `--motion-duration` | System-calibrated transition timing (`0ms` to `350ms`) |
+| `vignette-opacity`| `--vignette-opacity` | Edge shadow depth (`0` to `0.35`) |
+
+---
+
+## 5. Centralized Motion Tokens
+
+| Token | Duration | Easing | Primary Purpose |
+| :--- | :---: | :--- | :--- |
+| `instant` | `0ms` | `linear` | Reduced motion mode, instant accessibility switches |
+| `fast` | `120ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | Micro-interactions: checkboxes, button hover, tag clicks |
+| `normal` | `200ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | Card expansion, drawer slide, modal reveals |
+| `expressive` | `350ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | Persona atmospheric shifts, level up fanfare transitions |
+
+- **Reduced Motion Gate:** Automatically falls back to `0ms` whenever `prefers-reduced-motion: reduce` is detected or user selects `Reduced` motion mode.
+
+---
+
+## 6. Density Tokens & Viewport Adaptation
+
+- **Comfortable Mode (Default):**
+  - Card padding: `p-6` ($24\text{px}$).
+  - Component spacing: `--space-stack: 1.5rem` ($24\text{px}$).
+  - Intended for standard desktop and high-resolution monitors.
+- **Compact Mode:**
+  - Card padding: `p-4` ($16\text{px}$).
+  - Component spacing: `--space-stack: 1.0rem` ($16\text{px}$).
+  - Intended for 13" laptops and smaller browser windows.
+
+---
+
+## 7. Curated Presentation Presets
+
+1. **Cinematic (Default):** Immersive ambient lighting glow ($1.6\times$ intensity), cinematic vignette edge shadowing, translucent glass surfaces ($0.65$ alpha), expressive motion.
+2. **Pure:** Minimalist flat aesthetic, zero ambient glow ($0.02$), zero vignette, solid surfaces ($0.98$ alpha), reduced motion.
+3. **Focus:** Distraction-free setup with Quick Links and Principles hidden; balanced subtle glow, fast transitions.
+4. **Retro:** Monospace telemetry emphasis, high-contrast borders, tactile synthesized audio cues enabled.
+
