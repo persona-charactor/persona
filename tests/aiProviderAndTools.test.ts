@@ -59,9 +59,9 @@ describe('AI Provider Abstraction & Tool Registry (Phase 10)', () => {
   });
 
   describe('Tool Registry Architecture & Declarations', () => {
-    it('should register exactly 37 standard domain tools', () => {
+    it('should register exactly 31 standard domain tools', () => {
       const allTools = toolRegistry.getAllTools();
-      expect(allTools.length).toBe(37);
+      expect(allTools.length).toBe(31);
 
       const toolNames = allTools.map((t) => t.name);
       expect(toolNames).toContain('get_user_profile');
@@ -96,18 +96,11 @@ describe('AI Provider Abstraction & Tool Registry (Phase 10)', () => {
       expect(toolNames).toContain('accept_recommendation');
       expect(toolNames).toContain('reject_recommendation');
       expect(toolNames).toContain('dismiss_recommendation');
-      // Phase 12 Life OS Tools
-      expect(toolNames).toContain('get_vision');
-      expect(toolNames).toContain('update_vision');
-      expect(toolNames).toContain('get_personal_journey');
-      expect(toolNames).toContain('get_life_areas_summary');
-      expect(toolNames).toContain('get_scoreboard_dimensions');
-      expect(toolNames).toContain('manage_next_move');
     });
 
     it('should correctly output tool declarations for LLM function calling', () => {
       const decls = toolRegistry.getToolDeclarations();
-      expect(decls.length).toBe(37);
+      expect(decls.length).toBe(31);
       for (const d of decls) {
         expect(d.name).toBeDefined();
         expect(d.description).toBeDefined();

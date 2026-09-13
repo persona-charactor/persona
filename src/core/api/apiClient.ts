@@ -23,17 +23,6 @@ import type {
   NextMove,
   WeeklyReview
 } from '../types/adaptive';
-import type {
-  CommandCenterSnapshot,
-  Vision,
-  CreateVisionInput,
-  UpdateVisionInput,
-  LifeAreaSummary,
-  ScoreboardDimensions,
-  JourneyTimeline,
-  Reflection,
-  CreateReflectionInput
-} from '../types/lifeOS';
 
 export interface ApiClientConfig {
   baseUrl?: string;
@@ -310,56 +299,6 @@ export class ApiClient {
 
   async getWeeklyReview(): Promise<{ review: WeeklyReview }> {
     return this.request('/api/v1/adaptive/weekly-review');
-  }
-
-  // === Phase 12 Life OS Endpoints ===
-  async getCommandCenterSnapshot(): Promise<CommandCenterSnapshot> {
-    return this.request('/api/v1/life-os/snapshot');
-  }
-
-  async getVision(): Promise<{ vision: Vision | null }> {
-    return this.request('/api/v1/life-os/vision');
-  }
-
-  async saveVision(vision: CreateVisionInput | UpdateVisionInput): Promise<{ vision: Vision }> {
-    return this.request('/api/v1/life-os/vision', {
-      method: 'PUT',
-      body: JSON.stringify(vision)
-    });
-  }
-
-  async getJourney(): Promise<JourneyTimeline> {
-    return this.request('/api/v1/life-os/journey');
-  }
-
-  async getLifeAreas(): Promise<{ lifeAreas: LifeAreaSummary[] }> {
-    return this.request('/api/v1/life-os/life-areas');
-  }
-
-  async getScoreboard(): Promise<ScoreboardDimensions> {
-    return this.request('/api/v1/life-os/scoreboard');
-  }
-
-  async executeNextMoveAction(
-    action: 'do_it' | 'snooze' | 'change' | 'dismiss',
-    params: { milestoneId?: string; snoozeMinutes?: number } = {}
-  ): Promise<{ success: boolean; action: string; nextMove: NextMove | null }> {
-    return this.request('/api/v1/life-os/next-move/action', {
-      method: 'POST',
-      body: JSON.stringify({ action, ...params })
-    });
-  }
-
-  async getReflections(period?: string): Promise<{ reflections: Reflection[] }> {
-    const qs = period ? `?period=${encodeURIComponent(period)}` : '';
-    return this.request(`/api/v1/life-os/reflections${qs}`);
-  }
-
-  async saveReflection(reflection: CreateReflectionInput): Promise<{ reflection: Reflection }> {
-    return this.request('/api/v1/life-os/reflections', {
-      method: 'POST',
-      body: JSON.stringify(reflection)
-    });
   }
 }
 

@@ -14,15 +14,14 @@ export class DailyPlanRepository {
       INSERT INTO daily_plans (
         id, account_id, plan_date, top_priority_title,
         planned_mission_ids_json, planned_habit_ids_json,
-        status, reflection_notes, snoozed_next_move_json, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        status, reflection_notes, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(account_id, plan_date) DO UPDATE SET
         top_priority_title = excluded.top_priority_title,
         planned_mission_ids_json = excluded.planned_mission_ids_json,
         planned_habit_ids_json = excluded.planned_habit_ids_json,
         status = excluded.status,
         reflection_notes = excluded.reflection_notes,
-        snoozed_next_move_json = excluded.snoozed_next_move_json,
         updated_at = excluded.updated_at;
     `);
 
@@ -35,7 +34,6 @@ export class DailyPlanRepository {
       JSON.stringify(plan.plannedHabitIds),
       plan.status,
       plan.reflectionNotes || null,
-      plan.snoozedNextMove ? JSON.stringify(plan.snoozedNextMove) : null,
       plan.createdAt,
       plan.updatedAt
     );
@@ -69,7 +67,6 @@ export class DailyPlanRepository {
       plannedHabitIds: r.planned_habit_ids_json ? JSON.parse(r.planned_habit_ids_json) : [],
       status: r.status as any,
       reflectionNotes: r.reflection_notes || undefined,
-      snoozedNextMove: r.snoozed_next_move_json ? JSON.parse(r.snoozed_next_move_json) : null,
       createdAt: r.created_at,
       updatedAt: r.updated_at
     };

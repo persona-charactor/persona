@@ -95,6 +95,25 @@ export function validateStorageData(data: unknown): AppStorageSchema {
     aiSettings:
       record['aiSettings'] && typeof record['aiSettings'] === 'object'
         ? { ...DEFAULT_STORAGE_DATA.aiSettings, ...(record['aiSettings'] as object) }
-        : DEFAULT_STORAGE_DATA.aiSettings
+        : DEFAULT_STORAGE_DATA.aiSettings,
+    stickyNotes: Array.isArray(record['stickyNotes'])
+      ? (record['stickyNotes'] as any)
+      : (DEFAULT_STORAGE_DATA.stickyNotes ?? []),
+    focusSession:
+      record['focusSession'] && typeof record['focusSession'] === 'object'
+        ? (record['focusSession'] as any)
+        : null,
+    focusSettings:
+      record['focusSettings'] && typeof record['focusSettings'] === 'object'
+        ? {
+            blockedDomains: Array.isArray((record['focusSettings'] as any).blockedDomains)
+              ? (record['focusSettings'] as any).blockedDomains.filter((d: unknown) => typeof d === 'string')
+              : [],
+            blockingEnabled:
+              typeof (record['focusSettings'] as any).blockingEnabled === 'boolean'
+                ? (record['focusSettings'] as any).blockingEnabled
+                : true
+          }
+        : (DEFAULT_STORAGE_DATA.focusSettings ?? { blockedDomains: [], blockingEnabled: true })
   };
 }

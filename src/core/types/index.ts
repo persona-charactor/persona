@@ -5,3 +5,4 @@ export * from './progression';
 export * from './preferences';
 export * from './profile';
 export * from './identity';
+export * from './focus';

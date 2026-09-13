@@ -161,21 +161,34 @@
 - [x] **Adaptive UI & Settings Integration:** `AdaptiveSettingsPanel` with granular toggles, frequency controls, and activity purge, plus `AdaptiveGrowthView` in Mission Panel.
 - [x] **Comprehensive Test Verification:** 155 unit & integration tests passing across 26 test suites (100% pass rate).
 
-## Post-MVP Horizons (Phase 12+)
+## Phase 12: Focus Mode Foundation (Completed)
+- [x] **Timestamp-Based Resilient Timer Engine:** Immutable target completion math (`remainingMs = endAt - Date.now()`) resilient to browser throttling, background tabs, and reloads.
+- [x] **Zero-Thrash Storage Architecture:** State transitions only (`startSession`, `pauseSession`, `resumeSession`, `endSession`, `resetSession`, `complete`) persisted to `IStorageService` (`chrome.storage.local` / `localStorage`). Zero storage writes on 1s tick.
+- [x] **Discrete Session State Machine:** Full support for `IDLE`, `RUNNING`, `PAUSED`, `COMPLETED`, `ENDED` lifecycles.
+- [x] **Apple-Like Glassmorphic Modal UI:** Zero-scroll viewport layout, duration presets (25m, 45m, 60m, custom), optional prime objective input, and large digital countdown telemetry.
+- [x] **Dynamic Character Identity & Motivation:** Persona tagline, focus/discipline principles, and quotes surfaced contextually across all session states.
+- [x] **Header Navigation & Shortcuts:** Header `[ 🎯 Focus ]` button with live time remaining badge, global `F` keyboard shortcut, and footer shortcut hint.
+- [x] **Comprehensive Test Verification:** 166 unit & integration tests passing across 27 test suites (100% pass rate).
+
+## Phase 13: Focus Mode Website Distraction Blocking (Completed)
+- [x] **Browser/Network-Level DNR Dynamic Interception Engine:** Background service worker using Chrome MV3 `declarativeNetRequest.updateDynamicRules` with `webNavigation.onBeforeNavigate` telemetry fallback. Zero network leak, pre-rendering and PWA service-worker resilient.
+- [x] **Strict Active-State Gating:** Blocking triggers strictly when a Focus Session is running or paused. All sites accessible normally when idle, ended, or completed.
+- [x] **Safe Domain Normalization & Matching:** Robust normalization handling URLs, paths, query strings, and `www.` prefixes. Exact and subdomain matching with 0% false positive rate on unrelated domains.
+- [x] **Cinematic Character-Driven Blocking Page:** Minimal, focused, Apple-grade interface themed to the active character with live synchronized countdown, active goal display, Go Back navigation, and deliberate End Focus confirmation.
+- [x] **Distraction Management UI:** Configurable blocked websites list with validation, duplicate prevention, quick-add chips, and master on/off switch integrated in Settings Drawer and Focus Modal.
+- [x] **Comprehensive Test Verification:** 188 unit & integration tests passing across 28 test suites (100% pass rate).
+
+## Phase 14: Sticky Notes Fix & Premium Clock Redesign (Completed)
+- [x] **Deterministic Left-Side Sticky Note Position:** Primary persona directive sticky note defaults cleanly to the LEFT SIDE of the dashboard (`xPercent: 4`, `yPercent: 42`), comfortably below Search and Quick Links without covering the hero artwork.
+- [x] **Rock-Solid Position Persistence:** User-chosen dragged position is persisted completely to `chrome.storage.local`. New tabs, reloads, and browser restarts restore the exact position.
+- [x] **Pointer-Capture Drag & Relative Offset:** Accurate cursor offset calculation preserves the relative grab point, eliminates starting jumps, prevents text selection, and maintains stable rotation.
+- [x] **Safe Drag Boundaries & Resize Clamping:** Window resize and drag listeners clamp coordinates to safe margins (`SAFE_MARGIN = 12`) so notes never disappear outside the viewport.
+- [x] **Apple-Inspired Minimal Clock Redesign:** Large tabular-figure typography (`tabular-nums`), secondary AM/PM with persona accent color, tertiary clean date, subtle dark glassmorphic surface (`backdrop-blur-2xl`), and dynamic contrast text shadow for 100% legibility across all character backdrops.
+- [x] **Clutter Removal & Real-Time Wake Sync:** Removed "Weather unavailable" placeholder. Added `visibilitychange` and `window.focus` synchronization to prevent timer drift after background suspension.
+- [x] **Comprehensive Test Verification:** 198 unit & integration tests passing across 29 test suites (100% pass rate).
+
+## Post-MVP Horizons (Phase 15+)
 - **Custom Persona Studio:** User interface to create custom personas, upload wallpapers, and write custom mission sets.
 - **Multi-Client Desktop & Mobile:** Standalone Electron/Tauri desktop app and mobile companion clients using the Phase 8 REST API.
 - **Community Marketplace:** Sharing and importing user-created persona packs.
 
-### Phase 12: Personal Operating System / Life Command Center (COMPLETED)
-- [x] Unified Relational Domain Architecture (`IDENTITY → VISION → GOALS → MILESTONES → HABITS → MISSIONS → TODAY → ACTIVITY → PROGRESS → INSIGHTS → REFLECTION → AI → NEXT MOVE`)
-- [x] Database Migration 004: `visions`, `reflections`, `missions` goal linkages, `habits` goal linkages, `daily_plans` snoozed Next Move
-- [x] 12 Life Areas Framework with Cross-Domain Inheritance
-- [x] Personal Vision & Principles Editor with Strict Epistemic Sovereignty
-- [x] Next Move Lifecycle Engine with `do_it`, `snooze`, `change`, `dismiss`, `ask_ai_why`
-- [x] Non-Judgmental 5-Dimension Balanced Scoreboard (No Single Life Score)
-- [x] Narrative Journey Highlights (This Week, Past 30 Days, Earlier Horizons)
-- [x] Structured Periodic Reflection System (Daily, Weekly, Monthly)
-- [x] Compact Main Screen `<NextMoveHUDCard>` and Fullscreen Overlay `<LifeCommandCenterModal>`
-- [x] Global Hotkey `O` and Dashboard Header Navigation Button
-- [x] 6 Phase 12 AI Domain Tools (totaling 37 AI tools) + System Prompt Vision Sandboxing
-- [x] 100% Test Coverage: 27 test files, 164 of 164 tests passing, zero TypeScript errors

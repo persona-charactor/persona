@@ -249,41 +249,6 @@ export const MIGRATIONS: Migration[] = [
 
       CREATE INDEX IF NOT EXISTS idx_daily_plans_account_date ON daily_plans(account_id, plan_date);
     `
-  },
-  {
-    version: 4,
-    name: '004_life_os_unified',
-    sql: `
-      CREATE TABLE IF NOT EXISTS visions (
-        id TEXT PRIMARY KEY,
-        account_id TEXT NOT NULL UNIQUE REFERENCES accounts(id) ON DELETE CASCADE,
-        statement TEXT NOT NULL,
-        principles_json TEXT NOT NULL DEFAULT '[]',
-        life_areas_json TEXT NOT NULL DEFAULT '[]',
-        time_horizons_json TEXT NOT NULL DEFAULT '{}',
-        created_at TEXT NOT NULL,
-        updated_at TEXT NOT NULL
-      );
-
-      CREATE INDEX IF NOT EXISTS idx_visions_account ON visions(account_id);
-
-      CREATE TABLE IF NOT EXISTS reflections (
-        id TEXT PRIMARY KEY,
-        account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
-        period TEXT NOT NULL,
-        period_key TEXT NOT NULL,
-        wins_json TEXT NOT NULL DEFAULT '[]',
-        challenges_json TEXT NOT NULL DEFAULT '[]',
-        learnings_json TEXT NOT NULL DEFAULT '[]',
-        next_focus_json TEXT NOT NULL DEFAULT '[]',
-        notes TEXT,
-        created_at TEXT NOT NULL,
-        updated_at TEXT NOT NULL,
-        UNIQUE(account_id, period, period_key)
-      );
-
-      CREATE INDEX IF NOT EXISTS idx_reflections_account_period ON reflections(account_id, period, period_key);
-    `
   }
 ];
 
@@ -324,19 +289,6 @@ export class MigrationRunner {
 
       this.db.transaction(() => {
         this.db.exec(migration.sql);
-
-        if (migration.version === 4) {
-          const addCol = (table: string, col: string, colType: string) => {
-            const info = this.db.prepare(`PRAGMA table_info(${table})`).all() as any[];
-            if (!info.some((c: any) => c.name === col)) {
-              this.db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${colType};`);
-            }
-          };
-          addCol('missions', 'goal_id', 'TEXT');
-          addCol('missions', 'milestone_id', 'TEXT');
-          addCol('habits', 'goal_id', 'TEXT');
-          addCol('daily_plans', 'snoozed_next_move_json', 'TEXT');
-        }
 
         const stmt = this.db.prepare(`
           INSERT INTO schema_migrations (version, name, applied_at)

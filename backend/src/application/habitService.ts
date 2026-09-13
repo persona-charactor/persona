@@ -66,7 +66,6 @@ export class HabitService {
       bestStreak: 0,
       completedToday: false,
       category: input.category || 'discipline',
-      goalId: input.goalId,
       createdAt: now,
       updatedAt: now
     };
@@ -83,7 +82,6 @@ export class HabitService {
       title: input.title !== undefined ? input.title.trim() : existing.title,
       frequency: input.frequency !== undefined ? input.frequency : existing.frequency,
       category: input.category !== undefined ? input.category : existing.category,
-      goalId: input.goalId !== undefined ? input.goalId : existing.goalId,
       updatedAt: new Date().toISOString()
     };
 

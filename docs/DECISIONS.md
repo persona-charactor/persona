@@ -298,33 +298,60 @@
 
 ---
 
-## ADR-029: Personal Operating System & Unified Life Command Center Architecture
+## ADR-029: Timestamp-Based Resilient Focus Engine & Zero-Thrash Storage
 - **Status:** Accepted
-- **Context:** Prior to Phase 12, identity, goals, habits, daily missions, reflections, and AI functioned as semi-independent modules. Users experienced fragmentation when planning their days or aligning daily actions with long-term aspirations.
+- **Context:** Chrome extension background tabs, inactive windows, and OS-level throttling aggressively throttle or suspend JavaScript `setInterval` timers. Furthermore, persisting state to `chrome.storage.local` on every second tick causes severe I/O thrashing and layout churn.
 - **Decision:**
-  1. Unify all domains into a singular, closed-loop relational hierarchy:
-     `IDENTITY → VISION → GOALS → MILESTONES → HABITS → MISSIONS → TODAY → ACTIVITY → PROGRESS → INSIGHTS → REFLECTION → AI → NEXT MOVE`.
-  2. Implement an exhaustive 12 Life Areas taxonomy with cross-domain inheritance (missions and habits inherit goal categories when not explicitly assigned).
-  3. Expose a single-call Command Center snapshot endpoint (`GET /api/v1/life-os/snapshot`) providing complete consolidated telemetry in < 15ms.
-  4. Preserve strict 100vh × 100vw New Tab viewport constraints by anchoring a compact `<NextMoveHUDCard>` on the main screen and mounting the multi-tab `<LifeCommandCenterModal>` as a self-contained scrolling overlay triggered via `O` hotkey.
+  1. Base all time remaining math on immutable timestamps: `remainingMs = endAt - Date.now()`. When paused, freeze the elapsed delta (`remainingMs = session.durationMinutes * 60000 - session.elapsedSeconds * 1000`).
+  2. Persist to storage strictly on discrete state transitions (`start`, `pause`, `resume`, `end`, `reset`, `complete`).
+  3. Automatic session recovery: upon new tab mount, if `session.status === 'running'` and `Date.now() >= session.endAt`, automatically transition to `completed` and award focus XP.
 - **Consequences:**
-  - *Pros:* Eradicates tool fragmentation; creates an immediate answer to "What matters most right now?"; preserves zero-scroll performance budget (< 500 KB bundle, instant paint).
-  - *Cons:* More interconnected repository queries required for single-call snapshot.
+  - *Pros:* Immune to timer drift and browser background suspension; zero I/O storage overhead; multi-tab synchronization works seamlessly.
+  - *Cons:* UI components must maintain a local 1-second interval to drive visual clock re-renders.
 
 ---
 
-## ADR-030: Multi-Dimensional Balanced Scoreboard & Non-Judgmental Reflection Protocol
+## ADR-030: Browser/Network-Level Distraction Interception via DeclarativeNetRequest
 - **Status:** Accepted
-- **Context:** Many life gamification tools synthesize all user behavior into a single vanity score (e.g. "Life Score: 78/100"). This produces artificial anxiety, encourages manipulation of easy tasks, and distorts the nuanced realities of human seasons.
+- **Context:** Distraction blocking based exclusively on `chrome.webNavigation.onBeforeNavigate` with `chrome.tabs.update()` suffers from race conditions where the browser begins network requests, pre-renders, and service-worker cached web apps (such as YouTube or Twitter PWA) render the initial app shell before the async message is processed.
 - **Decision:**
-  1. Ban single aggregate life scores. Provide exclusively multi-dimensional telemetry:
-     - Goal Progress (active goals, milestone completion rate)
-     - Habit Consistency (active habits, 7-day consistency rate, streak health)
-     - Execution Cadence (weekly missions, XP velocity, level progression)
-     - Life Area Balance (distribution across 12 dimensions: focused, diversified, concentrated)
-     - Momentum (operational velocity trend: surging, steady, building, recovery)
-  2. Enforce complete user sovereignty over vision and principles: 100% user-authored, zero automated or AI overwrites.
-  3. Implement structured periodic reflections (daily, weekly, monthly) using four non-judgmental quadrants: Wins, Challenges, Learnings, Next Focus.
+  1. Primary Enforcement: Use Chrome Manifest V3 `declarativeNetRequest` dynamic rules (`chrome.declarativeNetRequest.updateDynamicRules`). URL filter `||domain` redirects requests natively in the browser's C++ network layer before any HTTP packet is dispatched or cached shell is loaded.
+  2. Fallback & Telemetry: Retain `chrome.webNavigation.onBeforeNavigate` listener to store `lastBlockedAttempt` metadata (timestamp, target URL, normalized domain) in `chrome.storage.local` to enrich the blocked landing page.
+  3. Immediate Tab Evacuation: When a session starts with blocked tabs already open, `chrome.tabs.query` actively redirects existing tabs matching blocked domains to `blocked.html`.
+  4. Strict Active Gating: DNR dynamic rules are generated and installed ONLY when a session is `running` or `paused`. When `idle`, `ended`, or `completed`, dynamic rules are cleared immediately, allowing normal site access.
 - **Consequences:**
-  - *Pros:* Healthier psychological relationship with personal progress; genuine habit development; zero arbitrary algorithmic penalties.
-  - *Cons:* Requires user reflection and qualitative evaluation rather than relying on an automated composite score.
+  - *Pros:* 100% reliable, zero-leak network blocking; cached web apps cannot bypass the shield; deterministic performance.
+  - *Cons:* Requires `"declarativeNetRequest"` and `"host_permissions": ["*://*/*"]` in `manifest.json`.
+
+---
+
+## ADR-031: Sticky Notes Deterministic Left Default & Pointer-Capture Drag Persistence
+- **Status:** Accepted
+- **Context:** The initial sticky notes implementation suffered from random/centered positioning under the hero character, failed position persistence on tab reopen due to partial override serialization, and visual jumping during drag from angular rotation resets.
+- **Decision:**
+  1. Default Position: Default the primary persona directive sticky note strictly to the LEFT SIDE of the dashboard (`xPercent: 4`, `yPercent: 42`), fitting squarely below Search & QuickLinks.
+  2. Pointer Capture & Cursor Offset: Use `setPointerCapture(e.pointerId)` with relative cursor offset calculation (`e.clientX - noteRect.left`). Prevent text selection during drag and preserve note rotation to eliminate visual displacement.
+  3. Serialization Integrity: Persist complete note objects with `id`, `position`, `zIndex`, `isDefault`, and `personaId` to `chrome.storage.local`. On reopen, restore user-dragged positions without resetting to default.
+  4. Viewport Clamping: On window resize, calculate bounding rects and clamp notes to safe margins (`SAFE_MARGIN = 12`) so notes never disappear off-screen.
+- **Consequences:**
+  - *Pros:* Rock-solid position persistence, zero drag jumping, fully responsive across different screen resolutions.
+  - *Cons:* Requires container ref bounding calculations during move events.
+
+---
+
+## ADR-032: Apple-Inspired Minimal Digital Clock Redesign & Wake-Up Sync
+- **Status:** Accepted
+- **Context:** The previous time and weather panel rendered a developer-utility box with a broken "Weather unavailable" placeholder, low typographic hierarchy, and clock drift when the tab was suspended in the background.
+- **Decision:**
+  1. Design Philosophy: Remove all placeholder clutter. Adopt Apple-inspired minimal elegance with a refined glassmorphic pill/surface (`bg-stone-950/40`, `backdrop-blur-2xl`, hairline border `border-white/[0.08]`).
+  2. Typographic Hierarchy:
+     - Primary: Large, light, tabular figures (`text-4xl` to `text-6xl font-light tracking-[-0.035em] tabular-nums`) with high-contrast text shadow for legibility over any character artwork.
+     - Secondary: Refined AM/PM indicator with persona accent color.
+     - Tertiary: Clean weekday and date readout beneath time.
+  3. Real-Time Wake-Up Synchronization: Listen to `visibilitychange` and `window.focus` to resynchronize the clock instantly when returning to background tabs or waking from sleep.
+- **Consequences:**
+  - *Pros:* Premium cinematic aesthetic, 100% legibility across all character backdrops, zero visual clutter, zero vertical scrolling.
+  - *Cons:* Weather integration is decoupled from the clock card until real weather APIs are introduced.
+
+
+

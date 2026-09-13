@@ -13,7 +13,7 @@ export class MissionRepository {
     const stmt = this.db.prepare(`
       SELECT id, account_id, client_mission_id, title, description, category,
              completed, completed_at, xp_reward, persona_id, is_daily_preset,
-             goal_id, milestone_id, created_at, updated_at
+             created_at, updated_at
       FROM missions
       WHERE account_id = ?
       ORDER BY created_at ASC;
@@ -32,8 +32,6 @@ export class MissionRepository {
       xpReward: r.xp_reward,
       personaId: r.persona_id,
       isDailyPreset: r.is_daily_preset === 1,
-      goalId: r.goal_id || undefined,
-      milestoneId: r.milestone_id || undefined,
       createdAt: r.created_at,
       updatedAt: r.updated_at
     }));
@@ -44,9 +42,9 @@ export class MissionRepository {
       INSERT INTO missions (
         id, account_id, client_mission_id, title, description, category,
         completed, completed_at, xp_reward, persona_id, is_daily_preset,
-        goal_id, milestone_id, created_at, updated_at
+        created_at, updated_at
       )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(account_id, client_mission_id) DO UPDATE SET
         title = excluded.title,
         description = excluded.description,
@@ -56,8 +54,6 @@ export class MissionRepository {
         xp_reward = excluded.xp_reward,
         persona_id = excluded.persona_id,
         is_daily_preset = excluded.is_daily_preset,
-        goal_id = excluded.goal_id,
-        milestone_id = excluded.milestone_id,
         updated_at = excluded.updated_at;
     `);
 
@@ -73,8 +69,6 @@ export class MissionRepository {
       mission.xpReward,
       mission.personaId || null,
       mission.isDailyPreset ? 1 : 0,
-      mission.goalId || null,
-      mission.milestoneId || null,
       mission.createdAt,
       mission.updatedAt
     );

@@ -182,6 +182,11 @@ export const DEFAULT_STORAGE_DATA: AppStorageSchema = {
     memoryEnabled: true,
     provider: 'mock'
   },
-  stickyNotes: []
+  stickyNotes: [],
+  focusSession: null,
+  focusSettings: {
+    blockedDomains: [],
+    blockingEnabled: true
+  }
 };
 

@@ -34,29 +34,18 @@ export class AdaptivePlanningService {
   }
 
   getNextMove(accountId: string): NextMove | null {
-    const today = new Date().toISOString().slice(0, 10);
-    const dailyPlan = this.dailyPlanRepo.findByDate(accountId, today);
-    const snoozedMilestoneId =
-      dailyPlan?.snoozedNextMove && new Date(dailyPlan.snoozedNextMove.snoozedUntil) > new Date()
-        ? dailyPlan.snoozedNextMove.milestoneId
-        : null;
-
     const goals = this.goalService.getGoals(accountId);
     const activeGoals = goals.filter((g) => g.status === 'active');
     const missions = this.missionRepo.findByAccountId(accountId);
 
     if (activeGoals.length > 0) {
-      // Pick first active goal with incomplete milestones that are not currently snoozed
+      // Pick first active goal with incomplete milestones
       for (const goal of activeGoals) {
         const pendingMilestone = goal.milestones
-          .filter((m) => !m.completed && m.id !== snoozedMilestoneId)
+          .filter((m) => !m.completed)
           .sort((a, b) => a.sortOrder - b.sortOrder)[0];
 
         if (pendingMilestone) {
-          const linkedMission = missions.find(
-            (m) => m.milestoneId === pendingMilestone.id && !m.completed
-          );
-
           return {
             goalId: goal.id,
             goalTitle: goal.title,
@@ -65,9 +54,7 @@ export class AdaptivePlanningService {
             reason: `First sequential incomplete milestone for goal "${goal.title}".`,
             estimatedEffort: '25-45m',
             category: goal.category,
-            status: 'active',
-            missionId: linkedMission?.id,
-            missionTitle: linkedMission?.title
+            status: 'active'
           };
         }
       }
@@ -79,7 +66,7 @@ export class AdaptivePlanningService {
       const topMission = incompleteMissions.sort((a, b) => b.xpReward - a.xpReward)[0];
       if (topMission) {
         return {
-          goalId: topMission.goalId || 'ad-hoc',
+          goalId: 'ad-hoc',
           goalTitle: 'Daily Directives',
           milestoneId: topMission.id,
           milestoneTitle: topMission.title,
@@ -109,7 +96,6 @@ export class AdaptivePlanningService {
       plannedHabitIds?: string[];
       status?: 'active' | 'completed' | 'abandoned';
       reflectionNotes?: string;
-      snoozedNextMove?: { milestoneId: string; snoozedUntil: string } | null;
     }
   ): DailyPlan {
     const existing = this.dailyPlanRepo.findByDate(accountId, planDate);
@@ -124,7 +110,6 @@ export class AdaptivePlanningService {
       plannedHabitIds: input.plannedHabitIds ?? existing?.plannedHabitIds ?? [],
       status: input.status ?? existing?.status ?? 'active',
       reflectionNotes: input.reflectionNotes ?? existing?.reflectionNotes,
-      snoozedNextMove: input.snoozedNextMove !== undefined ? input.snoozedNextMove : existing?.snoozedNextMove,
       createdAt: existing?.createdAt || now,
       updatedAt: now
     };

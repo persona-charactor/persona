@@ -15,10 +15,12 @@ import {
   Zap,
   CheckCircle2,
   Sliders,
-  Brain
+  Brain,
+  Shield
 } from 'lucide-react';
 import { usePreferences } from '../hooks/usePreferences';
 import { usePersona } from '../../persona';
+import { BlockedWebsitesManager } from '../../focus';
 import { SegmentedControl } from './SegmentedControl';
 import { SettingToggleRow } from './SettingToggleRow';
 import { DataManagementPanel } from './DataManagementPanel';
@@ -45,7 +47,7 @@ interface SettingsDrawerProps {
   onClose: () => void;
 }
 
-type SettingsSection = 'environment' | 'dashboard' | 'quests' | 'search' | 'accessibility' | 'account' | 'ai' | 'adaptive' | 'data';
+type SettingsSection = 'environment' | 'dashboard' | 'quests' | 'focus' | 'search' | 'accessibility' | 'account' | 'ai' | 'adaptive' | 'data';
 
 export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose }) => {
   const {
@@ -163,6 +165,19 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             >
               <Target className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>Directives & RPG</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveSection('focus')}
+              className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+                activeSection === 'focus'
+                  ? 'bg-white/10 text-[var(--text-primary)] font-semibold border border-white/10'
+                  : 'text-[var(--text-secondary)] hover:text-white hover:bg-white/5 border border-transparent'
+              }`}
+            >
+              <Shield className="w-3.5 h-3.5 text-[var(--accent)]" />
+              <span>Focus & Shield</span>
             </button>
 
             <button
@@ -470,6 +485,21 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
                     onChange={(val) => updateAccessibility({ soundEffects: val })}
                   />
                 </div>
+              </div>
+            )}
+
+            {/* FOCUS & DISTRACTION SHIELD SECTION */}
+            {activeSection === 'focus' && (
+              <div className="space-y-4 animate-in fade-in duration-150">
+                <div>
+                  <h4 className="text-sm font-semibold text-[var(--text-primary)]">
+                    Focus Mode & Distraction Shield
+                  </h4>
+                  <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                    Prevent accessing distracting websites during active Focus Sessions.
+                  </p>
+                </div>
+                <BlockedWebsitesManager />
               </div>
             )}
 

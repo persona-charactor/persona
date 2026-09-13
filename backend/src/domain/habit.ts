@@ -22,7 +22,6 @@ export interface Habit {
   completedToday: boolean;
   lastCompletedDate?: string;
   category: string;
-  goalId?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -31,12 +30,10 @@ export interface CreateHabitInput {
   title: string;
   frequency?: HabitFrequency;
   category?: string;
-  goalId?: string;
 }
 
 export interface UpdateHabitInput {
   title?: string;
   frequency?: HabitFrequency;
   category?: string;
-  goalId?: string;
 }

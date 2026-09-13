@@ -12,7 +12,7 @@ export class HabitRepository {
   findByAccountId(accountId: string): Habit[] {
     const stmt = this.db.prepare(`
       SELECT id, account_id, title, frequency, current_streak, best_streak,
-             completed_today, last_completed_date, category, goal_id, created_at, updated_at
+             completed_today, last_completed_date, category, created_at, updated_at
       FROM habits
       WHERE account_id = ?
       ORDER BY created_at DESC;
@@ -29,7 +29,6 @@ export class HabitRepository {
       completedToday: r.completed_today === 1,
       lastCompletedDate: r.last_completed_date || undefined,
       category: r.category,
-      goalId: r.goal_id || undefined,
       createdAt: r.created_at,
       updatedAt: r.updated_at
     }));
@@ -38,7 +37,7 @@ export class HabitRepository {
   findById(accountId: string, habitId: string): Habit | null {
     const stmt = this.db.prepare(`
       SELECT id, account_id, title, frequency, current_streak, best_streak,
-             completed_today, last_completed_date, category, goal_id, created_at, updated_at
+             completed_today, last_completed_date, category, created_at, updated_at
       FROM habits
       WHERE account_id = ? AND id = ?;
     `);
@@ -55,7 +54,6 @@ export class HabitRepository {
       completedToday: r.completed_today === 1,
       lastCompletedDate: r.last_completed_date || undefined,
       category: r.category,
-      goalId: r.goal_id || undefined,
       createdAt: r.created_at,
       updatedAt: r.updated_at
     };
@@ -65,9 +63,9 @@ export class HabitRepository {
     const stmt = this.db.prepare(`
       INSERT INTO habits (
         id, account_id, title, frequency, current_streak, best_streak,
-        completed_today, last_completed_date, category, goal_id, created_at, updated_at
+        completed_today, last_completed_date, category, created_at, updated_at
       )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
     `);
     stmt.run(
       habit.id,
@@ -79,7 +77,6 @@ export class HabitRepository {
       habit.completedToday ? 1 : 0,
       habit.lastCompletedDate || null,
       habit.category,
-      habit.goalId || null,
       habit.createdAt,
       habit.updatedAt
     );
@@ -89,7 +86,7 @@ export class HabitRepository {
     const stmt = this.db.prepare(`
       UPDATE habits
       SET title = ?, frequency = ?, current_streak = ?, best_streak = ?,
-          completed_today = ?, last_completed_date = ?, category = ?, goal_id = ?, updated_at = ?
+          completed_today = ?, last_completed_date = ?, category = ?, updated_at = ?
       WHERE account_id = ? AND id = ?;
     `);
     stmt.run(
@@ -100,7 +97,6 @@ export class HabitRepository {
       habit.completedToday ? 1 : 0,
       habit.lastCompletedDate || null,
       habit.category,
-      habit.goalId || null,
       habit.updatedAt,
       habit.accountId,
       habit.id

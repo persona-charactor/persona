@@ -13,10 +13,6 @@ import type { InsightService } from '../../application/insightService';
 import type { RecommendationService } from '../../application/recommendationService';
 import type { PersonalizationService } from '../../application/personalizationService';
 import type { AdaptivePlanningService } from '../../application/adaptivePlanningService';
-import type { VisionService } from '../../application/visionService';
-import type { JourneyService } from '../../application/journeyService';
-import type { ReflectionService } from '../../application/reflectionService';
-import type { LifeOSService } from '../../application/lifeOSService';
 import { requireAuth } from '../middleware/authMiddleware';
 import { BadRequestError } from '../../domain/errors';
 
@@ -34,10 +30,6 @@ export interface AIRoutesServices {
   recommendationService?: RecommendationService;
   personalizationService?: PersonalizationService;
   adaptivePlanningService?: AdaptivePlanningService;
-  visionService?: VisionService;
-  journeyService?: JourneyService;
-  reflectionService?: ReflectionService;
-  lifeOSService?: LifeOSService;
 }
 
 export function registerAIRoutes(router: Router, services: AIRoutesServices): void {

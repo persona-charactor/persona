@@ -14,7 +14,7 @@ import { QuickLinksDock } from '../features/quicklinks';
 import { MissionPanel } from '../features/missions';
 import { StickyNotesWorkspace } from '../features/stickyNotes';
 import { AIAssistantDrawer } from '../features/ai';
-import { useLifeOS, NextMoveHUDCard, LifeCommandCenterModal } from '../features/lifeOS';
+import { FocusModeModal, useFocusSession, formatTimeRemaining } from '../features/focus';
 import { getStorageService } from '../core/storage/storageService';
 import { applyThemeTokens } from '../features/theme/themeEngine';
 import { runStorageMigration } from '../core/profile/migration';
@@ -31,11 +31,11 @@ export function App() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
   const [isMissionsOpen, setIsMissionsOpen] = useState(false);
-  const [isCommandCenterOpen, setIsCommandCenterOpen] = useState(false);
+  const [isFocusOpen, setIsFocusOpen] = useState(false);
   const [aiInitialQuery, setAiInitialQuery] = useState<string | undefined>(undefined);
   const [activePortrayalId, setActivePortrayalId] = useState<string | undefined>(undefined);
 
-  const { nextMove, executeAction } = useLifeOS();
+  const focusSessionHook = useFocusSession({ activePersonaId: currentPersona.id });
 
   const missionsButtonRef = useRef<HTMLButtonElement>(null);
   const workspaceRef = useRef<HTMLElement>(null);
@@ -73,22 +73,22 @@ export function App() {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       if (e.key === 'c' || e.key === 'C' || e.key === 'p' || e.key === 'P') {
-        if (!isSwitcherOpen && !isSettingsOpen && !isAIAssistantOpen && !isCommandCenterOpen) {
+        if (!isSwitcherOpen && !isSettingsOpen && !isAIAssistantOpen && !isFocusOpen) {
           e.preventDefault();
           setIsSwitcherOpen(true);
         }
       } else if (e.key === 'm' || e.key === 'M') {
-        if (!isSwitcherOpen && !isSettingsOpen && !isAIAssistantOpen && !isCommandCenterOpen) {
+        if (!isSwitcherOpen && !isSettingsOpen && !isAIAssistantOpen && !isFocusOpen) {
           e.preventDefault();
           setIsMissionsOpen((prev) => !prev);
         }
-      } else if (e.key === 'o' || e.key === 'O') {
+      } else if (e.key === 'f' || e.key === 'F') {
         if (!isSwitcherOpen && !isSettingsOpen && !isAIAssistantOpen) {
           e.preventDefault();
-          setIsCommandCenterOpen((prev) => !prev);
+          setIsFocusOpen((prev) => !prev);
         }
       } else if (e.key === ',') {
-        if (!isSwitcherOpen && !isSettingsOpen && !isAIAssistantOpen && !isCommandCenterOpen) {
+        if (!isSwitcherOpen && !isSettingsOpen && !isAIAssistantOpen && !isFocusOpen) {
           e.preventDefault();
           setIsSettingsOpen(true);
         }
@@ -96,7 +96,7 @@ export function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isSwitcherOpen, isSettingsOpen, isAIAssistantOpen, isCommandCenterOpen]);
+  }, [isSwitcherOpen, isSettingsOpen, isAIAssistantOpen, isFocusOpen]);
 
   // Run storage migration on startup
   useEffect(() => {
@@ -146,8 +146,14 @@ export function App() {
           setAiInitialQuery(undefined);
           setIsAIAssistantOpen(true);
         }}
-        onOpenCommandCenter={() => setIsCommandCenterOpen(true)}
         onToggleMissions={() => setIsMissionsOpen((prev) => !prev)}
+        onOpenFocus={() => setIsFocusOpen(true)}
+        isFocusActive={focusSessionHook.status === 'running' || focusSessionHook.status === 'paused'}
+        focusRemainingFormatted={
+          focusSessionHook.status === 'running' || focusSessionHook.status === 'paused'
+            ? formatTimeRemaining(focusSessionHook.remainingMs)
+            : undefined
+        }
         isMissionsOpen={isMissionsOpen}
         missionsButtonRef={missionsButtonRef}
       />
@@ -157,7 +163,7 @@ export function App() {
         ┌───────────────────┬─────────────────────────────┬───────────────────┐
         │  SEARCH           │                             │                   │
         │  QUICK LINKS      │   LARGE CHARACTER HERO      │                   │
-        │  NEXT MOVE HUD    │   (Center of page)          │                   │
+        │                   │   (Center of page)          │                   │
         │                   │                             ├───────────────────┤
         │  [DRAGGABLE NOTE] │                             │  TIME / WEATHER   │
         │                   │   [DRAGGABLE NOTE]          │  (Clock & Date)   │
@@ -167,7 +173,7 @@ export function App() {
         ref={workspaceRef}
         className="relative flex-1 w-full min-h-0 overflow-hidden flex items-stretch px-4 sm:px-6 md:px-8 py-2 z-10 gap-4"
       >
-        {/* LEFT COLUMN: Fixed Edge UI (Search + Quick Links + Next Move HUD) */}
+        {/* LEFT COLUMN: Fixed Edge UI (Search + Quick Links) */}
         <div className="w-[240px] lg:w-[280px] xl:w-[310px] flex flex-col gap-3 flex-shrink-0 z-20 pointer-events-auto">
           {dashboard.showSearchBar && (
             <div className="w-full">
@@ -183,22 +189,6 @@ export function App() {
               <QuickLinksDock />
             </div>
           )}
-
-          {/* Next Move HUD Card: Personal OS Micro-Anchor */}
-          <div className="w-full">
-            <NextMoveHUDCard
-              nextMove={nextMove}
-              onDoIt={(milestoneId) => executeAction('do_it', { milestoneId })}
-              onSnooze={(milestoneId) => executeAction('snooze', { milestoneId, snoozeMinutes: 60 })}
-              onOpenCommandCenter={() => setIsCommandCenterOpen(true)}
-              onAskAIWhy={(move) => {
-                setAiInitialQuery(
-                  `Why is "${move.milestoneTitle}" recommended as my Next Move right now? Explain the strategic connection to my vision and current context.`
-                );
-                setIsAIAssistantOpen(true);
-              }}
-            />
-          </div>
         </div>
 
         {/* CENTER COLUMN: Large Character Visual Hero */}
@@ -218,6 +208,7 @@ export function App() {
                 persona={currentPersona}
                 format={clock.format}
                 showSeconds={clock.showSeconds}
+                showDate={clock.showDate}
               />
             </div>
           )}
@@ -243,7 +234,7 @@ export function App() {
           </span>
           <span className="opacity-40">•</span>
           <span>
-            Press <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-sans text-[10px]">O</kbd> for life OS
+            Press <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-sans text-[10px]">F</kbd> for focus
           </span>
           <span className="opacity-40">•</span>
           <span>
@@ -274,15 +265,12 @@ export function App() {
         onClose={() => setIsSettingsOpen(false)}
       />
 
-      {/* Life Command Center Modal (Phase 12) */}
-      <LifeCommandCenterModal
-        isOpen={isCommandCenterOpen}
-        onClose={() => setIsCommandCenterOpen(false)}
+      {/* Focus Mode Protocol Modal */}
+      <FocusModeModal
+        isOpen={isFocusOpen}
+        onClose={() => setIsFocusOpen(false)}
         persona={currentPersona}
-        onAskAIWhy={(query: string) => {
-          setAiInitialQuery(query);
-          setIsAIAssistantOpen(true);
-        }}
+        focusSessionHook={focusSessionHook}
       />
 
       {/* Persona AI Intelligence Assistant Drawer */}

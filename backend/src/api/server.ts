@@ -11,7 +11,6 @@ import { registerGoalRoutes } from './routes/goalRoutes';
 import { registerHabitRoutes } from './routes/habitRoutes';
 import { registerAIRoutes } from './routes/aiRoutes';
 import { registerAdaptiveRoutes } from './routes/adaptiveRoutes';
-import { registerLifeOSRoutes } from './routes/lifeOSRoutes';
 import { DatabaseConnection, getDatabase } from '../database/connection';
 import { AuthService } from '../application/authService';
 import { CloudProfileService } from '../application/profileService';
@@ -27,10 +26,6 @@ import { InsightService } from '../application/insightService';
 import { RecommendationService } from '../application/recommendationService';
 import { PersonalizationService } from '../application/personalizationService';
 import { AdaptivePlanningService } from '../application/adaptivePlanningService';
-import { VisionService } from '../application/visionService';
-import { JourneyService } from '../application/journeyService';
-import { ReflectionService } from '../application/reflectionService';
-import { LifeOSService } from '../application/lifeOSService';
 import { MissionRepository } from '../infrastructure/repositories/missionRepository';
 import { MigrationRunner } from '../database/migrations/migrationRunner';
 import { logger } from '../infrastructure/logging/logger';
@@ -95,22 +90,6 @@ export function createAppServer(options: AppServerOptions = {}): {
     insightService
   );
 
-  const visionService = new VisionService(db, activityService);
-  const journeyService = new JourneyService(db);
-  const reflectionService = new ReflectionService(db, activityService);
-  const lifeOSService = new LifeOSService(
-    db,
-    goalService,
-    habitService,
-    missionRepo,
-    activityService,
-    analyticsService,
-    adaptivePlanningService,
-    visionService,
-    journeyService,
-    reflectionService
-  );
-
   // 4. Register Routes
   registerHealthRoutes(router, db);
   registerAuthRoutes(router, authService);
@@ -128,7 +107,6 @@ export function createAppServer(options: AppServerOptions = {}): {
     personalizationService,
     adaptivePlanningService
   });
-  registerLifeOSRoutes(router, lifeOSService, visionService, journeyService, reflectionService);
   registerAIRoutes(router, {
     goalService,
     habitService,
@@ -142,11 +120,7 @@ export function createAppServer(options: AppServerOptions = {}): {
     insightService,
     recommendationService,
     personalizationService,
-    adaptivePlanningService,
-    visionService,
-    journeyService,
-    reflectionService,
-    lifeOSService
+    adaptivePlanningService
   });
 
   const server = createServer((req, res) => {

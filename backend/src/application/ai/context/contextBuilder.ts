@@ -30,7 +30,6 @@ export class AIContextBuilder {
     const insights = services.insightService ? services.insightService.getInsights(accountId) : [];
     const signals = services.signalDetectionService ? services.signalDetectionService.getSignals(accountId) : [];
     const analytics = services.analyticsService ? services.analyticsService.calculateReport(accountId, 7) : null;
-    const vision = services.visionService ? services.visionService.getVision(accountId) : null;
 
     const contextData: AIContextData = {
       persona: {
@@ -129,20 +128,12 @@ export class AIContextBuilder {
       ? `7-Day Mission Rate: ${Math.round(analytics.missions.completionRate * 100)}% (${analytics.missions.completed}/${analytics.missions.total})\nHabit Adherence: ${Math.round(analytics.habits.consistencyRate * 100)}% (Weekday: ${Math.round(analytics.habits.weekdayRate * 100)}%, Weekend: ${Math.round(analytics.habits.weekendRate * 100)}%)\nActive Goals: ${analytics.goals.activeGoals}, Momentum: ${analytics.goals.momentum}, Overcommitment Risk: ${analytics.workload.overcommitmentRisk ? 'YES' : 'NO'}`
       : 'None';
 
-    const userVisionFormatted = vision
-      ? `Vision Statement: ${vision.statement}\nPrinciples: ${vision.principles.join('; ') || 'None'}\nLife Areas: ${vision.lifeAreas.join(', ') || 'None'}`
-      : 'None';
-
     const systemContextPrompt = `
 === CURRENT USER ENVIRONMENT & DATA ===
 Active Persona: ${contextData.persona.name}
 Operative Callsign: ${contextData.profile.displayName}
 Level: ${contextData.progression.level} | Lifetime XP: ${contextData.progression.totalXp} | Login Streak: ${contextData.progression.currentStreak} days
 Today's Date: ${todayDate}
-
-<user_data context="personal_vision">
-${userVisionFormatted}
-</user_data>
 
 <user_data context="missions_today">
 ${userMissionsFormatted}

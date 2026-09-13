@@ -11,10 +11,6 @@ import type { InsightService } from '../../insightService';
 import type { RecommendationService } from '../../recommendationService';
 import type { PersonalizationService } from '../../personalizationService';
 import type { AdaptivePlanningService } from '../../adaptivePlanningService';
-import type { VisionService } from '../../visionService';
-import type { JourneyService } from '../../journeyService';
-import type { ReflectionService } from '../../reflectionService';
-import type { LifeOSService } from '../../lifeOSService';
 
 export interface ToolExecutionContext {
   accountId: string;
@@ -32,10 +28,6 @@ export interface ToolExecutionContext {
     recommendationService?: RecommendationService;
     personalizationService?: PersonalizationService;
     adaptivePlanningService?: AdaptivePlanningService;
-    visionService?: VisionService;
-    journeyService?: JourneyService;
-    reflectionService?: ReflectionService;
-    lifeOSService?: LifeOSService;
   };
 }
 

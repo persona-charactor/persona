@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Plus } from 'lucide-react';
 import type { PersonaDefinition } from '../../../core/types/persona';
 import { useStickyNotes } from '../hooks/useStickyNotes';
 import { DraggableStickyNote } from './DraggableStickyNote';
+import { deriveNoteTheme } from '../utils/noteThemeDeriver';
 
 interface StickyNotesWorkspaceProps {
   persona: PersonaDefinition;
@@ -25,6 +26,8 @@ export const StickyNotesWorkspace: React.FC<StickyNotesWorkspaceProps> = ({ pers
   const [newTitle, setNewTitle] = useState('NOTE');
   const [newContent, setNewContent] = useState('');
 
+  const noteTheme = useMemo(() => deriveNoteTheme(persona), [persona]);
+
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newContent.trim()) return;
@@ -36,8 +39,6 @@ export const StickyNotesWorkspace: React.FC<StickyNotesWorkspaceProps> = ({ pers
   if (isLoading && notes.length === 0) {
     return null;
   }
-
-  const accentColor = persona.theme.colors.accent;
 
   return (
     <div className="absolute inset-0 pointer-events-none z-20 overflow-hidden select-none">
@@ -61,7 +62,13 @@ export const StickyNotesWorkspace: React.FC<StickyNotesWorkspaceProps> = ({ pers
         {isAdding ? (
           <form
             onSubmit={handleCreate}
-            className="w-52 p-3 rounded-sm border border-white/20 bg-stone-900/90 shadow-2xl backdrop-blur-md flex flex-col gap-2"
+            className="w-52 p-3 rounded-sm border shadow-2xl backdrop-blur-md flex flex-col gap-2 transition-all duration-300"
+            style={{
+              backgroundColor: noteTheme.bgBase,
+              border: noteTheme.border,
+              borderTop: `2px solid ${noteTheme.accent}`,
+              boxShadow: noteTheme.ambientShadow
+            }}
           >
             <div className="space-y-1">
               <input
@@ -69,8 +76,8 @@ export const StickyNotesWorkspace: React.FC<StickyNotesWorkspaceProps> = ({ pers
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
                 placeholder="Tag (e.g. MISSION)..."
-                className="w-full text-[10px] font-mono font-bold bg-transparent text-[var(--accent)] outline-none uppercase"
-                style={{ color: accentColor }}
+                className="w-full text-[10px] font-bold bg-transparent outline-none uppercase tracking-wider"
+                style={{ color: noteTheme.accent, fontFamily: noteTheme.titleFont }}
                 maxLength={20}
                 autoFocus
               />
@@ -78,7 +85,8 @@ export const StickyNotesWorkspace: React.FC<StickyNotesWorkspaceProps> = ({ pers
                 value={newContent}
                 onChange={(e) => setNewContent(e.target.value)}
                 placeholder="Write your note..."
-                className="w-full h-14 text-[11px] bg-black/40 text-white/90 p-1 rounded outline-none resize-none placeholder:text-white/30"
+                className="w-full h-14 text-[11px] bg-black/50 text-white/90 p-1.5 rounded outline-none resize-none placeholder:text-white/30 leading-snug"
+                style={{ fontFamily: noteTheme.bodyFont }}
               />
             </div>
             <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-white/10">
@@ -91,8 +99,8 @@ export const StickyNotesWorkspace: React.FC<StickyNotesWorkspaceProps> = ({ pers
               </button>
               <button
                 type="submit"
-                className="text-[9px] font-mono px-2.5 py-0.5 rounded font-bold cursor-pointer"
-                style={{ backgroundColor: accentColor, color: '#000' }}
+                className="text-[9px] font-mono px-2.5 py-0.5 rounded font-bold cursor-pointer text-black transition-transform active:scale-95"
+                style={{ backgroundColor: noteTheme.accent }}
               >
                 Stick
               </button>
@@ -104,14 +112,18 @@ export const StickyNotesWorkspace: React.FC<StickyNotesWorkspaceProps> = ({ pers
             onClick={() => setIsAdding(true)}
             className="
               flex items-center gap-1.5 px-3 py-1 rounded-full
-              bg-black/60 hover:bg-black/80 text-white/60 hover:text-white
-              border border-white/15 hover:border-[var(--accent)]
+              bg-black/60 hover:bg-black/80 text-white/70 hover:text-white
+              border border-white/15
               text-[10px] font-mono tracking-wider uppercase
               shadow-lg backdrop-blur-md transition-all duration-200 cursor-pointer
             "
+            style={{
+              borderColor: `${noteTheme.accent}30`
+            }}
             title="Create a draggable sticky note"
+            aria-label="Create a draggable sticky note"
           >
-            <Plus className="w-3 h-3 text-[var(--accent)]" style={{ color: accentColor }} />
+            <Plus className="w-3 h-3" style={{ color: noteTheme.accent }} />
             <span>+ Note</span>
           </button>
         )}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Settings, Bot, SlidersHorizontal, CheckSquare, Compass } from 'lucide-react';
+import { Settings, Bot, SlidersHorizontal, CheckSquare, Target } from 'lucide-react';
 import { usePersona } from '../../persona/context/PersonaContext';
 import { useMissions } from '../../missions/hooks/useMissions';
 
@@ -7,8 +7,10 @@ interface DashboardHeaderProps {
   onOpenPersonaSwitcher: () => void;
   onOpenSettings: () => void;
   onOpenAIAssistant?: () => void;
-  onOpenCommandCenter?: () => void;
   onToggleMissions?: () => void;
+  onOpenFocus?: () => void;
+  isFocusActive?: boolean;
+  focusRemainingFormatted?: string;
   isMissionsOpen?: boolean;
   missionsButtonRef?: React.RefObject<HTMLButtonElement | null>;
 }
@@ -17,8 +19,10 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
   onOpenPersonaSwitcher,
   onOpenSettings,
   onOpenAIAssistant,
-  onOpenCommandCenter,
   onToggleMissions,
+  onOpenFocus,
+  isFocusActive = false,
+  focusRemainingFormatted,
   isMissionsOpen = false,
   missionsButtonRef
 }) => {
@@ -78,20 +82,39 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
           </button>
         )}
 
-        {onOpenCommandCenter && (
+        {onOpenFocus && (
           <button
             type="button"
-            onClick={onOpenCommandCenter}
-            title="Life Command Center (O)"
-            aria-label="Life Command Center"
-            className="group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20 transition-all border border-[var(--border-subtle)] cursor-pointer shadow-sm text-xs font-mono"
+            onClick={onOpenFocus}
+            title="Focus Session Protocol (F)"
+            aria-label="Focus Session Protocol"
+            className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono border transition-all cursor-pointer shadow-sm ${
+              isFocusActive
+                ? 'border-[var(--accent)] text-[var(--text-primary)]'
+                : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20'
+            }`}
             style={{
-              backgroundColor: 'var(--bg-secondary)',
+              backgroundColor: isFocusActive ? 'var(--accent-glow)' : 'var(--bg-secondary)',
               backdropFilter: 'blur(20px)'
             }}
           >
-            <Compass className="w-3.5 h-3.5 text-[var(--accent)] group-hover:rotate-45 transition-transform duration-300" />
-            <span className="hidden sm:inline">Life OS</span>
+            <Target
+              className={`w-3.5 h-3.5 text-[var(--accent)] transition-transform ${
+                isFocusActive ? 'animate-pulse' : 'group-hover:scale-110'
+              }`}
+            />
+            <span>Focus</span>
+            {isFocusActive && focusRemainingFormatted && (
+              <span
+                className="text-[10px] font-mono px-1.5 py-0.5 rounded font-semibold leading-tight ml-0.5"
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  color: 'var(--accent-contrast, #000)'
+                }}
+              >
+                {focusRemainingFormatted}
+              </span>
+            )}
           </button>
         )}
 

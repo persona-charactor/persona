@@ -116,10 +116,6 @@ export interface DailyPlan {
   plannedHabitIds: string[];
   status: 'active' | 'completed' | 'abandoned';
   reflectionNotes?: string;
-  snoozedNextMove?: {
-    milestoneId: string;
-    snoozedUntil: string;
-  } | null;
   createdAt: string;
   updatedAt: string;
 }

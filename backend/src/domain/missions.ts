@@ -18,8 +18,6 @@ export interface CloudMission {
   xpReward: number;
   personaId: string;
   isDailyPreset: boolean;
-  goalId?: string;
-  milestoneId?: string;
 }
 
 export interface CloudMissionDto {
@@ -35,6 +33,4 @@ export interface CloudMissionDto {
   xpReward: number;
   personaId: string;
   isDailyPreset: boolean;
-  goalId?: string;
-  milestoneId?: string;
 }

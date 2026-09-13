@@ -24,7 +24,17 @@ export default defineConfig({
     target: 'es2022',
     rollupOptions: {
       input: {
-        newtab: resolve(__dirname, 'index.html')
+        newtab: resolve(__dirname, 'index.html'),
+        blocked: resolve(__dirname, 'blocked.html'),
+        background: resolve(__dirname, 'src/background/index.ts')
+      },
+      output: {
+        entryFileNames: (chunkInfo) => {
+          if (chunkInfo.name === 'background') {
+            return 'background.js';
+          }
+          return 'assets/[name]-[hash].js';
+        }
       }
     }
   },

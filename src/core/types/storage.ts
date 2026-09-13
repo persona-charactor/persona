@@ -40,6 +40,8 @@ export interface AppStorageSchema {
   aiMemories: AIMemoryItem[];
   aiSettings: AISettings;
   stickyNotes?: import('./stickyNote').StickyNote[];
+  focusSession?: import('./focus').FocusSession | null;
+  focusSettings?: import('./focus').FocusSettings;
 }
 
 export type StorageKey = keyof AppStorageSchema;

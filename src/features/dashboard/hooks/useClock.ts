@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import type { PersonaDefinition } from '../../../core/types/persona';
 
 export type TimeOfDay = 'morning' | 'afternoon' | 'evening' | 'night';
@@ -18,8 +18,13 @@ export interface UseClockOptions {
 
 export interface ClockState {
   timeString: string;
+  hoursString: string;
+  minutesString: string;
+  secondsString: string;
   periodString: string;
   dateString: string;
+  weekdayString: string;
+  formattedDateString: string;
   timeOfDay: TimeOfDay;
   greetingText: string;
 }
@@ -31,14 +36,34 @@ export function useClock({
 }: UseClockOptions = {}): ClockState {
   const [now, setNow] = useState<Date>(() => new Date());
 
-  useEffect(() => {
-    // 1-second interval
-    const intervalId = setInterval(() => {
-      setNow(new Date());
-    }, 1000);
-
-    return () => clearInterval(intervalId);
+  const syncTime = useCallback(() => {
+    setNow(new Date());
   }, []);
+
+  useEffect(() => {
+    // 1-second interval for clock accuracy
+    const intervalId = setInterval(syncTime, 1000);
+
+    // Sync immediately on tab focus or wake-up from background suspension
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        syncTime();
+      }
+    };
+
+    const handleWindowFocus = () => {
+      syncTime();
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('focus', handleWindowFocus);
+
+    return () => {
+      clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('focus', handleWindowFocus);
+    };
+  }, [syncTime]);
 
   const hours24 = now.getHours();
   const minutes = now.getMinutes();
@@ -54,15 +79,27 @@ export function useClock({
   }
 
   const pad = (n: number) => String(n).padStart(2, '0');
+  const hoursStr = format === '12h' ? String(hours) : pad(hours);
   const minutesStr = pad(minutes);
-  const secondsStr = showSeconds ? `:${pad(seconds)}` : '';
+  const secondsStr = pad(seconds);
+  const secondsSuffix = showSeconds ? `:${secondsStr}` : '';
 
-  const timeString = `${format === '12h' ? hours : pad(hours)}:${minutesStr}${secondsStr}`;
+  const timeString = `${hoursStr}:${minutesStr}${secondsSuffix}`;
 
   const dateString = now.toLocaleDateString(undefined, {
     weekday: 'long',
     month: 'long',
     day: 'numeric'
+  });
+
+  const weekdayString = now.toLocaleDateString(undefined, {
+    weekday: 'long'
+  });
+
+  const formattedDateString = now.toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric'
   });
 
   // Determine greeting
@@ -76,8 +113,13 @@ export function useClock({
 
   return {
     timeString,
+    hoursString: hoursStr,
+    minutesString: minutesStr,
+    secondsString: secondsStr,
     periodString,
     dateString,
+    weekdayString,
+    formattedDateString,
     timeOfDay,
     greetingText
   };

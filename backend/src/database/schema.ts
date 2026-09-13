@@ -41,8 +41,6 @@ export interface MissionRow {
   xp_reward: number;
   persona_id: string;
   is_daily_preset: number; // 0 or 1
-  goal_id?: string | null;
-  milestone_id?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -112,7 +110,6 @@ export interface HabitRow {
   completed_today: number; // 0 or 1
   last_completed_date: string | null;
   category: string;
-  goal_id?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -203,32 +200,6 @@ export interface DailyPlanRow {
   planned_habit_ids_json: string | null;
   status: string;
   reflection_notes: string | null;
-  snoozed_next_move_json?: string | null;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface VisionRow {
-  id: string;
-  account_id: string;
-  statement: string;
-  principles_json: string;
-  life_areas_json: string;
-  time_horizons_json: string;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface ReflectionRow {
-  id: string;
-  account_id: string;
-  period: string;
-  period_key: string;
-  wins_json: string;
-  challenges_json: string;
-  learnings_json: string;
-  next_focus_json: string;
-  notes: string | null;
   created_at: string;
   updated_at: string;
 }

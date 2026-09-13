@@ -1,37 +1,119 @@
 
-## [Phase 12] - Personal Operating System / Life Command Center
-
-### Added
-- **Unified Life Operating System Architecture**:
-  - Connected loop: Identity → Vision → Goals → Milestones → Habits → Missions → Today → Activity → Progress → Insights → Reflection → AI → Next Move.
-  - `backend/src/database/migrations/004_life_os_unified.sql`: `visions`, `reflections`, and cross-domain relational keys on missions, habits, and daily plans.
-  - `backend/src/domain/vision.ts`, `reflection.ts`, `lifeArea.ts`, `journey.ts`, `scoreboard.ts`.
-  - `backend/src/infrastructure/repositories/visionRepository.ts` and `reflectionRepository.ts`.
-  - `backend/src/application/lifeOSService.ts`, `visionService.ts`, `reflectionService.ts`, `journeyService.ts`.
-- **12 Life Areas Framework**:
-  - Career, Health, Fitness, Learning, Finance, Relationships, Creativity, Personal, Projects, Craft, Discipline, General.
-  - Dynamic allocation calculation and cross-domain category inheritance from parent goals.
-- **Next Move Lifecycle & HUD**:
-  - Central tactical focus engine with actions: `do_it`, `snooze`, `change`, `dismiss`, `ask_ai_why`.
-  - Compact `<NextMoveHUDCard>` on main dashboard left dock below search and quicklinks.
-- **Life Command Center Modal**:
-  - Fullscreen overlay with self-contained scrolling (`O` hotkey and header button).
-  - 7 interactive modules: Today & Focus, Life Areas & Goals, Habit Mastery, Personal Vision, Journey Timeline, 5-Dimension Scoreboard, Structured Reflections.
-- **Balanced Multi-Dimensional Scoreboard**:
-  - Objective metrics across Goal Progress, Habit Consistency, Execution Cadence, Life Area Balance, and Momentum (strictly no reductive single life score).
-- **AI Tooling & Context Sandboxing**:
-  - 6 new AI tools (`get_vision`, `update_vision`, `get_personal_journey`, `get_life_areas_summary`, `get_scoreboard_dimensions`, `manage_next_move`) bringing total registry to 37 tools.
-  - Injected user vision into AI context via inert XML boundary `<user_data context="personal_vision">`.
-- **Testing & Verification**:
-  - `tests/lifeOSUnified.test.ts` with 9 comprehensive integration tests.
-  - 100% test pass rate across all 27 test files (164 of 164 tests passing).
-  - Zero TypeScript errors (`tsc --noEmit`).
-  - Production build bundle size within performance budgets (< 140 kB gzip).
-
 # Changelog — Persona New Tab
 
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+
+## [0.19.0] - 2026-09-10 — Phase 15: Premium Character-Themed Sticky Notes
+
+### Added
+- **Data-Driven Character Note Theming Architecture ([`noteThemeDeriver.ts`](../src/features/stickyNotes/utils/noteThemeDeriver.ts)):**
+  - Modular, extensible character theme derivation engine mapping every persona to a cinematic, tactile visual identity.
+  - Built-in bespoke themes for all 14 characters:
+    - **Batman & Vigilante:** Gotham Tactical Carbon, tactical amber accent, fine graphite hairline, industrial matte tape strip, subtle bat wing silhouette watermark, `GOTHAM ARCHIVE` badge.
+    - **Superman:** Metropolis Heroic Steel, solar gold accent with krypton crimson hairline, brushed titanium clip, diamond shield watermark, `METROPOLIS DISPATCH` badge.
+    - **Thomas Shelby:** Garrison Vintage Parchment, warm antique brass accent, vintage typewriter font, brass binder clip, subtle straight-razor watermark, `SHELBY CO. LTD.` badge.
+    - **John Wick:** Continental Obsidian Noir, 24k Continental gold hairline accent, gold wafer seal strip, Continental coin / blood oath crest watermark, `CONTINENTAL DOSSIER` badge.
+    - **Naruto:** Shinobi Chakra Amber, warm orange accent, cloth wrap tape, subtle Konoha leaf swirl watermark, `KONOHA SCROLL` badge.
+    - **Goku:** Turtle Hermit Ki Amber, gi crimson accent, martial woven belt strip, turtle kanji / dragon sphere watermark, `KAME TRAINING LOG` badge.
+    - **Iron Man / Tony Stark:** Stark Arc Reactor Telemetry, arc cyan and gold accents, tech HUD strip, arc reactor core schematic watermark, `STARK TELEMETRY` badge.
+    - **Spider-Man:** Queens Web-Thread Slate, web crimson and cobalt accents, web-fluid polymer strip, spider silhouette watermark, `DAILY BUGLE DESK` badge.
+    - **Sherlock:** 221B Baker Street Study, gaslight amber accent, scholarly serif typography, brass document clip, magnifying glass watermark, `CASE DOSSIER` badge.
+    - **Stoic (Marcus Aurelius):** Imperial Roman Slate, antique imperial gold accent, classical serif typography, bronze clip, column & laurel wreath watermark, `MEDITATIONS` badge.
+    - **Ronin:** Sumi Ink & Katana Steel, folded steel border, katana crimson accent, silk sageo binding strip, crossed katanas watermark, `BUSHIDO CODE` badge.
+    - **Strategist:** Tactical Coordinate Matrix, coordinate cyan accent, analytical monospace, coordinate ruler tape strip, tactical compass / reticle grid watermark, `STRATAGEM MATRIX` badge.
+  - Dynamic Universal Fallback: Unmapped or user-created personas automatically derive coherent themes from `theme.colors.bgSecondary`, `theme.colors.accent`, and `theme.typography` with a custom monogram watermark.
+- **Tactile Fastener Layer ([`NoteFastener.tsx`](../src/features/stickyNotes/components/NoteFastener.tsx)):**
+  - Character-specific physical fasteners: industrial matte carbon tape, antique brass binder clip, gold-embossed Continental seal, brushed titanium clip, shinobi cloth tape, martial woven strip, and tech HUD tape.
+- **Subtle Atmospheric Watermarks ([`NoteWatermark.tsx`](../src/features/stickyNotes/components/NoteWatermark.tsx)):**
+  - Non-intrusive, low-opacity (4–6%) SVG watermark layer placed in the background beneath note text for deep character immersion without commercial merchandise clutter.
+- **Dynamic Theme Transitions & Preserved State ([`DraggableStickyNote.tsx`](../src/features/stickyNotes/components/DraggableStickyNote.tsx)):**
+  - Switching characters smoothly morphs the note's surface gradient, border, accent, fastener, and watermark via 300ms CSS transitions.
+  - Note text content, left-side dragged position (`xPercent`, `yPercent`), completion status, and stacking order (`zIndex`) are 100% preserved during character changes.
+  - High-contrast text rendering with subtle ambient shadow ensures 100% legibility across bright, dark, anime, and photographic wallpapers.
+- **Character-Themed Workspace & Add Note Form ([`StickyNotesWorkspace.tsx`](../src/features/stickyNotes/components/StickyNotesWorkspace.tsx)):**
+  - "+ Note" floating button and inline note creation form dynamically adopt the active persona's accent, background material, and typography.
+- **Comprehensive Test Suite Expansion ([`stickyNotes.test.ts`](../tests/stickyNotes.test.ts)):**
+  - Added 7 unit and integration tests verifying Batman, Superman, Shelby, John Wick, Anime, dynamic fallback derivation, and state persistence across persona transitions.
+  - 205 unit & integration tests passing across 29 test suites (100% pass rate).
+
+## [0.18.0] - 2026-09-10 — Phase 14: Sticky Notes Fix & Premium Clock Redesign
+
+### Added
+- **Deterministic Left-Side Sticky Note Position ([`stickyNote.ts`](../src/core/types/stickyNote.ts), [`useStickyNotes.ts`](../src/features/stickyNotes/hooks/useStickyNotes.ts)):**
+  - Configured `DEFAULT_STICKY_NOTE_POSITION = { xPercent: 4, yPercent: 42 }` placing the primary persona directive cleanly within the left column below Search and Quick Links.
+  - Zero randomness, zero hero occlusion, zero right/center clutter on initial mount.
+- **Persistent Drag Position Engine ([`useStickyNotes.ts`](../src/features/stickyNotes/hooks/useStickyNotes.ts)):**
+  - Stores full `StickyNote` schema records (`id`, `position`, `zIndex`, `title`, `content`, `isDefault`, `personaId`) to `chrome.storage.local`.
+  - Closing, reloading, or opening new tabs reads saved position from storage without resetting to default.
+  - Multi-tab reactive synchronization via `storage.subscribe`.
+- **Natural Pointer-Capture Dragging & Clamping ([`DraggableStickyNote.tsx`](../src/features/stickyNotes/components/DraggableStickyNote.tsx)):**
+  - High-precision top-left pointer offset calculation prevents any visual jump when drag begins.
+  - Preserves rotation angle during drag to eliminate angular displacement.
+  - Dynamic boundary clamping (`SAFE_MARGIN = 12`) prevents notes from escaping the workspace viewport.
+  - Responsive window resize observer adjusts note coordinates if the viewport shrinks.
+- **Apple-Inspired Minimal Digital Clock Redesign ([`Clock.tsx`](../src/features/dashboard/components/Clock.tsx), [`useClock.ts`](../src/features/dashboard/hooks/useClock.ts)):**
+  - Generous whitespace, refined system typography (`-apple-system, SF Pro Display, Inter`), and tabular figures (`tabular-nums`).
+  - Clear visual hierarchy: Primary large digital time, secondary AM/PM with persona accent color, tertiary clean weekday and date readout.
+  - Restrained glassmorphic material (`bg-stone-950/40`, `backdrop-blur-2xl`, hairline border `border-white/[0.08]`) with high-contrast text shadow for 100% legibility across all character backdrops.
+  - Removed dummy "Weather unavailable" clutter.
+  - Added `visibilitychange` and `window.focus` synchronization in `useClock` to eliminate background tab timer drift.
+- **Comprehensive Sticky Notes & Clock Test Suite ([`stickyNotes.test.ts`](../tests/stickyNotes.test.ts)):**
+  - 10 unit and integration tests covering left-side default placement, storage persistence across reloads, pointer drag boundary clamping, editing, completion, and deletion.
+  - 198 unit & integration tests passing across 29 test suites (100% pass rate).
+
+## [0.17.0] - 2026-09-09 — Phase 13: Focus Mode Real Website Distraction Blocking
+
+### Added
+- **Browser/Network-Level DNR Dynamic Rule Engine ([`focusBlocker.ts`](../src/background/focusBlocker.ts), [`background/index.ts`](../src/background/index.ts)):**
+  - High-performance Chrome Manifest V3 `declarativeNetRequest` (DNR) dynamic rule engine that blocks distracting websites at the browser network layer before HTTP requests are dispatched or cached PWA shells render.
+  - Generates deterministic dynamic redirect rules (`||domain` -> `blocked.html`) for `main_frame` and `sub_frame` resource types.
+  - Active-state gating: Rules are installed dynamically ONLY when a Focus Session is running or paused (`session.status === 'running' || session.status === 'paused'`). Rules are cleanly wiped when idle, ended, or completed.
+  - Existing open tabs evacuation: Upon starting a focus session, scans open tabs and immediately redirects any matching blocked domain to `blocked.html`.
+  - Fallback navigation interceptor & telemetry: `chrome.webNavigation.onBeforeNavigate` records `lastBlockedAttempt` (URL, domain, timestamp) into storage to power the blocked view's contextual information.
+- **Strict Domain Normalization & Subdomain Matcher ([`domainMatcher.ts`](../src/features/focus/utils/domainMatcher.ts)):**
+  - Canonical domain normalization: handles raw domains (`youtube.com`), full URLs (`https://www.youtube.com/watch?v=123`), subdomains, and trailing dots without saving duplicate variations.
+  - Subdomain matching: blocking `youtube.com` automatically protects `www.youtube.com` and `music.youtube.com`.
+  - False-positive prevention: exact and dot-separated suffix checking ensures `notyoutube.com` and `youtube-example.com` are never blocked.
+- **Cinematic Character-Driven Blocking Page ([`FocusBlockedView.tsx`](../src/features/focus/components/FocusBlockedView.tsx), [`blocked.html`](../blocked.html)):**
+  - Standalone extension page bundled via Vite with Apple-like glassmorphic aesthetic.
+  - Automatically themed to the active character (`currentPersona`), displaying dynamic character motivation, custom accent glow, and identity badge.
+  - Real-time countdown timer reflecting remaining focus time from the single source of truth in storage.
+  - Active focus objective / goal display.
+  - "Go Back" primary action returning the user to previous useful page or dashboard.
+  - "End Focus Session" secondary action protected by a deliberate confirmation prompt to prevent accidental exits.
+- **Distraction Website Management UI ([`BlockedWebsitesManager.tsx`](../src/features/focus/components/BlockedWebsitesManager.tsx)):**
+  - Master Shield on/off toggle.
+  - Normalized URL/domain input with validation and duplicate prevention.
+  - Quick-add suggestion chips for popular distracting websites.
+  - Empty state with guidance and responsive scrollable domain list.
+  - Integrated into `SettingsDrawer.tsx` (`Focus & Shield` tab) and directly accessible in `FocusModeModal.tsx` in `IDLE` state.
+- **Distraction Blocking Test Suite ([`distractionBlocking.test.ts`](../tests/distractionBlocking.test.ts)):**
+  - Comprehensive unit test coverage for domain normalization, subdomain matching, false-positive protection, active/paused/expired focus rules, DNR rule generation, and storage persistence.
+  - 188 unit & integration tests passing across 28 test suites (100% pass rate).
+
+## [0.16.0] - 2026-09-09 — Phase 12: Focus Mode Foundation
+
+### Added
+- **Timestamp-Based Resilient Focus Engine ([`useFocusSession.ts`](../src/features/focus/hooks/useFocusSession.ts)):**
+  - Resilient timer calculated dynamically from target timestamp (`remainingMs = endAt - Date.now()`). Immune to background tab suspension, inactive windows, and page reloads.
+  - Discrete states: `IDLE`, `RUNNING`, `PAUSED`, `COMPLETED`, `ENDED`.
+  - Zero-thrash storage architecture: Persists to `IStorageService` (`chrome.storage.local` / `localStorage`) only on explicit state transitions (`startSession`, `pauseSession`, `resumeSession`, `endSession`, `resetSession`, `complete`), never on recurring interval ticks.
+  - Built-in session recovery: Automatically checks expiration on mount and converts expired background sessions to `completed` state cleanly.
+- **Apple-Like Glassmorphic Focus Mode Modal ([`FocusModeModal.tsx`](../src/features/focus/components/FocusModeModal.tsx)):**
+  - Viewport-constrained modal overlay with zero vertical page scrolling and subtle persona-accented glowing backdrop blur.
+  - Duration presets: 25m, 45m, 60m + Custom duration input (1 to 180 minutes).
+  - Optional Prime Objective / Goal input field to anchor deep work focus.
+  - Large, highly legible digital countdown display (`MM:SS`) with progress bar and percent completion telemetry.
+  - Dynamic identity integration: Character tagline, quotes, and focus/discipline principles rendered contextually for starting, running, paused, and completed states.
+  - Seamless keyboard navigation with Escape key dismissal without interrupting active background sessions.
+- **Dashboard Header Integration & Quick Controls ([`DashboardHeader.tsx`](../src/features/dashboard/components/DashboardHeader.tsx), [`App.tsx`](../src/newtab/App.tsx)):**
+  - Added `[ 🎯 Focus ]` action button to the top-right header cluster.
+  - Live active indicator badge displaying remaining time (`MM:SS`) in the header when a session is running or paused.
+  - Global hotkey `F` (or `f`) to instantly launch Focus Mode without shifting the dashboard canvas.
+  - Updated dashboard footer shortcuts bar to include the Focus hotkey hint.
+- **Focus Mode Test Suite ([`focusMode.test.ts`](../tests/focusMode.test.ts)):**
+  - Unit tests covering time formatting, progress percentage math, persona focus motivation generation, schema normalization, storage adapters, state transition lifecycles, and simulated reload expiration recovery.
 
 ## [0.15.0] - 2026-09-06 — Clean Viewport UI, Character Card Removal & Floating Non-Intrusive Missions
 
