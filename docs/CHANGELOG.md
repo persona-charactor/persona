@@ -4,6 +4,111 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.23.0] - 2026-09-14 — Character Library Expansion & Dynamic Philosophy Sticky Notes
+
+### Added
+- **Expanded Character Library ([`builtInPersonas.ts`](../src/features/persona/data/builtInPersonas.ts)):**
+  - Added 19 iconic fictional characters across Cinema, TV, Anime, Manga, Comics, and Gaming, expanding the active character roster to 29:
+    - **Anime & Manga:** Guts (*Berserk*), Thorfinn (*Vinland Saga*), Eren Yeager (*Attack on Titan*), Levi Ackerman (*Attack on Titan*), Itachi Uchiha (*Naruto*), Sasuke Uchiha (*Naruto*), Lelouch vi Britannia (*Code Geass*), Light Yagami (*Death Note*), Spike Spiegel (*Cowboy Bebop*), Miyamoto Musashi (*Vagabond*), Satoru Gojo (*Jujutsu Kaisen*), Vegeta (*Dragon Ball Z*).
+    - **Cinema & Television:** Walter White (*Breaking Bad*), Tyler Durden (*Fight Club*), Michael Corleone (*The Godfather*), Rust Cohle (*True Detective*), Arthur Morgan (*Red Dead Redemption 2*), Geralt of Rivia (*The Witcher*).
+    - **Comics & Heroes:** Steve Rogers (*Captain America*).
+  - Each persona features rich worldview lore, signature quotes, distinct visual accents, sound profiles, and specialized watermarks.
+- **Dynamic Character Philosophy Sticky Notes ([`useStickyNotes.ts`](../src/features/stickyNotes/hooks/useStickyNotes.ts)):**
+  - Sticky notes automatically reflect the worldview, mindset, and philosophy of the currently selected character.
+  - When switching characters, the primary sticky note's title, quote content, and watermark dynamically adapt to the active character's philosophy.
+  - **Zero Position Disruption:** User-dragged coordinates (`xPercent`, `yPercent`), manual offset, rotation, and z-index are strictly preserved across character changes, tab reloads, and viewport resizes.
+  - Custom user-created sticky notes remain completely untouched when switching characters.
+- **Custom Vector Emblems & Watermarks ([`characterArtworks.tsx`](../src/features/dashboard/components/characterArtworks.tsx), [`NoteWatermark.tsx`](../src/features/stickyNotes/components/NoteWatermark.tsx)):**
+  - Crafted bespoke inline SVG emblems and watermark icons for all characters (e.g., Dragonslayer sword, dagger, flask, flame, wings of freedom, eye/sharingan, crown, death notebook, compass, infinity).
+  - Clean vector fallback rendering ensures zero broken image frames even if external image assets are absent.
+- **Automated Test Coverage ([`tests/characterExpansionAndDynamicNotes.test.ts`](../tests/characterExpansionAndDynamicNotes.test.ts)):**
+  - 8 new unit and integration tests verifying character expansion, category distribution, archetype filtering, philosophy note synchronicity, and coordinate preservation.
+
+### Changed
+- **Removed "Original Archetypes" from UI ([`PersonaSwitcherModal.tsx`](../src/features/persona/components/PersonaSwitcherModal.tsx)):**
+  - Completely removed the "Original Archetypes" category tab and cards from the Character Selector modal.
+  - Streamlined modal tabs into 4 balanced, curated categories: `All Characters` (29), `Cinema & TV` (9), `Anime & Manga` (14), and `Comics & Heroes` (6).
+  - Migrated legacy stored archetype selections (`vigilante`, `stoic`, `strategist`, `ronin`) smoothly to `batman` in [`PersonaContext.tsx`](../src/features/persona/context/PersonaContext.tsx).
+
+---
+
+## [0.22.0] - 2026-09-14 — Real-Time Live External Content Pipeline for Explore
+
+### Added
+- **Live Authentic Provider Pipeline ([`src/features/explore/services/providers/`](../src/features/explore/services/providers/)):**
+  - Converted Explore from mock data to a 100% authentic, real-time live content architecture sourcing current stories from legitimate external APIs and publisher RSS feeds.
+  - **GitHub Trending (`githubProvider.ts`):** Live telemetry from GitHub Search API for popular repositories (`stars:>500`), capturing real descriptions, stargazer counts, languages, authors, and canonical repository URLs.
+  - **Today in History & History (`wikipediaProvider.ts`):** Official Wikimedia / Wikipedia "On this day" REST API fetching real historical events for the current date with Wikipedia URLs, extracts, and year tags.
+  - **Space (`spaceflightProvider.ts`):** Live space exploration articles from Spaceflight News API (SNAPI v4) with original publisher URLs (SpaceNews, NASA Spaceflight, etc.), imagery, and timestamps.
+  - **Programming (`devtoProvider.ts`):** Real engineering articles from Dev.to API with author attribution, tag lists, positive reaction metrics, and read times.
+  - **TV / Series (`tvmazeProvider.ts`):** Real-time daily broadcast and streaming schedule from TVMaze API with show artwork, network attribution, and episode links.
+  - **Anime (`jikanProvider.ts`):** Official MyAnimeList public API (Jikan v4) surfacing currently airing season premieres with synopses, scores, and direct MyAnimeList URLs.
+  - **AI & Startups (`hackerNewsProvider.ts`):** Real-time Hacker News Algolia search streams for AI and startup discussions with points, comment counts, author names, and discussion links.
+  - **News, Sports & Entertainment RSS (`rssProviders.ts`):** Legitimate, reputable RSS feeds for BBC News, BBC World, NDTV India, BBC Business, BBC Politics, Ars Technica, Phys.org Science, Deadline Movies, Pitchfork Music, BBC Sport, BBC Cricket, BBC Football, and Autosport Formula 1.
+- **Zero-Dependency Safe RSS/Atom Parser ([`rssParser.ts`](../src/features/explore/services/rssParser.ts)):**
+  - High-performance XML parser extracting `<item>` and `<entry>` blocks, CDATA sections, `<media:thumbnail>` and `<enclosure>` imagery, publication dates, and authors.
+  - Built-in sanitization stripping HTML tags, scripts, and unescaping XML entities safely across browser and Node contexts without runtime dependencies.
+- **Content Normalization & Canonicalization ([`normalizer.ts`](../src/features/explore/services/normalizer.ts)):**
+  - Canonical URL cleaner stripping tracking parameters (`utm_*`, `at_*`, `fbclid`, etc.).
+  - Deduplication engine filtering duplicate canonical URLs and duplicate normalized headlines across feeds.
+  - Chronological sorting ensuring newest published content always appears first.
+- **Freshness & Short-Lived Caching ([`cacheManager.ts`](../src/features/explore/services/cacheManager.ts)):**
+  - 10-minute short-lived cache preventing redundant network bursts on frequent tab opening.
+  - Forced cache invalidation when users trigger the refresh button or hotkey, requesting fresh live network data.
+  - Resilient offline fallback: delivers cached content with a subtle "Cached" badge and notification banner if live network is unreachable.
+- **Loading Skeleton & Error Resilience ([`ExplorePanel.tsx`](../src/features/explore/components/ExplorePanel.tsx)):**
+  - Multi-card pulse skeleton UI matching Apple design tokens.
+  - Clean error card with "Try Again ↻" action button when external network is unavailable.
+  - Interactive cards with whole-card navigation to original publisher URLs in standard Chrome tabs (`window.open(url, '_blank', 'noopener,noreferrer')`).
+- **Test Suite Expansion ([`tests/explore.test.ts`](../tests/explore.test.ts)):**
+  - 17 unit tests verifying parser correctness, HTML sanitization, canonicalization, deduplication, cache expiration, fallback recovery, and feed aggregation.
+
+### Removed
+- Removed static mock feed (`src/features/explore/data/mockFeed.ts`). Zero synthetic or placeholder articles remain in the codebase.
+
+## [0.21.0] - 2026-09-13 — Phase 16: Explore Editorial & Telemetry Hub Overlay
+
+### Added
+- **Explore Overlay Hub ([`src/features/explore/components/ExplorePanel.tsx`](../src/features/explore/components/ExplorePanel.tsx)):**
+  - Premium non-intrusive floating overlay matching the exact interaction pattern of `MissionPanel`, `PersonaSwitcherModal`, `FocusModeModal`, and `SettingsDrawer`.
+  - Positioned at `fixed top-12 sm:top-14 right-4 sm:right-6 md:right-8 z-50` with glassmorphic backdrop (`var(--bg-secondary)`), subtle elevation, and outside-click + Escape dismissal.
+  - Zero full-screen dark scrim — keeping the homepage, clock, center character visual hero, and widgets fully visible and undisturbed.
+  - Mutual panel exclusivity: opening Explore gracefully closes any active Character, Mission, Focus, or Settings panel.
+- **Top Header & Keyboard Navigation ([`DashboardHeader.tsx`](../src/features/dashboard/components/DashboardHeader.tsx), [`App.tsx`](../src/newtab/App.tsx)):**
+  - Integrated `Explore` button in `DashboardHeader` positioned between `Focus` and `Settings`.
+  - Global hotkey `E` bound to toggle the Explore overlay, documented in the footer keyboard hints bar.
+- **Editorial Categorization & Personalization:**
+  - 22 curated categories organized across 5 core domains: News, Knowledge, Technology, Entertainment, and Sports ([`categories.ts`](../src/features/explore/constants/categories.ts)).
+  - "For You" personalized algorithmic feed tab strictly surfacing stories from the user's enabled categories.
+  - Full-featured Topic Customizer sub-view (`ExploreCustomizer.tsx`) with domain grouping, select/clear all, and reset to defaults.
+  - Type-safe Chrome Local Storage persistence (`AppStorageSchema.explorePreferences`) with validation and fallback backfilling.
+- **Modular Content Layer & Search ([`exploreService.ts`](../src/features/explore/services/exploreService.ts)):**
+  - Decoupled `ExploreService` and `IExploreContentProvider` interface ready for live RSS / telemetry providers.
+  - Instant client-side search filtering across titles, summaries, sources, and tags with real-time responsive updates.
+  - Editorial Hero / Featured story card (`ExploreFeaturedCard.tsx`) and responsive story card grid (`ExploreStoryCard.tsx`).
+- **Automated Test Suite ([`tests/explore.test.ts`](../tests/explore.test.ts)):**
+  - 11 unit tests covering category registries, domain specifications, feed querying, "For You" category filtering, search semantics, and storage schema validation.
+  - All 26 test suites (171 tests) passing. Zero typecheck, lint, or Vite build regressions.
+
+## [0.20.0] - 2026-09-13 — Deprecation & Removal: Intel (AI) and Growth Systems
+
+### Removed
+- **Intel / Persona AI Subsystem:**
+  - Removed "Intel" button and AI Assistant trigger from Dashboard Header (`DashboardHeader.tsx`).
+  - Removed `AIAssistantDrawer`, `AIChatMessageList`, `AIMemorySettingsPanel`, `AIPlanPreviewCard`, and `AIVoiceButton` UI components (`src/features/ai/`).
+  - Removed client AI service (`src/core/ai/clientAIService.ts`) and Speech/Voice services (`src/core/voice/`).
+  - Removed AI types (`src/core/types/ai.ts`), AI memory storage schemas, and settings.
+  - Removed backend AI routes (`backend/src/api/routes/aiRoutes.ts`), AI orchestrator, context builder, prompt templates, tool registry, mock/Gemini providers, and `AIMemoryService`.
+- **Growth / Adaptive Intelligence Subsystem:**
+  - Removed "Growth" tab toggle and `AdaptiveGrowthView` from Mission Panel (`MissionPanel.tsx`), streamlining the directives board.
+  - Removed "Adaptive & Growth" settings panel and navigation tab from Settings Drawer (`SettingsDrawer.tsx`).
+  - Removed client adaptive types (`src/core/types/adaptive.ts`) and adaptive API methods (`src/core/api/apiClient.ts`).
+  - Removed backend adaptive routes (`backend/src/api/routes/adaptiveRoutes.ts`), services (`ActivityService`, `AnalyticsService`, `SignalDetectionService`, `InsightService`, `RecommendationService`, `PersonalizationService`, `AdaptivePlanningService`), and repositories (`activityRepository`, `dailyPlanRepository`, `growthSignalRepository`, `insightRepository`, `recommendationRepository`).
+  - Removed obsolete AI and Adaptive documentation guides (`docs/ADAPTIVE_INTELLIGENCE.md`, `docs/AI.md`, `docs/AI_TOOLS.md`, `docs/ANALYTICS.md`, `docs/INSIGHTS.md`).
+- **Tests & Verification:**
+  - Removed retired test suites (`tests/adaptiveEngine.test.ts`, `tests/aiApiAndIntegration.test.ts`, `tests/aiOrchestration.test.ts`, `tests/aiProviderAndTools.test.ts`).
+  - 100% test pass rate maintained across all 25 remaining active test suites (160 tests passing). Zero TypeScript, ESLint, or Vite build regressions.
+
 ## [0.19.0] - 2026-09-10 — Phase 15: Premium Character-Themed Sticky Notes
 
 ### Added

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import type { PersonaDefinition, CharacterPortrayal } from '../../../core/types/persona';
 import { getAssetUrl } from '../../../core/utils/assetUrl';
+import { CharacterArtwork } from './characterArtworks';
 
 interface CenterCharacterHeroProps {
   persona: PersonaDefinition;
@@ -16,6 +17,7 @@ interface CenterCharacterHeroProps {
  * - Multi-portrayal selector pills when available (e.g. Robert Pattinson vs Christian Bale)
  * - Viewport-bounded responsive sizing (max-h-[calc(100vh-140px)]) preventing vertical overflow
  * - Character-reactive ambient backlighting
+ * - Graceful high-fidelity SVG fallback when local asset is missing
  */
 export const CenterCharacterHero: React.FC<CenterCharacterHeroProps> = ({
   persona,
@@ -23,6 +25,7 @@ export const CenterCharacterHero: React.FC<CenterCharacterHeroProps> = ({
   onSelectPortrayal
 }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   // Resolve active portrayal
@@ -42,6 +45,7 @@ export const CenterCharacterHero: React.FC<CenterCharacterHeroProps> = ({
   useEffect(() => {
     setIsTransitioning(true);
     setImageLoaded(false);
+    setImageError(false);
     const timer = setTimeout(() => {
       setIsTransitioning(false);
     }, 60);
@@ -70,21 +74,32 @@ export const CenterCharacterHero: React.FC<CenterCharacterHeroProps> = ({
         }}
       />
 
-      {/* Primary High-Resolution Character Artwork */}
+      {/* Primary High-Resolution Character Artwork / Vector Silhouette Fallback */}
       <div className="relative z-10 w-full h-full flex items-center justify-center overflow-hidden">
-        <img
-          src={resolvedUrl}
-          alt={activePortrayal ? `${persona.displayName} - ${activePortrayal.name}` : persona.displayName}
-          onLoad={() => setImageLoaded(true)}
-          className={`
-            w-full h-full object-contain filter transition-all duration-500 ease-out
-            ${imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}
-          `}
-          style={{
-            objectPosition,
-            filter: `drop-shadow(0 12px 32px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 45px ${accentGlow})`
-          }}
-        />
+        {imageError ? (
+          <div className="w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center p-4 transition-all duration-500">
+            <CharacterArtwork
+              id={persona.id}
+              className="w-full h-full object-contain filter drop-shadow-2xl"
+              color={accentColor}
+            />
+          </div>
+        ) : (
+          <img
+            src={resolvedUrl}
+            alt={activePortrayal ? `${persona.displayName} - ${activePortrayal.name}` : persona.displayName}
+            onLoad={() => setImageLoaded(true)}
+            onError={() => setImageError(true)}
+            className={`
+              w-full h-full object-contain filter transition-all duration-500 ease-out
+              ${imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}
+            `}
+            style={{
+              objectPosition,
+              filter: `drop-shadow(0 12px 32px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 45px ${accentGlow})`
+            }}
+          />
+        )}
       </div>
 
       {/* Multi-Portrayal Selector (e.g. Robert Pattinson vs Christian Bale) */}

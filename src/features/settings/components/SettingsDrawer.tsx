@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   X,
   Compass,
@@ -15,7 +15,6 @@ import {
   Zap,
   CheckCircle2,
   Sliders,
-  Brain,
   Shield
 } from 'lucide-react';
 import { usePreferences } from '../hooks/usePreferences';
@@ -25,10 +24,8 @@ import { SegmentedControl } from './SegmentedControl';
 import { SettingToggleRow } from './SettingToggleRow';
 import { DataManagementPanel } from './DataManagementPanel';
 import { AccountSettingsPanel } from './AccountSettingsPanel';
-import { AdaptiveSettingsPanel } from './AdaptiveSettingsPanel';
-import { AIMemorySettingsPanel } from '../../ai';
-import { getStorageService } from '../../../core/storage/storageService';
 import { SEARCH_ENGINES } from '../../dashboard/types';
+import { useFloatingPanel } from '../../../core/hooks/useFloatingPanel';
 import type {
   ThemeModeOption,
   EnvironmentIntensity,
@@ -45,11 +42,12 @@ import type {
 interface SettingsDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  triggerRef?: React.RefObject<HTMLElement | null>;
 }
 
-type SettingsSection = 'environment' | 'dashboard' | 'quests' | 'focus' | 'search' | 'accessibility' | 'account' | 'ai' | 'adaptive' | 'data';
+type SettingsSection = 'environment' | 'dashboard' | 'quests' | 'focus' | 'search' | 'accessibility' | 'account' | 'data';
 
-export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose }) => {
+export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose, triggerRef }) => {
   const {
     preferences,
     updateAppearance,
@@ -64,38 +62,24 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
 
   const { currentPersona } = usePersona();
   const [activeSection, setActiveSection] = useState<SettingsSection>('environment');
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  const panelRef = useFloatingPanel({ isOpen, onClose, triggerRef });
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200 select-none">
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-md transition-opacity"
-        onClick={onClose}
-      />
-
-      {/* Main Apple-Grade Modal Container */}
-      <div
-        className="relative z-10 w-full max-w-2xl max-h-[85vh] rounded-3xl border border-[var(--border-subtle)] shadow-2xl flex flex-col overflow-hidden transition-all"
-        style={{
-          backgroundColor: 'var(--bg-primary)',
-          backdropFilter: 'blur(30px)'
-        }}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-subtle)]">
+    <div
+      ref={panelRef}
+      role="dialog"
+      aria-label="Customize My World Settings"
+      className="fixed top-12 sm:top-14 right-4 sm:right-6 md:right-8 z-50 w-[calc(100vw-32px)] sm:w-[580px] md:w-[680px] max-h-[calc(100vh-80px)] flex flex-col rounded-2xl border border-[var(--border-subtle)] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 select-none"
+      style={{
+        backgroundColor: 'var(--bg-secondary)',
+        backdropFilter: 'blur(28px)',
+        boxShadow: '0 20px 50px -10px rgba(0, 0, 0, 0.7), 0 0 35px -10px var(--accent-glow)'
+      }}
+    >
+      {/* Header */}
+      <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-subtle)]">
           <div className="flex items-center gap-3">
             <div
               className="w-8 h-8 rounded-xl flex items-center justify-center text-black"
@@ -117,8 +101,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close Settings"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label="Close Settings (Escape)"
+            title="Close (Escape)"
+            className="w-6 h-6 rounded flex items-center justify-center text-[var(--text-muted)] hover:text-white hover:bg-white/10 transition-all cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -217,32 +202,6 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             >
               <Cloud className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>Cloud & Sync</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveSection('ai')}
-              className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
-                activeSection === 'ai'
-                  ? 'bg-white/10 text-[var(--text-primary)] font-semibold border border-white/10'
-                  : 'text-[var(--text-secondary)] hover:text-white hover:bg-white/5 border border-transparent'
-              }`}
-            >
-              <Brain className="w-3.5 h-3.5 text-[var(--accent)]" />
-              <span>AI & Memory</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveSection('adaptive')}
-              className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
-                activeSection === 'adaptive'
-                  ? 'bg-white/10 text-[var(--text-primary)] font-semibold border border-white/10'
-                  : 'text-[var(--text-secondary)] hover:text-white hover:bg-white/5 border border-transparent'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
-              <span>Adaptive & Growth</span>
             </button>
 
             <button
@@ -610,21 +569,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
               </div>
             )}
 
-            {/* 7. AI & MEMORY SECTION */}
-            {activeSection === 'ai' && (
-              <div className="animate-in fade-in duration-150">
-                <AIMemorySettingsPanel storageService={getStorageService()} />
-              </div>
-            )}
-
-            {/* 8. ADAPTIVE & GROWTH SECTION */}
-            {activeSection === 'adaptive' && (
-              <div className="animate-in fade-in duration-150">
-                <AdaptiveSettingsPanel />
-              </div>
-            )}
-
-            {/* 9. DATA & IDENTITY SECTION */}
+            {/* 7. DATA & IDENTITY SECTION */}
             {activeSection === 'data' && (
               <div className="animate-in fade-in duration-150">
                 <DataManagementPanel />
@@ -647,7 +592,6 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose 
             Done
           </button>
         </div>
-      </div>
     </div>
   );
 };

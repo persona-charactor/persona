@@ -35,6 +35,14 @@ export const DraggableStickyNote: React.FC<DraggableStickyNoteProps> = ({
   const [editedTitle, setEditedTitle] = useState(note.title);
   const [editedContent, setEditedContent] = useState(note.content);
 
+  // Synchronize local title and content when props change externally (e.g. character switch)
+  useEffect(() => {
+    if (!isEditing) {
+      setEditedTitle(note.title);
+      setEditedContent(note.content);
+    }
+  }, [note.title, note.content, isEditing]);
+
   // Local drag coordinates for butter-smooth 60fps movement without storage thrash
   const [dragPos, setDragPos] = useState<StickyNotePosition | null>(null);
 

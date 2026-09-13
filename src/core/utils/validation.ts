@@ -91,11 +91,6 @@ export function validateStorageData(data: unknown): AppStorageSchema {
         : DEFAULT_STORAGE_DATA.settings,
     goals: Array.isArray(record['goals']) ? record['goals'] : DEFAULT_STORAGE_DATA.goals,
     habits: Array.isArray(record['habits']) ? record['habits'] : DEFAULT_STORAGE_DATA.habits,
-    aiMemories: Array.isArray(record['aiMemories']) ? record['aiMemories'] : DEFAULT_STORAGE_DATA.aiMemories,
-    aiSettings:
-      record['aiSettings'] && typeof record['aiSettings'] === 'object'
-        ? { ...DEFAULT_STORAGE_DATA.aiSettings, ...(record['aiSettings'] as object) }
-        : DEFAULT_STORAGE_DATA.aiSettings,
     stickyNotes: Array.isArray(record['stickyNotes'])
       ? (record['stickyNotes'] as any)
       : (DEFAULT_STORAGE_DATA.stickyNotes ?? []),
@@ -114,6 +109,14 @@ export function validateStorageData(data: unknown): AppStorageSchema {
                 ? (record['focusSettings'] as any).blockingEnabled
                 : true
           }
-        : (DEFAULT_STORAGE_DATA.focusSettings ?? { blockedDomains: [], blockingEnabled: true })
+        : (DEFAULT_STORAGE_DATA.focusSettings ?? { blockedDomains: [], blockingEnabled: true }),
+    explorePreferences:
+      record['explorePreferences'] && typeof record['explorePreferences'] === 'object'
+        ? {
+            enabledCategories: Array.isArray((record['explorePreferences'] as any).enabledCategories)
+              ? (record['explorePreferences'] as any).enabledCategories.filter((c: unknown) => typeof c === 'string')
+              : (DEFAULT_STORAGE_DATA.explorePreferences?.enabledCategories ?? [])
+          }
+        : (DEFAULT_STORAGE_DATA.explorePreferences ?? { enabledCategories: [] })
   };
 }

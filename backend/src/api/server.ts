@@ -9,8 +9,6 @@ import { registerProgressionRoutes } from './routes/progressionRoutes';
 import { registerSyncRoutes } from './routes/syncRoutes';
 import { registerGoalRoutes } from './routes/goalRoutes';
 import { registerHabitRoutes } from './routes/habitRoutes';
-import { registerAIRoutes } from './routes/aiRoutes';
-import { registerAdaptiveRoutes } from './routes/adaptiveRoutes';
 import { DatabaseConnection, getDatabase } from '../database/connection';
 import { AuthService } from '../application/authService';
 import { CloudProfileService } from '../application/profileService';
@@ -18,15 +16,6 @@ import { CloudProgressionService } from '../application/progressionService';
 import { SyncService } from '../application/syncService';
 import { GoalService } from '../application/goalService';
 import { HabitService } from '../application/habitService';
-import { AIMemoryService } from '../application/aiMemoryService';
-import { ActivityService } from '../application/activityService';
-import { AnalyticsService } from '../application/analyticsService';
-import { SignalDetectionService } from '../application/signalDetectionService';
-import { InsightService } from '../application/insightService';
-import { RecommendationService } from '../application/recommendationService';
-import { PersonalizationService } from '../application/personalizationService';
-import { AdaptivePlanningService } from '../application/adaptivePlanningService';
-import { MissionRepository } from '../infrastructure/repositories/missionRepository';
 import { MigrationRunner } from '../database/migrations/migrationRunner';
 import { logger } from '../infrastructure/logging/logger';
 import { RATE_LIMITS } from '../config/constants';
@@ -72,23 +61,6 @@ export function createAppServer(options: AppServerOptions = {}): {
   const syncService = new SyncService(db);
   const goalService = new GoalService(db);
   const habitService = new HabitService(db);
-  const aiMemoryService = new AIMemoryService(db);
-  const missionRepo = new MissionRepository(db);
-  const activityService = new ActivityService(db);
-  const analyticsService = new AnalyticsService(db, undefined, missionRepo, goalService, habitService);
-  const signalDetectionService = new SignalDetectionService(db);
-  const insightService = new InsightService(db);
-  const recommendationService = new RecommendationService(db, undefined, habitService, goalService, activityService);
-  const personalizationService = new PersonalizationService();
-  const adaptivePlanningService = new AdaptivePlanningService(
-    db,
-    undefined,
-    goalService,
-    habitService,
-    missionRepo,
-    activityService,
-    insightService
-  );
 
   // 4. Register Routes
   registerHealthRoutes(router, db);
@@ -98,30 +70,6 @@ export function createAppServer(options: AppServerOptions = {}): {
   registerSyncRoutes(router, syncService);
   registerGoalRoutes(router, goalService);
   registerHabitRoutes(router, habitService);
-  registerAdaptiveRoutes(router, {
-    activityService,
-    analyticsService,
-    signalDetectionService,
-    insightService,
-    recommendationService,
-    personalizationService,
-    adaptivePlanningService
-  });
-  registerAIRoutes(router, {
-    goalService,
-    habitService,
-    missionRepo,
-    progressionService,
-    profileService,
-    aiMemoryService,
-    activityService,
-    analyticsService,
-    signalDetectionService,
-    insightService,
-    recommendationService,
-    personalizationService,
-    adaptivePlanningService
-  });
 
   const server = createServer((req, res) => {
     const start = Date.now();

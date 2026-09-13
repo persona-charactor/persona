@@ -56,21 +56,48 @@ export function useStickyNotes({ currentPersona }: UseStickyNotesOptions) {
         if (!isMounted) return;
 
         if (Array.isArray(stored) && stored.length > 0) {
-          // Check if the current persona's default note or user-created notes exist
-          const existingDefaultNote = stored.find(
-            (n) => n.id === personaDefaultId || (n.isDefault && n.personaId === currentPersona.id)
+          // Check if a primary default note or user-created notes exist
+          const existingDefaultIdx = stored.findIndex(
+            (n) => n.isDefault || n.id.startsWith('default-')
           );
 
           let merged: StickyNote[];
-          if (existingDefaultNote) {
-            // Use the stored default note (which retains the user's dragged position!)
-            merged = stored;
+          if (existingDefaultIdx !== -1) {
+            const existingDefault = stored[existingDefaultIdx]!;
+            const targetTitle = defaultPreset?.title || 'MISSION';
+            const targetContent =
+              defaultPreset?.content || currentPersona.principles?.[0]?.statement || currentPersona.tagline;
+            const targetType = defaultPreset?.type || 'mission';
+
+            // If the default note belonged to an older/different persona, update its philosophy while PRESERVING position
+            if (
+              existingDefault.personaId !== currentPersona.id ||
+              existingDefault.content !== targetContent ||
+              existingDefault.title !== targetTitle
+            ) {
+              const updatedDefault: StickyNote = {
+                ...existingDefault,
+                title: targetTitle,
+                content: targetContent,
+                type: targetType,
+                isDefault: true,
+                personaId: currentPersona.id,
+                updatedAt: new Date().toISOString()
+                // Position, rotation, zIndex, completed state are 100% PRESERVED!
+              };
+              merged = [...stored];
+              merged[existingDefaultIdx] = updatedDefault;
+              void storage.set('stickyNotes', merged);
+            } else {
+              merged = stored;
+            }
           } else {
             // Check if this default note was previously deleted by the user
             const wasDeleted = deletedDefaultIds.has(personaDefaultId);
             if (!wasDeleted) {
               const freshDefault = createDefaultNote();
               merged = [freshDefault, ...stored];
+              void storage.set('stickyNotes', merged);
             } else {
               merged = stored;
             }
@@ -110,7 +137,7 @@ export function useStickyNotes({ currentPersona }: UseStickyNotesOptions) {
       isMounted = false;
       unsubscribe();
     };
-  }, [storage, currentPersona.id, personaDefaultId, createDefaultNote, deletedDefaultIds]);
+  }, [storage, currentPersona.id, personaDefaultId, createDefaultNote, deletedDefaultIds, defaultPreset]);
 
   // Persist helper
   const persistNotes = useCallback(
@@ -123,6 +150,50 @@ export function useStickyNotes({ currentPersona }: UseStickyNotesOptions) {
     },
     [storage]
   );
+
+  // Dynamically update the primary note's philosophy whenever currentPersona changes,
+  // while strictly preserving user's dragged position, z-index, and rotation
+  useEffect(() => {
+    if (isLoading) return;
+
+    setNotes((prevNotes) => {
+      const preset = currentPersona.defaultNotes?.[0];
+      const targetTitle = preset?.title || 'MISSION';
+      const targetContent =
+        preset?.content || currentPersona.principles?.[0]?.statement || currentPersona.tagline;
+      const targetType = preset?.type || 'mission';
+
+      const defaultIdx = prevNotes.findIndex((n) => n.isDefault || n.id.startsWith('default-'));
+      if (defaultIdx === -1) {
+        return prevNotes;
+      }
+
+      const currentDefault = prevNotes[defaultIdx]!;
+      if (
+        currentDefault.personaId === currentPersona.id &&
+        currentDefault.content === targetContent &&
+        currentDefault.title === targetTitle
+      ) {
+        return prevNotes;
+      }
+
+      const updatedDefault: StickyNote = {
+        ...currentDefault,
+        title: targetTitle,
+        content: targetContent,
+        type: targetType,
+        isDefault: true,
+        personaId: currentPersona.id,
+        updatedAt: new Date().toISOString()
+        // position, zIndex, rotation, completed remain 100% PRESERVED!
+      };
+
+      const updatedList = [...prevNotes];
+      updatedList[defaultIdx] = updatedDefault;
+      void persistNotes(updatedList);
+      return updatedList;
+    });
+  }, [currentPersona, isLoading, persistNotes]);
 
   // Bring a note to front
   const bringToFront = useCallback(

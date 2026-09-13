@@ -2,38 +2,33 @@ import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { X, SlidersHorizontal, Search, Sparkles } from 'lucide-react';
 import { usePersona } from '../context/PersonaContext';
 import { PersonaCard } from './PersonaCard';
+import { useFloatingPanel } from '../../../core/hooks/useFloatingPanel';
 
 interface PersonaSwitcherModalProps {
   isOpen: boolean;
   onClose: () => void;
+  triggerRef?: React.RefObject<HTMLElement | null>;
 }
 
-type CategoryTab = 'all' | 'heroes' | 'cinema' | 'anime' | 'archetypes';
+type CategoryTab = 'all' | 'heroes' | 'cinema' | 'anime';
 
 export const PersonaSwitcherModal: React.FC<PersonaSwitcherModalProps> = ({
   isOpen,
-  onClose
+  onClose,
+  triggerRef
 }) => {
   const { currentPersona, availablePersonas, setPersonaId } = usePersona();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<CategoryTab>('all');
 
+  const panelRef = useFloatingPanel({ isOpen, onClose, triggerRef });
   const searchInputRef = useRef<HTMLInputElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  // Keyboard accessibility: Close on Escape key
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  // Filter out legacy original archetypes completely from the UI
+  const nonArchetypePersonas = useMemo(() => {
+    return availablePersonas.filter((p) => p.category !== 'ORIGINAL_ARCHETYPE');
+  }, [availablePersonas]);
 
   // Reset filters and auto-focus search input on modal open
   useEffect(() => {
@@ -49,18 +44,43 @@ export const PersonaSwitcherModal: React.FC<PersonaSwitcherModalProps> = ({
 
   // Filter personas based on tab and search query
   const filteredPersonas = useMemo(() => {
-    return availablePersonas.filter((p) => {
+    return nonArchetypePersonas.filter((p) => {
       // 1. Category Tab Filter
       if (activeTab === 'heroes') {
-        const heroIds = ['batman', 'iron-man', 'tony-stark', 'spider-man', 'superman'];
+        const heroIds = ['batman', 'iron-man', 'tony-stark', 'spider-man', 'superman', 'steve-rogers'];
         if (!heroIds.includes(p.id)) return false;
       } else if (activeTab === 'cinema') {
-        const cinemaIds = ['sherlock', 'thomas-shelby', 'john-wick'];
+        const cinemaIds = [
+          'sherlock',
+          'thomas-shelby',
+          'john-wick',
+          'walter-white',
+          'tyler-durden',
+          'michael-corleone',
+          'rust-cohle',
+          'arthur-morgan',
+          'geralt'
+        ];
         if (!cinemaIds.includes(p.id)) return false;
       } else if (activeTab === 'anime') {
-        if (p.category !== 'ANIME_CHARACTER') return false;
-      } else if (activeTab === 'archetypes') {
-        if (p.category !== 'ORIGINAL_ARCHETYPE') return false;
+        const animeIds = [
+          'naruto',
+          'goku',
+          'guts',
+          'thorfinn',
+          'eren-yeager',
+          'levi-ackerman',
+          'itachi',
+          'sasuke',
+          'lelouch',
+          'light-yagami',
+          'spike-spiegel',
+          'musashi',
+          'gojo',
+          'vegeta'
+        ];
+        if (p.category === 'ANIME_CHARACTER' || animeIds.includes(p.id)) return true;
+        return false;
       }
 
       // 2. Search Query Filter
@@ -76,7 +96,7 @@ export const PersonaSwitcherModal: React.FC<PersonaSwitcherModalProps> = ({
         p.description.toLowerCase().includes(query)
       );
     });
-  }, [availablePersonas, activeTab, searchQuery]);
+  }, [nonArchetypePersonas, activeTab, searchQuery]);
 
   // Clear or resize card refs when filtered list changes
   useEffect(() => {
@@ -155,79 +175,65 @@ export const PersonaSwitcherModal: React.FC<PersonaSwitcherModalProps> = ({
   };
 
   const tabs: { id: CategoryTab; label: string; count?: number }[] = [
-    { id: 'all', label: 'All Characters', count: availablePersonas.length },
-    {
-      id: 'heroes',
-      label: 'Comics & Heroes',
-      count: availablePersonas.filter((p) =>
-        ['batman', 'iron-man', 'tony-stark', 'spider-man', 'superman'].includes(p.id)
-      ).length
-    },
+    { id: 'all', label: 'All Characters', count: nonArchetypePersonas.length },
     {
       id: 'cinema',
       label: 'Cinema & TV',
-      count: availablePersonas.filter((p) =>
-        ['sherlock', 'thomas-shelby', 'john-wick'].includes(p.id)
+      count: nonArchetypePersonas.filter((p) =>
+        ['sherlock', 'thomas-shelby', 'john-wick', 'walter-white', 'tyler-durden', 'michael-corleone', 'rust-cohle', 'arthur-morgan', 'geralt'].includes(p.id)
       ).length
     },
     {
       id: 'anime',
-      label: 'Anime & Shonen',
-      count: availablePersonas.filter((p) => p.category === 'ANIME_CHARACTER').length
+      label: 'Anime & Manga',
+      count: nonArchetypePersonas.filter((p) =>
+        p.category === 'ANIME_CHARACTER' ||
+        ['naruto', 'goku', 'guts', 'thorfinn', 'eren-yeager', 'levi-ackerman', 'itachi', 'sasuke', 'lelouch', 'light-yagami', 'spike-spiegel', 'musashi', 'gojo', 'vegeta'].includes(p.id)
+      ).length
     },
     {
-      id: 'archetypes',
-      label: 'Original Archetypes',
-      count: availablePersonas.filter((p) => p.category === 'ORIGINAL_ARCHETYPE').length
+      id: 'heroes',
+      label: 'Comics & Heroes',
+      count: nonArchetypePersonas.filter((p) =>
+        ['batman', 'iron-man', 'tony-stark', 'spider-man', 'superman', 'steve-rogers'].includes(p.id)
+      ).length
     }
   ];
 
   return (
     <div
+      ref={panelRef}
       role="dialog"
-      aria-modal="true"
       aria-label="Character Settings & Selection"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 animate-in fade-in duration-200"
+      className="fixed top-12 sm:top-14 right-4 sm:right-6 md:right-8 z-50 w-[calc(100vw-32px)] sm:w-[560px] md:w-[680px] lg:w-[780px] max-h-[calc(100vh-80px)] flex flex-col rounded-2xl border border-[var(--border-subtle)] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 select-none"
+      style={{
+        backgroundColor: 'var(--bg-secondary)',
+        backdropFilter: 'blur(28px)',
+        boxShadow: '0 20px 50px -10px rgba(0, 0, 0, 0.7), 0 0 35px -10px var(--accent-glow)'
+      }}
     >
-      {/* Backdrop Scrim */}
-      <div
-        className="fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity"
-        onClick={onClose}
-      />
-
-      {/* Modal Window */}
-      <div
-        className="relative z-10 max-w-5xl w-full max-h-[92vh] flex flex-col rounded-3xl overflow-hidden transition-all duration-300 shadow-2xl border border-[var(--border-subtle)]"
-        style={{
-          backgroundColor: 'var(--bg-primary)',
-          boxShadow: '0 25px 70px -15px var(--accent-glow)'
-        }}
-      >
-        {/* Modal Header */}
-        <div className="p-6 md:p-8 border-b border-[var(--border-subtle)] space-y-4">
-          <div className="flex items-start justify-between gap-4">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--accent)] uppercase tracking-wider">
-                <SlidersHorizontal className="w-3.5 h-3.5" /> Character Settings & Mindset Selection
-              </div>
-              <h2 className="text-2xl md:text-3xl font-light tracking-tight text-[var(--text-primary)]">
-                Select Your Active Character
-              </h2>
-              <p className="text-xs text-[var(--text-secondary)] max-w-xl">
-                Choosing a character immediately updates your full-screen environment background,
-                visual identity, accent theme, and daily mindset directives.
-              </p>
+      {/* Modal Header */}
+      <div className="p-4 sm:p-5 border-b border-[var(--border-subtle)] space-y-3">
+        <div className="flex items-start justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--accent)] uppercase tracking-wider">
+              <SlidersHorizontal className="w-3.5 h-3.5" /> Character Settings & Mindset Selection
             </div>
-
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close Character Settings (Escape)"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/10 transition-colors cursor-pointer flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <h2 className="text-xl sm:text-2xl font-light tracking-tight text-[var(--text-primary)]">
+              Select Your Active Character
+            </h2>
           </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close Character Settings (Escape)"
+            title="Close (Escape)"
+            className="w-6 h-6 rounded flex items-center justify-center text-[var(--text-muted)] hover:text-white hover:bg-white/10 transition-all cursor-pointer flex-shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
 
           {/* Search Bar & Category Tabs */}
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-2">
@@ -355,7 +361,6 @@ export const PersonaSwitcherModal: React.FC<PersonaSwitcherModalProps> = ({
             Instant background, palette, & mindset synchronization
           </div>
         </div>
-      </div>
     </div>
   );
 };

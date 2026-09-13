@@ -13,9 +13,8 @@ import {
 import { QuickLinksDock } from '../features/quicklinks';
 import { MissionPanel } from '../features/missions';
 import { StickyNotesWorkspace } from '../features/stickyNotes';
-import { AIAssistantDrawer } from '../features/ai';
 import { FocusModeModal, useFocusSession, formatTimeRemaining } from '../features/focus';
-import { getStorageService } from '../core/storage/storageService';
+import { ExplorePanel } from '../features/explore';
 import { applyThemeTokens } from '../features/theme/themeEngine';
 import { runStorageMigration } from '../core/profile/migration';
 
@@ -29,15 +28,18 @@ export function App() {
 
   const [isSwitcherOpen, setIsSwitcherOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
   const [isMissionsOpen, setIsMissionsOpen] = useState(false);
   const [isFocusOpen, setIsFocusOpen] = useState(false);
-  const [aiInitialQuery, setAiInitialQuery] = useState<string | undefined>(undefined);
+  const [isExploreOpen, setIsExploreOpen] = useState(false);
   const [activePortrayalId, setActivePortrayalId] = useState<string | undefined>(undefined);
 
   const focusSessionHook = useFocusSession({ activePersonaId: currentPersona.id });
 
+  const charactersButtonRef = useRef<HTMLButtonElement>(null);
   const missionsButtonRef = useRef<HTMLButtonElement>(null);
+  const focusButtonRef = useRef<HTMLButtonElement>(null);
+  const exploreButtonRef = useRef<HTMLButtonElement>(null);
+  const settingsButtonRef = useRef<HTMLButtonElement>(null);
   const workspaceRef = useRef<HTMLElement>(null);
 
   // Sync active portrayal when persona changes
@@ -47,19 +49,79 @@ export function App() {
     }
   }, [currentPersona]);
 
+  const toggleCharacters = () => {
+    setIsSwitcherOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setIsMissionsOpen(false);
+        setIsFocusOpen(false);
+        setIsSettingsOpen(false);
+        setIsExploreOpen(false);
+      }
+      return next;
+    });
+  };
+
+  const toggleMissions = () => {
+    setIsMissionsOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setIsSwitcherOpen(false);
+        setIsFocusOpen(false);
+        setIsSettingsOpen(false);
+        setIsExploreOpen(false);
+      }
+      return next;
+    });
+  };
+
+  const toggleFocus = () => {
+    setIsFocusOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setIsSwitcherOpen(false);
+        setIsMissionsOpen(false);
+        setIsSettingsOpen(false);
+        setIsExploreOpen(false);
+      }
+      return next;
+    });
+  };
+
+  const toggleSettings = () => {
+    setIsSettingsOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setIsSwitcherOpen(false);
+        setIsMissionsOpen(false);
+        setIsFocusOpen(false);
+        setIsExploreOpen(false);
+      }
+      return next;
+    });
+  };
+
+  const toggleExplore = () => {
+    setIsExploreOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setIsSwitcherOpen(false);
+        setIsMissionsOpen(false);
+        setIsFocusOpen(false);
+        setIsSettingsOpen(false);
+      }
+      return next;
+    });
+  };
+
   // Global hotkeys:
-  // - Cmd+K / Ctrl+J: AI Companion
   // - C or P: Character Selection & Mindset Switcher
   // - M: Toggle Daily Missions & Objectives
+  // - F: Toggle Focus Mode
+  // - E: Toggle Explore Hub
   // - , (comma): Dashboard Settings
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey && e.key.toLowerCase() === 'k') || (e.ctrlKey && e.key.toLowerCase() === 'j')) {
-        e.preventDefault();
-        setIsAIAssistantOpen((prev) => !prev);
-        return;
-      }
-
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -73,30 +135,25 @@ export function App() {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       if (e.key === 'c' || e.key === 'C' || e.key === 'p' || e.key === 'P') {
-        if (!isSwitcherOpen && !isSettingsOpen && !isAIAssistantOpen && !isFocusOpen) {
-          e.preventDefault();
-          setIsSwitcherOpen(true);
-        }
+        e.preventDefault();
+        toggleCharacters();
       } else if (e.key === 'm' || e.key === 'M') {
-        if (!isSwitcherOpen && !isSettingsOpen && !isAIAssistantOpen && !isFocusOpen) {
-          e.preventDefault();
-          setIsMissionsOpen((prev) => !prev);
-        }
+        e.preventDefault();
+        toggleMissions();
       } else if (e.key === 'f' || e.key === 'F') {
-        if (!isSwitcherOpen && !isSettingsOpen && !isAIAssistantOpen) {
-          e.preventDefault();
-          setIsFocusOpen((prev) => !prev);
-        }
+        e.preventDefault();
+        toggleFocus();
+      } else if (e.key === 'e' || e.key === 'E') {
+        e.preventDefault();
+        toggleExplore();
       } else if (e.key === ',') {
-        if (!isSwitcherOpen && !isSettingsOpen && !isAIAssistantOpen && !isFocusOpen) {
-          e.preventDefault();
-          setIsSettingsOpen(true);
-        }
+        e.preventDefault();
+        toggleSettings();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isSwitcherOpen, isSettingsOpen, isAIAssistantOpen, isFocusOpen]);
+  }, []);
 
   // Run storage migration on startup
   useEffect(() => {
@@ -140,22 +197,31 @@ export function App() {
 
       {/* Top Header — compact, full-width */}
       <DashboardHeader
-        onOpenPersonaSwitcher={() => setIsSwitcherOpen(true)}
-        onOpenSettings={() => setIsSettingsOpen(true)}
-        onOpenAIAssistant={() => {
-          setAiInitialQuery(undefined);
-          setIsAIAssistantOpen(true);
-        }}
-        onToggleMissions={() => setIsMissionsOpen((prev) => !prev)}
-        onOpenFocus={() => setIsFocusOpen(true)}
+        onTogglePersonaSwitcher={toggleCharacters}
+        onOpenPersonaSwitcher={toggleCharacters}
+        onToggleSettings={toggleSettings}
+        onOpenSettings={toggleSettings}
+        onToggleMissions={toggleMissions}
+        onToggleFocus={toggleFocus}
+        onOpenFocus={toggleFocus}
+        onToggleExplore={toggleExplore}
+        onOpenExplore={toggleExplore}
         isFocusActive={focusSessionHook.status === 'running' || focusSessionHook.status === 'paused'}
         focusRemainingFormatted={
           focusSessionHook.status === 'running' || focusSessionHook.status === 'paused'
             ? formatTimeRemaining(focusSessionHook.remainingMs)
             : undefined
         }
+        isCharactersOpen={isSwitcherOpen}
         isMissionsOpen={isMissionsOpen}
+        isFocusOpen={isFocusOpen}
+        isExploreOpen={isExploreOpen}
+        isSettingsOpen={isSettingsOpen}
+        charactersButtonRef={charactersButtonRef}
         missionsButtonRef={missionsButtonRef}
+        focusButtonRef={focusButtonRef}
+        exploreButtonRef={exploreButtonRef}
+        settingsButtonRef={settingsButtonRef}
       />
 
       {/*
@@ -238,6 +304,10 @@ export function App() {
           </span>
           <span className="opacity-40">•</span>
           <span>
+            Press <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-sans text-[10px]">E</kbd> for explore
+          </span>
+          <span className="opacity-40">•</span>
+          <span>
             Press <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-sans text-[10px]">/</kbd> to search
           </span>
         </div>
@@ -253,33 +323,35 @@ export function App() {
         />
       )}
 
-      {/* Persona Switcher Modal */}
+      {/* Floating Persona Switcher Panel */}
       <PersonaSwitcherModal
         isOpen={isSwitcherOpen}
         onClose={() => setIsSwitcherOpen(false)}
+        triggerRef={charactersButtonRef}
       />
 
-      {/* Settings Drawer */}
+      {/* Floating Settings Panel */}
       <SettingsDrawer
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
+        triggerRef={settingsButtonRef}
       />
 
-      {/* Focus Mode Protocol Modal */}
+      {/* Floating Focus Mode Protocol Panel */}
       <FocusModeModal
         isOpen={isFocusOpen}
         onClose={() => setIsFocusOpen(false)}
         persona={currentPersona}
         focusSessionHook={focusSessionHook}
+        triggerRef={focusButtonRef}
       />
 
-      {/* Persona AI Intelligence Assistant Drawer */}
-      <AIAssistantDrawer
-        isOpen={isAIAssistantOpen}
-        onClose={() => setIsAIAssistantOpen(false)}
-        storageService={getStorageService()}
-        activePersonaId={currentPersona.id}
-        initialQuery={aiInitialQuery}
+      {/* Floating Explore News & Knowledge Hub Panel */}
+      <ExplorePanel
+        isOpen={isExploreOpen}
+        onClose={() => setIsExploreOpen(false)}
+        triggerRef={exploreButtonRef}
+        persona={currentPersona}
       />
     </div>
   );

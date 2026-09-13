@@ -1,30 +1,53 @@
-import React from 'react';
-import { Settings, Bot, SlidersHorizontal, CheckSquare, Target } from 'lucide-react';
+import { Settings, SlidersHorizontal, CheckSquare, Target, Compass } from 'lucide-react';
 import { usePersona } from '../../persona/context/PersonaContext';
 import { useMissions } from '../../missions/hooks/useMissions';
 
 interface DashboardHeaderProps {
-  onOpenPersonaSwitcher: () => void;
-  onOpenSettings: () => void;
-  onOpenAIAssistant?: () => void;
+  onOpenPersonaSwitcher?: () => void;
+  onTogglePersonaSwitcher?: () => void;
+  onOpenSettings?: () => void;
+  onToggleSettings?: () => void;
   onToggleMissions?: () => void;
   onOpenFocus?: () => void;
+  onToggleFocus?: () => void;
+  onOpenExplore?: () => void;
+  onToggleExplore?: () => void;
   isFocusActive?: boolean;
   focusRemainingFormatted?: string;
+  isCharactersOpen?: boolean;
   isMissionsOpen?: boolean;
+  isFocusOpen?: boolean;
+  isExploreOpen?: boolean;
+  isSettingsOpen?: boolean;
+  charactersButtonRef?: React.RefObject<HTMLButtonElement | null>;
   missionsButtonRef?: React.RefObject<HTMLButtonElement | null>;
+  focusButtonRef?: React.RefObject<HTMLButtonElement | null>;
+  exploreButtonRef?: React.RefObject<HTMLButtonElement | null>;
+  settingsButtonRef?: React.RefObject<HTMLButtonElement | null>;
 }
 
 export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
   onOpenPersonaSwitcher,
+  onTogglePersonaSwitcher,
   onOpenSettings,
-  onOpenAIAssistant,
+  onToggleSettings,
   onToggleMissions,
   onOpenFocus,
+  onToggleFocus,
+  onOpenExplore,
+  onToggleExplore,
   isFocusActive = false,
   focusRemainingFormatted,
+  isCharactersOpen = false,
   isMissionsOpen = false,
-  missionsButtonRef
+  isFocusOpen = false,
+  isExploreOpen = false,
+  isSettingsOpen = false,
+  charactersButtonRef,
+  missionsButtonRef,
+  focusButtonRef,
+  exploreButtonRef,
+  settingsButtonRef
 }) => {
   const { currentPersona } = usePersona();
   const { missions } = useMissions({ personaId: currentPersona.id });
@@ -32,16 +55,21 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
 
   return (
     <header className="flex items-center justify-end w-full px-4 sm:px-6 md:px-8 py-2.5 select-none z-30 flex-shrink-0">
-      {/* Action Controls Group: [ Characters ] [ ✓ Missions ] [ Intel ] [ ⚙ ] */}
+      {/* Action Controls Group: [ Characters ] [ ✓ Missions ] [ Focus ] [ ⚙ ] */}
       <div className="flex items-center gap-2">
         <button
+          ref={charactersButtonRef}
           type="button"
-          onClick={onOpenPersonaSwitcher}
+          onClick={onTogglePersonaSwitcher || onOpenPersonaSwitcher}
           title="Characters & Mindset Selection (C)"
           aria-label="Characters & Mindset Selection"
-          className="group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20 transition-all border border-[var(--border-subtle)] cursor-pointer shadow-sm text-xs font-mono"
+          className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono border transition-all cursor-pointer shadow-sm ${
+            isCharactersOpen
+              ? 'border-[var(--accent)] text-[var(--text-primary)]'
+              : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20'
+          }`}
           style={{
-            backgroundColor: 'var(--bg-secondary)',
+            backgroundColor: isCharactersOpen ? 'var(--bg-hover)' : 'var(--bg-secondary)',
             backdropFilter: 'blur(20px)'
           }}
         >
@@ -82,19 +110,24 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
           </button>
         )}
 
-        {onOpenFocus && (
+        {(onToggleFocus || onOpenFocus) && (
           <button
+            ref={focusButtonRef}
             type="button"
-            onClick={onOpenFocus}
+            onClick={onToggleFocus || onOpenFocus}
             title="Focus Session Protocol (F)"
             aria-label="Focus Session Protocol"
             className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono border transition-all cursor-pointer shadow-sm ${
-              isFocusActive
+              isFocusOpen || isFocusActive
                 ? 'border-[var(--accent)] text-[var(--text-primary)]'
                 : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20'
             }`}
             style={{
-              backgroundColor: isFocusActive ? 'var(--accent-glow)' : 'var(--bg-secondary)',
+              backgroundColor: isFocusOpen
+                ? 'var(--bg-hover)'
+                : isFocusActive
+                ? 'var(--accent-glow)'
+                : 'var(--bg-secondary)',
               backdropFilter: 'blur(20px)'
             }}
           >
@@ -118,35 +151,53 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
           </button>
         )}
 
-        {onOpenAIAssistant && (
+        {(onToggleExplore || onOpenExplore) && (
           <button
+            ref={exploreButtonRef}
             type="button"
-            onClick={onOpenAIAssistant}
-            title="Ask Persona Companion (Cmd+K / Ctrl+J)"
-            aria-label="Ask Persona Companion"
-            className="group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20 transition-all border border-[var(--border-subtle)] cursor-pointer shadow-sm text-xs font-mono"
+            onClick={onToggleExplore || onOpenExplore}
+            title="Explore News & Telemetry (E)"
+            aria-label="Explore News & Telemetry"
+            className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono border transition-all cursor-pointer shadow-sm ${
+              isExploreOpen
+                ? 'border-[var(--accent)] text-[var(--text-primary)]'
+                : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20'
+            }`}
             style={{
-              backgroundColor: 'var(--bg-secondary)',
+              backgroundColor: isExploreOpen ? 'var(--bg-hover)' : 'var(--bg-secondary)',
               backdropFilter: 'blur(20px)'
             }}
           >
-            <Bot className="w-3.5 h-3.5 text-[var(--accent)] group-hover:scale-110 transition-transform" />
-            <span className="hidden sm:inline">Intel</span>
+            <Compass
+              className={`w-3.5 h-3.5 text-[var(--accent)] transition-transform duration-300 ${
+                isExploreOpen ? 'rotate-90' : 'group-hover:rotate-45'
+              }`}
+            />
+            <span>Explore</span>
           </button>
         )}
 
         <button
+          ref={settingsButtonRef}
           type="button"
-          onClick={onOpenSettings}
+          onClick={onToggleSettings || onOpenSettings}
           title="Dashboard Settings (,)"
           aria-label="Dashboard Settings"
-          className="w-8 h-8 rounded-xl flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20 transition-all border border-[var(--border-subtle)] cursor-pointer shadow-sm"
+          className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all border cursor-pointer shadow-sm ${
+            isSettingsOpen
+              ? 'border-[var(--accent)] text-[var(--text-primary)]'
+              : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-white/20'
+          }`}
           style={{
-            backgroundColor: 'var(--bg-secondary)',
+            backgroundColor: isSettingsOpen ? 'var(--bg-hover)' : 'var(--bg-secondary)',
             backdropFilter: 'blur(20px)'
           }}
         >
-          <Settings className="w-3.5 h-3.5 hover:rotate-45 transition-transform duration-300" />
+          <Settings
+            className={`w-3.5 h-3.5 transition-transform duration-300 ${
+              isSettingsOpen ? 'rotate-90 text-[var(--accent)]' : 'hover:rotate-45'
+            }`}
+          />
         </button>
       </div>
     </header>

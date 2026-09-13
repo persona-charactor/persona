@@ -12,17 +12,6 @@ import type {
   SyncBatchResponse
 } from '../../../backend/src/domain/sync';
 import type { PersonaExportV1 } from '../types/profile';
-import type {
-  ActivityEvent,
-  ActivityEventType,
-  GrowthSignal,
-  Insight,
-  Recommendation,
-  DailyPlan,
-  AnalyticsReport,
-  NextMove,
-  WeeklyReview
-} from '../types/adaptive';
 
 export interface ApiClientConfig {
   baseUrl?: string;
@@ -205,100 +194,6 @@ export class ApiClient {
       method: 'POST',
       body: JSON.stringify(request)
     });
-  }
-
-  // Adaptive Intelligence & Analytics (Phase 11)
-  async recordActivityEvents(events: Array<{
-    eventType: ActivityEventType;
-    entityId: string;
-    source?: 'client' | 'backend' | 'ai' | 'system';
-    metadata?: Record<string, any>;
-    timestamp?: string;
-  }>): Promise<{ success: boolean; count: number; events: ActivityEvent[] }> {
-    return this.request('/api/v1/activity/events', {
-      method: 'POST',
-      body: JSON.stringify({ events })
-    });
-  }
-
-  async getActivitySummary(limit = 50): Promise<{ count: number; events: ActivityEvent[] }> {
-    return this.request(`/api/v1/activity/summary?limit=${limit}`);
-  }
-
-  async purgeActivity(confirmation: string): Promise<{ success: boolean; purged: boolean }> {
-    return this.request('/api/v1/activity/purge', {
-      method: 'POST',
-      body: JSON.stringify({ confirmation })
-    });
-  }
-
-  async getAnalyticsReport(windowDays = 7): Promise<{ report: AnalyticsReport }> {
-    return this.request(`/api/v1/adaptive/analytics?windowDays=${windowDays}`);
-  }
-
-  async getGrowthSignals(): Promise<{ count: number; signals: GrowthSignal[] }> {
-    return this.request('/api/v1/adaptive/signals');
-  }
-
-  async getInsights(category?: string): Promise<{ count: number; insights: Insight[] }> {
-    const qs = category ? `?category=${encodeURIComponent(category)}` : '';
-    return this.request(`/api/v1/adaptive/insights${qs}`);
-  }
-
-  async dismissInsight(insightId: string): Promise<{ success: boolean; insight: Insight }> {
-    return this.request(`/api/v1/adaptive/insights/${encodeURIComponent(insightId)}/dismiss`, {
-      method: 'PUT'
-    });
-  }
-
-  async getRecommendations(): Promise<{ count: number; recommendations: Recommendation[] }> {
-    return this.request('/api/v1/adaptive/recommendations');
-  }
-
-  async acceptRecommendation(id: string): Promise<{ accepted: boolean; recommendation: Recommendation }> {
-    return this.request(`/api/v1/adaptive/recommendations/${encodeURIComponent(id)}/accept`, {
-      method: 'PUT'
-    });
-  }
-
-  async rejectRecommendation(id: string, feedback?: string): Promise<{ rejected: boolean; recommendation: Recommendation }> {
-    return this.request(`/api/v1/adaptive/recommendations/${encodeURIComponent(id)}/reject`, {
-      method: 'PUT',
-      body: JSON.stringify({ feedback })
-    });
-  }
-
-  async dismissRecommendation(id: string): Promise<{ dismissed: boolean; recommendation: Recommendation }> {
-    return this.request(`/api/v1/adaptive/recommendations/${encodeURIComponent(id)}/dismiss`, {
-      method: 'PUT'
-    });
-  }
-
-  async getNextMove(): Promise<{ nextMove: NextMove | null }> {
-    return this.request('/api/v1/adaptive/next-move');
-  }
-
-  async getDailyPlan(date?: string): Promise<{ plan: DailyPlan | null }> {
-    const qs = date ? `?date=${encodeURIComponent(date)}` : '';
-    return this.request(`/api/v1/adaptive/daily-plan${qs}`);
-  }
-
-  async saveDailyPlan(plan: {
-    planDate?: string;
-    topPriorityTitle?: string;
-    plannedMissionIds?: string[];
-    plannedHabitIds?: string[];
-    status?: string;
-    reflectionNotes?: string;
-  }): Promise<{ plan: DailyPlan }> {
-    return this.request('/api/v1/adaptive/daily-plan', {
-      method: 'POST',
-      body: JSON.stringify(plan)
-    });
-  }
-
-  async getWeeklyReview(): Promise<{ review: WeeklyReview }> {
-    return this.request('/api/v1/adaptive/weekly-review');
   }
 }
 

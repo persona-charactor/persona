@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { X, Play, Pause, Square, Sparkles, CheckCircle2, RotateCcw, Target, Shield } from 'lucide-react';
 import type { PersonaDefinition } from '../../../core/types/persona';
 import type { FocusPreset } from '../../../core/types/focus';
@@ -13,19 +13,22 @@ import {
   formatTimeRemaining,
   calculateFocusProgress
 } from '../utils/focusMotivations';
+import { useFloatingPanel } from '../../../core/hooks/useFloatingPanel';
 
 interface FocusModeModalProps {
   isOpen: boolean;
   onClose: () => void;
   persona: PersonaDefinition;
   focusSessionHook?: UseFocusSessionReturn;
+  triggerRef?: React.RefObject<HTMLElement | null>;
 }
 
 export const FocusModeModal: React.FC<FocusModeModalProps> = ({
   isOpen,
   onClose,
   persona,
-  focusSessionHook: externalHook
+  focusSessionHook: externalHook,
+  triggerRef
 }) => {
   // Use provided hook instance or create one bound to the persona
   const internalHook = useFocusSession({ activePersonaId: persona.id });
@@ -40,6 +43,8 @@ export const FocusModeModal: React.FC<FocusModeModalProps> = ({
     resetSession
   } = externalHook || internalHook;
 
+  const panelRef = useFloatingPanel({ isOpen, onClose, triggerRef });
+
   // Local form state for IDLE configuration
   const [selectedPreset, setSelectedPreset] = useState<FocusPreset>(25);
   const [customMinutes, setCustomMinutes] = useState<number>(30);
@@ -47,21 +52,6 @@ export const FocusModeModal: React.FC<FocusModeModalProps> = ({
   const [showDistractionManager, setShowDistractionManager] = useState<boolean>(false);
 
   const { blockedDomains, blockingEnabled } = useBlockedWebsites();
-
-  // Handle ESC key to close modal (without terminating running focus session)
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onClose();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -78,24 +68,18 @@ export const FocusModeModal: React.FC<FocusModeModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 select-none animate-fade-in"
-      style={{
-        backgroundColor: 'rgba(0, 0, 0, 0.78)',
-        backdropFilter: 'blur(24px)'
-      }}
+      ref={panelRef}
       role="dialog"
-      aria-modal="true"
-      aria-labelledby="focus-mode-title"
+      aria-label={`${persona.displayName} Focus Protocol`}
+      className="fixed top-12 sm:top-14 right-4 sm:right-6 md:right-8 z-50 w-[calc(100vw-32px)] sm:w-[420px] md:w-[460px] max-h-[calc(100vh-80px)] flex flex-col rounded-2xl border border-[var(--border-subtle)] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 select-none"
+      style={{
+        backgroundColor: 'var(--bg-secondary)',
+        backdropFilter: 'blur(28px)',
+        boxShadow: '0 20px 50px -10px rgba(0, 0, 0, 0.7), 0 0 35px -10px var(--accent-glow)'
+      }}
     >
-      {/* Viewport-contained glassmorphic modal container */}
-      <div
-        className="relative w-full max-w-lg rounded-3xl border border-white/10 p-6 sm:p-8 flex flex-col items-center justify-between text-center shadow-2xl transition-all overflow-hidden"
-        style={{
-          maxHeight: '90vh',
-          backgroundColor: 'var(--bg-secondary)',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px -10px var(--accent-glow)'
-        }}
-      >
+      {/* Viewport-contained glassmorphic panel container */}
+      <div className="relative w-full p-5 sm:p-6 flex flex-col items-center justify-between text-center overflow-y-auto scrollbar-thin">
         {/* Subtle Ambient Radial Glow */}
         <div
           className="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full pointer-events-none opacity-20 blur-3xl"
@@ -121,9 +105,9 @@ export const FocusModeModal: React.FC<FocusModeModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/10 transition-all cursor-pointer border border-transparent hover:border-white/10"
-            title="Close modal (Esc)"
-            aria-label="Close modal"
+            className="w-6 h-6 rounded flex items-center justify-center text-[var(--text-muted)] hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+            title="Close (Escape)"
+            aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>

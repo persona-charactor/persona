@@ -22,7 +22,10 @@ export function PersonaProvider({
   initialPersona?: PersonaDefinition;
 }) {
   const registry = getPersonaRegistry();
-  const fallback = useMemo(() => initialPersona || registry.getDefault(), [initialPersona, registry]);
+  const fallback = useMemo(
+    () => initialPersona || registry.getById('batman') || registry.getDefault(),
+    [initialPersona, registry]
+  );
 
   const [currentPersona, setCurrentPersona] = useState<PersonaDefinition>(fallback);
   const [availablePersonas] = useState<PersonaDefinition[]>(() => registry.getAll());
@@ -37,7 +40,11 @@ export function PersonaProvider({
       try {
         const storedId = await storage.get('activePersonaId');
         if (storedId && isMounted) {
-          const matched = registry.getById(storedId);
+          // If stored persona is a legacy original archetype, migrate cleanly to 'batman'
+          const effectiveId = ['vigilante', 'stoic', 'strategist', 'ronin'].includes(storedId)
+            ? 'batman'
+            : storedId;
+          const matched = registry.getById(effectiveId);
           if (matched) {
             setCurrentPersona(matched);
             applyThemeTokens(matched.theme);

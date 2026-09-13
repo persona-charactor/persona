@@ -6,7 +6,6 @@ import type { LocalProfile } from './profile';
 import type { UserIdentity } from './identity';
 import type { Goal } from './goal';
 import type { Habit } from './habit';
-import type { AIMemoryItem, AISettings } from './ai';
 
 export interface QuickLinkItem {
   id: string;
@@ -37,11 +36,10 @@ export interface AppStorageSchema {
   settings: AppSettings;
   goals: Goal[];
   habits: Habit[];
-  aiMemories: AIMemoryItem[];
-  aiSettings: AISettings;
   stickyNotes?: import('./stickyNote').StickyNote[];
   focusSession?: import('./focus').FocusSession | null;
   focusSettings?: import('./focus').FocusSettings;
+  explorePreferences?: import('../../features/explore/types/explore').ExplorePreferences;
 }
 
 export type StorageKey = keyof AppStorageSchema;

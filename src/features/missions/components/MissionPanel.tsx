@@ -1,9 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Plus, Check, Trash2, Target, X, Sparkles } from 'lucide-react';
+import { Plus, Check, Trash2, Target, X } from 'lucide-react';
 import type { PersonaDefinition } from '../../../core/types/persona';
 import type { Mission } from '../../../core/types/mission';
 import { useMissions } from '../hooks/useMissions';
-import { AdaptiveGrowthView } from '../../adaptive/components/AdaptiveGrowthView';
 
 interface MissionPanelProps {
   persona: PersonaDefinition;
@@ -81,7 +80,6 @@ export const MissionPanel: React.FC<MissionPanelProps> = ({
 
   const [inputValue, setInputValue] = useState('');
   const [isAdding, setIsAdding] = useState(false);
-  const [panelTab, setPanelTab] = useState<'directives' | 'growth'>('directives');
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -163,57 +161,32 @@ export const MissionPanel: React.FC<MissionPanelProps> = ({
       <div
         className="flex items-center justify-between px-3 py-2.5 border-b border-[var(--border-subtle)]"
       >
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => setPanelTab('directives')}
-            className={`flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold tracking-wider uppercase transition-colors cursor-pointer ${
-              panelTab === 'directives'
-                ? 'bg-white/10 text-[var(--accent)]'
-                : 'text-[var(--text-muted)] hover:text-white'
-            }`}
-          >
-            <Target className="w-3.5 h-3.5" />
-            <span>{label}</span>
-            {active.length > 0 && (
-              <span
-                className="text-[10px] font-mono px-1 py-0.2 rounded font-semibold"
-                style={{
-                  backgroundColor: 'var(--accent)',
-                  color: 'var(--accent-contrast, #000)'
-                }}
-              >
-                {active.length}
-              </span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setPanelTab('growth')}
-            className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-mono font-semibold tracking-wider uppercase transition-colors cursor-pointer ${
-              panelTab === 'growth'
-                ? 'bg-white/10 text-[var(--accent)]'
-                : 'text-[var(--text-muted)] hover:text-white'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Growth</span>
-          </button>
+        <div className="flex items-center gap-1.5 px-2 py-1 text-[11px] font-mono font-semibold tracking-wider uppercase text-[var(--accent)]">
+          <Target className="w-3.5 h-3.5" />
+          <span>{label}</span>
+          {active.length > 0 && (
+            <span
+              className="text-[10px] font-mono px-1 py-0.2 rounded font-semibold"
+              style={{
+                backgroundColor: 'var(--accent)',
+                color: 'var(--accent-contrast, #000)'
+              }}
+            >
+              {active.length}
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-1">
-          {panelTab === 'directives' && (
-            <button
-              type="button"
-              onClick={() => setIsAdding((v) => !v)}
-              aria-label="Add objective"
-              title="Add objective"
-              className="w-6 h-6 rounded flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-white/5 transition-all cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => setIsAdding((v) => !v)}
+            aria-label="Add objective"
+            title="Add objective"
+            className="w-6 h-6 rounded flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-white/5 transition-all cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+          </button>
           {onClose && (
             <button
               type="button"
@@ -228,95 +201,87 @@ export const MissionPanel: React.FC<MissionPanelProps> = ({
         </div>
       </div>
 
-      {panelTab === 'growth' ? (
-        <div className="flex-1 overflow-y-auto px-3.5 py-3 max-h-[calc(100vh-140px)] scrollbar-thin">
-          <AdaptiveGrowthView />
+      {/* Add input */}
+      {isAdding && (
+        <div className="px-4 py-2.5 border-b border-[var(--border-subtle)]">
+          <input
+            ref={inputRef}
+            type="text"
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            onKeyDown={handleKeyDown}
+            onBlur={() => {
+              if (!inputValue.trim()) setIsAdding(false);
+            }}
+            placeholder="New objective..."
+            className="w-full bg-transparent text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+            style={{ fontFamily: 'var(--font-body)' }}
+            maxLength={120}
+          />
+          <p className="text-[10px] font-mono text-[var(--text-muted)] mt-1">
+            Enter to add · Esc to cancel
+          </p>
         </div>
-      ) : (
-        <>
-          {/* Add input */}
-          {isAdding && (
-            <div className="px-4 py-2.5 border-b border-[var(--border-subtle)]">
-              <input
-                ref={inputRef}
-                type="text"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onKeyDown={handleKeyDown}
-                onBlur={() => {
-                  if (!inputValue.trim()) setIsAdding(false);
-                }}
-                placeholder="New objective..."
-                className="w-full bg-transparent text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
-                style={{ fontFamily: 'var(--font-body)' }}
-                maxLength={120}
-              />
-              <p className="text-[10px] font-mono text-[var(--text-muted)] mt-1">
-                Enter to add · Esc to cancel
-              </p>
-            </div>
-          )}
-
-          {/* Mission list */}
-          <div className="flex-1 overflow-y-auto px-4 py-2 max-h-[calc(100vh-220px)] scrollbar-thin">
-            {isLoading ? (
-              <p className="text-[12px] text-[var(--text-muted)] font-mono py-3 text-center">
-                Loading...
-              </p>
-            ) : missions.length === 0 ? (
-              <div className="py-4 text-center">
-                <p className="text-[12px] text-[var(--text-muted)] font-mono">No objectives set.</p>
-                <button
-                  type="button"
-                  onClick={() => setIsAdding(true)}
-                  className="mt-1.5 text-[11px] text-[var(--accent)] font-mono hover:underline cursor-pointer"
-                >
-                  + Add first objective
-                </button>
-              </div>
-            ) : (
-              <ul className="divide-y divide-[var(--border-subtle)]">
-                {active.map((m) => (
-                  <MissionItem
-                    key={m.id}
-                    mission={m}
-                    onComplete={completeMission}
-                    onDelete={deleteMission}
-                  />
-                ))}
-                {completed.map((m) => (
-                  <MissionItem
-                    key={m.id}
-                    mission={m}
-                    onComplete={completeMission}
-                    onDelete={deleteMission}
-                  />
-                ))}
-              </ul>
-            )}
-          </div>
-
-          {/* Footer */}
-          <div className="px-4 py-2 border-t border-[var(--border-subtle)] flex items-center justify-between">
-            {completed.length > 0 ? (
-              <button
-                type="button"
-                onClick={clearCompleted}
-                className="text-[10px] font-mono text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
-              >
-                Clear {completed.length} completed
-              </button>
-            ) : (
-              <span className="text-[10px] font-mono text-[var(--text-muted)]">
-                {active.length} active
-              </span>
-            )}
-            <span className="text-[10px] font-mono text-[var(--text-muted)]">
-              Esc to close
-            </span>
-          </div>
-        </>
       )}
+
+      {/* Mission list */}
+      <div className="flex-1 overflow-y-auto px-4 py-2 max-h-[calc(100vh-220px)] scrollbar-thin">
+        {isLoading ? (
+          <p className="text-[12px] text-[var(--text-muted)] font-mono py-3 text-center">
+            Loading...
+          </p>
+        ) : missions.length === 0 ? (
+          <div className="py-4 text-center">
+            <p className="text-[12px] text-[var(--text-muted)] font-mono">No objectives set.</p>
+            <button
+              type="button"
+              onClick={() => setIsAdding(true)}
+              className="mt-1.5 text-[11px] text-[var(--accent)] font-mono hover:underline cursor-pointer"
+            >
+              + Add first objective
+            </button>
+          </div>
+        ) : (
+          <ul className="divide-y divide-[var(--border-subtle)]">
+            {active.map((m) => (
+              <MissionItem
+                key={m.id}
+                mission={m}
+                onComplete={completeMission}
+                onDelete={deleteMission}
+              />
+            ))}
+            {completed.map((m) => (
+              <MissionItem
+                key={m.id}
+                mission={m}
+                onComplete={completeMission}
+                onDelete={deleteMission}
+              />
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* Footer */}
+      <div className="px-4 py-2 border-t border-[var(--border-subtle)] flex items-center justify-between">
+        {completed.length > 0 ? (
+          <button
+            type="button"
+            onClick={clearCompleted}
+            className="text-[10px] font-mono text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+          >
+            Clear {completed.length} completed
+          </button>
+        ) : (
+          <span className="text-[10px] font-mono text-[var(--text-muted)]">
+            {active.length} active
+          </span>
+        )}
+        <span className="text-[10px] font-mono text-[var(--text-muted)]">
+          Esc to close
+        </span>
+      </div>
     </div>
   );
 };

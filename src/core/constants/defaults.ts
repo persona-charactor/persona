@@ -174,19 +174,22 @@ export const DEFAULT_STORAGE_DATA: AppStorageSchema = {
       updatedAt: new Date().toISOString()
     }
   ],
-  aiMemories: [],
-  aiSettings: {
-    enabled: true,
-    style: 'balanced',
-    voiceEnabled: true,
-    memoryEnabled: true,
-    provider: 'mock'
-  },
   stickyNotes: [],
   focusSession: null,
   focusSettings: {
     blockedDomains: [],
     blockingEnabled: true
+  },
+  explorePreferences: {
+    enabledCategories: [
+      'technology',
+      'ai',
+      'github-trending',
+      'space',
+      'latest-news',
+      'science',
+      'cricket'
+    ]
   }
 };
 

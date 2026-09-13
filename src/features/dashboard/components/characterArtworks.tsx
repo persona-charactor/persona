@@ -431,6 +431,239 @@ export const CharacterArtwork: React.FC<ArtworkProps & { id: string }> = ({
         </svg>
       );
 
+    case 'steve-rogers':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Captain America Vibranium Shield */}
+          <circle cx="150" cy="150" r="120" stroke={color} strokeWidth="6" strokeOpacity="0.9" />
+          <circle cx="150" cy="150" r="95" stroke={color} strokeWidth="6" strokeOpacity="0.6" />
+          <circle cx="150" cy="150" r="70" stroke={color} strokeWidth="6" strokeOpacity="0.9" />
+          <circle cx="150" cy="150" r="45" fill={color} fillOpacity="0.25" stroke={color} strokeWidth="3" />
+          <polygon points="150,115 158,138 182,138 163,152 170,175 150,160 130,175 137,152 118,138 142,138" fill={color} />
+        </svg>
+      );
+
+    case 'walter-white':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Heisenberg Chemistry Flask & Molecular Grid */}
+          <circle cx="150" cy="150" r="115" stroke={color} strokeWidth="2" strokeOpacity="0.3" strokeDasharray="6 4" />
+          <line x1="130" y1="50" x2="170" y2="50" stroke={color} strokeWidth="6" strokeLinecap="round" />
+          <line x1="138" y1="50" x2="138" y2="120" stroke={color} strokeWidth="4" />
+          <line x1="162" y1="50" x2="162" y2="120" stroke={color} strokeWidth="4" />
+          <path d="M138 120 L75 235 Q70 245 85 245 L215 245 Q230 245 225 235 L162 120" stroke={color} strokeWidth="4" strokeLinejoin="round" />
+          <line x1="90" y1="215" x2="210" y2="215" stroke={color} strokeWidth="3" strokeOpacity="0.6" />
+          <circle cx="130" cy="190" r="7" fill={color} fillOpacity="0.8" />
+          <circle cx="165" cy="175" r="5" fill={color} fillOpacity="0.8" />
+        </svg>
+      );
+
+    case 'tyler-durden':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Fight Club Soap & Raw Primal Star */}
+          <rect x="75" y="105" width="150" height="90" rx="14" stroke={color} strokeWidth="5" strokeOpacity="0.85" />
+          <circle cx="150" cy="150" r="28" stroke={color} strokeWidth="3" strokeOpacity="0.6" />
+          <path d="M150 70 L150 230 M70 150 L230 150" stroke={color} strokeWidth="2" strokeOpacity="0.3" strokeDasharray="4 4" />
+          <line x1="95" y1="125" x2="205" y2="125" stroke={color} strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'michael-corleone':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Godfather Marionette Strings & Crown */}
+          <line x1="80" y1="65" x2="220" y2="65" stroke={color} strokeWidth="5" strokeLinecap="round" />
+          <line x1="150" y1="65" x2="150" y2="105" stroke={color} strokeWidth="3" />
+          <line x1="100" y1="65" x2="115" y2="160" stroke={color} strokeWidth="2" strokeOpacity="0.6" strokeDasharray="4 3" />
+          <line x1="200" y1="65" x2="185" y2="160" stroke={color} strokeWidth="2" strokeOpacity="0.6" strokeDasharray="4 3" />
+          <polygon points="110,210 130,140 150,170 170,140 190,210" stroke={color} strokeWidth="4" fill={color} fillOpacity="0.2" />
+          <line x1="105" y1="220" x2="195" y2="220" stroke={color} strokeWidth="5" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'rust-cohle':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* True Detective Spiral & Crosshairs */}
+          <circle cx="150" cy="150" r="110" stroke={color} strokeWidth="2" strokeOpacity="0.3" />
+          <line x1="150" y1="30" x2="150" y2="270" stroke={color} strokeWidth="2" strokeOpacity="0.5" strokeDasharray="5 5" />
+          <line x1="30" y1="150" x2="270" y2="150" stroke={color} strokeWidth="2" strokeOpacity="0.5" strokeDasharray="5 5" />
+          <path d="M150 150 A15 15 0 0 1 165 150 A30 30 0 0 1 135 150 A45 45 0 0 1 180 150 A60 60 0 0 1 120 150 A75 75 0 0 1 195 150" stroke={color} strokeWidth="3.5" fill="none" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'arthur-morgan':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Cowboy Hat & Western Compass Rose */}
+          <circle cx="150" cy="150" r="110" stroke={color} strokeWidth="2" strokeOpacity="0.4" />
+          <ellipse cx="150" cy="180" rx="90" ry="24" stroke={color} strokeWidth="4" />
+          <path d="M100 180 Q105 105 150 105 Q195 105 200 180" stroke={color} strokeWidth="4" fill={color} fillOpacity="0.15" />
+          <polygon points="150,55 158,105 150,115 142,105" fill={color} />
+          <polygon points="150,245 158,195 150,185 142,195" fill={color} />
+        </svg>
+      );
+
+    case 'geralt':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Witcher Wolf School Medallion */}
+          <circle cx="150" cy="150" r="115" stroke={color} strokeWidth="3" strokeOpacity="0.5" strokeDasharray="12 4" />
+          <polygon points="150,75 190,135 220,165 195,185 195,225 150,205 105,225 105,185 80,165 110,135" stroke={color} strokeWidth="4" fill={color} fillOpacity="0.2" strokeLinejoin="round" />
+          <line x1="130" y1="145" x2="145" y2="155" stroke={color} strokeWidth="3" />
+          <line x1="170" y1="145" x2="155" y2="155" stroke={color} strokeWidth="3" />
+          <polygon points="150,165 145,180 155,180" fill={color} />
+        </svg>
+      );
+
+    case 'guts':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Dragon Slayer Greatsword & Brand of Sacrifice */}
+          <circle cx="150" cy="150" r="115" stroke={color} strokeWidth="3" strokeOpacity="0.4" />
+          {/* Colossal Blade */}
+          <line x1="150" y1="35" x2="150" y2="220" stroke={color} strokeWidth="12" strokeLinecap="round" />
+          <polygon points="138,40 162,40 158,215 142,215" fill={color} fillOpacity="0.35" />
+          <line x1="110" y1="210" x2="190" y2="210" stroke={color} strokeWidth="8" strokeLinecap="round" />
+          <line x1="150" y1="210" x2="150" y2="265" stroke={color} strokeWidth="6" strokeLinecap="round" />
+          <circle cx="150" cy="270" r="6" fill={color} />
+        </svg>
+      );
+
+    case 'thorfinn':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Wheat Stalk & Circle of Peace */}
+          <circle cx="150" cy="150" r="110" stroke={color} strokeWidth="3" strokeOpacity="0.6" strokeDasharray="14 6" />
+          <line x1="150" y1="60" x2="150" y2="240" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+          {[70, 95, 120, 145, 170].map((y, i) => (
+            <g key={i}>
+              <path d={`M150 ${y} Q175 ${y - 15} 185 ${y - 5} Q170 ${y + 5} 150 ${y}`} fill={color} fillOpacity="0.7" />
+              <path d={`M150 ${y + 12} Q125 ${y - 3} 115 ${y + 7} Q130 ${y + 17} 150 ${y + 12}`} fill={color} fillOpacity="0.7" />
+            </g>
+          ))}
+        </svg>
+      );
+
+    case 'eren-yeager':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Wings of Freedom Shield */}
+          <polygon points="150,45 235,80 215,225 150,265 85,225 65,80" stroke={color} strokeWidth="4" strokeOpacity="0.8" fill={color} fillOpacity="0.1" />
+          <path d="M150 70 C120 95 95 130 105 185 C120 160 135 155 150 170 C165 155 180 160 195 185 C205 130 180 95 150 70 Z" fill={color} fillOpacity="0.6" stroke={color} strokeWidth="2" />
+        </svg>
+      );
+
+    case 'levi-ackerman':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Crossed Ultrahard Steel Blades */}
+          <circle cx="150" cy="150" r="110" stroke={color} strokeWidth="3" strokeOpacity="0.4" />
+          <line x1="65" y1="235" x2="235" y2="65" stroke={color} strokeWidth="5" strokeLinecap="round" />
+          <line x1="65" y1="65" x2="235" y2="235" stroke={color} strokeWidth="5" strokeLinecap="round" />
+          <line x1="65" y1="235" x2="85" y2="245" stroke={color} strokeWidth="8" strokeLinecap="round" />
+          <line x1="235" y1="235" x2="215" y2="245" stroke={color} strokeWidth="8" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'itachi':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Mangekyo Sharingan Pinwheel */}
+          <circle cx="150" cy="150" r="110" stroke={color} strokeWidth="4" strokeOpacity="0.8" />
+          <circle cx="150" cy="150" r="30" fill={color} fillOpacity="0.3" stroke={color} strokeWidth="3" />
+          <circle cx="150" cy="150" r="10" fill={color} />
+          {/* Three Pinwheel Curved Blades */}
+          {[0, 120, 240].map((deg) => (
+            <path key={deg} d="M150 150 C180 120 210 100 240 120 C230 160 190 160 150 150 Z" fill={color} fillOpacity="0.75" transform={`rotate(${deg} 150 150)`} />
+          ))}
+        </svg>
+      );
+
+    case 'sasuke':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Six-Tomoe Rinnegan & Chidori Lightning */}
+          <circle cx="150" cy="150" r="115" stroke={color} strokeWidth="2.5" strokeOpacity="0.5" />
+          <circle cx="150" cy="150" r="80" stroke={color} strokeWidth="2.5" strokeOpacity="0.7" />
+          <circle cx="150" cy="150" r="45" stroke={color} strokeWidth="2.5" strokeOpacity="0.9" />
+          <circle cx="150" cy="150" r="12" fill={color} />
+          {/* Tomoe Nodes */}
+          {[0, 60, 120, 180, 240, 300].map((deg) => {
+            const rad = (deg * Math.PI) / 180;
+            const x = 150 + Math.cos(rad) * 80;
+            const y = 150 + Math.sin(rad) * 80;
+            return <circle key={deg} cx={x} cy={y} r="5" fill={color} />;
+          })}
+        </svg>
+      );
+
+    case 'lelouch':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Geass Eye Winged Bird Sigil */}
+          <circle cx="150" cy="150" r="110" stroke={color} strokeWidth="2.5" strokeOpacity="0.4" />
+          <path d="M150 80 C130 110 80 130 60 120 C80 150 120 180 150 220 C180 180 220 150 240 120 C220 130 170 110 150 80 Z" stroke={color} strokeWidth="4" fill={color} fillOpacity="0.3" strokeLinejoin="round" />
+          <circle cx="150" cy="150" r="14" fill={color} />
+        </svg>
+      );
+
+    case 'light-yagami':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Death Note Book & Gothic Cross */}
+          <rect x="75" y="60" width="150" height="180" rx="8" stroke={color} strokeWidth="4" fill={color} fillOpacity="0.1" />
+          <line x1="100" y1="60" x2="100" y2="240" stroke={color} strokeWidth="3" />
+          <line x1="125" y1="130" x2="195" y2="130" stroke={color} strokeWidth="4" strokeLinecap="round" />
+          <line x1="125" y1="160" x2="185" y2="160" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <line x1="125" y1="185" x2="175" y2="185" stroke={color} strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'spike-spiegel':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Swordfish II Spaceship & Jazz Moon */}
+          <circle cx="150" cy="150" r="110" stroke={color} strokeWidth="2" strokeOpacity="0.4" strokeDasharray="8 6" />
+          <polygon points="150,60 165,150 230,170 165,180 150,240 135,180 70,170 135,150" stroke={color} strokeWidth="3.5" fill={color} fillOpacity="0.25" strokeLinejoin="round" />
+          <circle cx="150" cy="150" r="12" fill={color} />
+        </svg>
+      );
+
+    case 'musashi':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Enso Calligraphy Circle & Dual Swords */}
+          <circle cx="150" cy="150" r="105" stroke={color} strokeWidth="6" strokeOpacity="0.8" strokeDasharray="160 30 140 20" />
+          <line x1="80" y1="220" x2="220" y2="80" stroke={color} strokeWidth="4" strokeLinecap="round" />
+          <line x1="95" y1="190" x2="190" y2="95" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <circle cx="150" cy="150" r="8" fill={color} />
+        </svg>
+      );
+
+    case 'gojo':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Six Eyes Infinite Void Concentric Spheres */}
+          <circle cx="150" cy="150" r="120" stroke={color} strokeWidth="2" strokeOpacity="0.4" />
+          <circle cx="150" cy="150" r="95" stroke={color} strokeWidth="3" strokeOpacity="0.6" strokeDasharray="12 4" />
+          <circle cx="150" cy="150" r="70" stroke={color} strokeWidth="4" strokeOpacity="0.8" />
+          <circle cx="150" cy="150" r="45" stroke={color} strokeWidth="5" strokeOpacity="0.95" />
+          <circle cx="150" cy="150" r="20" fill={color} />
+        </svg>
+      );
+
+    case 'vegeta':
+      return (
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} style={style}>
+          {/* Royal Saiyan Crest & Aura */}
+          <circle cx="150" cy="150" r="115" stroke={color} strokeWidth="3" strokeOpacity="0.5" strokeDasharray="18 6" />
+          <path d="M150 65 L175 125 L235 125 L185 165 L205 225 L150 185 L95 225 L115 165 L65 125 L125 125 Z" stroke={color} strokeWidth="4" fill={color} fillOpacity="0.25" strokeLinejoin="round" />
+          <circle cx="150" cy="150" r="22" stroke={color} strokeWidth="3" fill={color} fillOpacity="0.4" />
+        </svg>
+      );
+
     default:
       return (
         <svg
