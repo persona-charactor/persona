@@ -11,7 +11,7 @@ interface RssFeedConfig {
 
 export const RSS_CATEGORY_MAP: Record<string, RssFeedConfig> = {
   'startup-funding': {
-    url: 'https://techcrunch.com/category/startups/feed/',
+    url: 'https://techcrunch.com/tag/funding/feed/',
     source: 'TechCrunch',
     domain: 'technology'
   },

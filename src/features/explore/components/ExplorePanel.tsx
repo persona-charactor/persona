@@ -93,7 +93,7 @@ export const ExplorePanel: React.FC<ExplorePanelProps> = ({
               {activeTab === 'github-trending'
                 ? 'GitHub Rising · New public repositories from the last 30 days, ranked by total stars.'
                 : activeTab === 'startup-funding'
-                  ? 'TechCrunch · Funding headlines from the startup feed. Open the article for round details.'
+                  ? 'TechCrunch · Startup financing headlines from the Funding feed. Open the article for round details.'
                   : 'BBC · Publisher domain checked. Read the original report for context and corrections.'}
             </p>
           )}

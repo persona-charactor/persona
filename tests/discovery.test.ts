@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { publisherMatches, fundingHeadline } from '../src/features/explore/services/providers/rssProviders';
+import { RSS_CATEGORY_MAP, publisherMatches, fundingHeadline } from '../src/features/explore/services/providers/rssProviders';
 import { ExploreService } from '../src/features/explore/services/exploreService';
 import { createNormalizedStory, deduplicateAndSortStories } from '../src/features/explore/services/normalizer';
 import { parseRssOrAtom } from '../src/features/explore/services/rssParser';
@@ -19,6 +19,7 @@ describe('Discovery integrity', () => {
   });
 
   it('matches fundraising coverage without accepting ordinary launches', () => {
+    expect(RSS_CATEGORY_MAP["startup-funding"]?.url).toBe("https://techcrunch.com/tag/funding/feed/");
     expect(fundingHeadline('Robotics startup closes Series B')).toBe(true);
     expect(fundingHeadline('Startup raises $8 million')).toBe(true);
     expect(fundingHeadline('New app launches today')).toBe(false);
