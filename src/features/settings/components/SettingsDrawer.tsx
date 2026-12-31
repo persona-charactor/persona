@@ -288,6 +288,21 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({ isOpen, onClose,
                   />
                 </div>
 
+                <div className="space-y-2">
+                  <label className="text-xs font-mono text-[var(--text-secondary)]">Wallpaper</label>
+                  <SegmentedControl<'persona' | 'aurora' | 'sunset' | 'midnight'>
+                    value={preferences.appearance.wallpaper ?? 'persona'}
+                    onChange={(wallpaper) => updateAppearance({ wallpaper, preset: 'custom' })}
+                    options={[
+                      { id: 'persona', label: 'Persona' },
+                      { id: 'aurora', label: 'Aurora' },
+                      { id: 'sunset', label: 'Sunset' },
+                      { id: 'midnight', label: 'Midnight' }
+                    ]}
+                  />
+                  <p className="text-[11px] text-[var(--text-muted)]">Focus dims the scene until you pause or finish.</p>
+                </div>
+
                 {/* Vignette Strength */}
                 <div className="space-y-2">
                   <label className="text-xs font-mono text-[var(--text-secondary)]">Vignette Depth</label>

@@ -29,7 +29,7 @@ export const ExploreStoryCard: React.FC<ExploreStoryCardProps> = ({ story }) => 
             <div className="absolute inset-0 bg-white/5 animate-pulse" />
           )}
           <img
-            src={story.imageUrl}
+            referrerPolicy="no-referrer" src={story.imageUrl}
             alt={story.title}
             loading="lazy"
             onLoad={() => setImageLoaded(true)}
@@ -134,7 +134,7 @@ export const ExploreStoryCard: React.FC<ExploreStoryCardProps> = ({ story }) => 
               {story.source}
             </span>
             <span className="opacity-40">•</span>
-            <span>{story.publishedRelative}</span>
+            <span title={story.publishedAt ? new Date(story.publishedAt).toLocaleString() : undefined}>{story.publishedRelative}</span>
           </div>
 
           <div className="flex items-center gap-2 flex-shrink-0">

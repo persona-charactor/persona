@@ -1,6 +1,6 @@
 export type FocusSessionStatus = 'idle' | 'running' | 'paused' | 'completed' | 'ended';
 
-export type FocusPreset = 25 | 45 | 60 | 'custom';
+export type FocusPreset = 10 | 25 | 45 | 60 | 'custom';
 
 export interface FocusSession {
   id: string;

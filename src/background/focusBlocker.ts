@@ -6,7 +6,7 @@ export const MAX_FOCUS_RULES = 5000;
 
 /**
  * Builds declarativeNetRequest dynamic rules for a list of blocked domains.
- * Uses urlFilter: `||${domain}` to match the domain and all its subdomains.
+ * Uses urlFilter: `||${domain}^` to match the domain and all its subdomains.
  * E.g. `||youtube.com` matches `youtube.com`, `www.youtube.com`, `music.youtube.com`.
  * Does NOT match `notyoutube.com` or `youtube-example.com`.
  */
@@ -23,7 +23,7 @@ export function buildDeclarativeRules(blockedDomains: string[]): chrome.declarat
         }
       },
       condition: {
-        urlFilter: `||${cleanDomain}`,
+        urlFilter: `||${cleanDomain}^`,
         resourceTypes: [
           'main_frame' as chrome.declarativeNetRequest.ResourceType,
           'sub_frame' as chrome.declarativeNetRequest.ResourceType

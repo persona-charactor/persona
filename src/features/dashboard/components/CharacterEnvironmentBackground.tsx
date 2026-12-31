@@ -2,9 +2,19 @@ import React, { useMemo } from 'react';
 import type { PersonaDefinition } from '../../../core/types/persona';
 import { getAssetUrl } from '../../../core/utils/assetUrl';
 
+import type { AppearancePreferences } from '../../../core/types/preferences';
+
+const scenery = {
+  aurora: 'radial-gradient(ellipse at 30% 0%, #38eac4, transparent 54%), radial-gradient(ellipse at 80% 40%, #8654ea, transparent 60%), #07152f',
+  sunset: 'radial-gradient(ellipse at 54% 69%, #ffcf85, transparent 22%), linear-gradient(170deg, #191342, #bd426b 48%, #ff865c 68%, #211535 71%)',
+  midnight: 'radial-gradient(ellipse at 60% 15%, #446da6, transparent 53%), linear-gradient(155deg, #081229, #111d3c 53%, #040714)'
+};
+
 interface CharacterEnvironmentBackgroundProps {
+  wallpaper?: AppearancePreferences['wallpaper'];
   persona: PersonaDefinition;
   activePortrayalId?: string;
+  focusActive?: boolean;
 }
 
 
@@ -21,7 +31,7 @@ interface CharacterEnvironmentBackgroundProps {
  */
 export const CharacterEnvironmentBackground: React.FC<CharacterEnvironmentBackgroundProps> = ({ 
   persona, 
-  activePortrayalId 
+  activePortrayalId, focusActive = false, wallpaper
 }) => {
   const bgConfig = persona.backgroundConfig;
   const { colors } = persona.theme;
@@ -32,7 +42,7 @@ export const CharacterEnvironmentBackground: React.FC<CharacterEnvironmentBackgr
     portrayals.find((p) => p.id === persona.activePortrayalId) ||
     portrayals[0];
 
-  const atmosphereEffect = bgConfig?.atmosphereEffect ?? 'none';
+  const atmosphereEffect = focusActive ? "none" : bgConfig?.atmosphereEffect ?? 'none';
   const vignetteStrength = bgConfig?.vignetteStrength ?? 0.35;
   const bgAssetPath =
     activePortrayal?.backgroundImage ||
@@ -59,6 +69,8 @@ export const CharacterEnvironmentBackground: React.FC<CharacterEnvironmentBackgr
   }, [bgConfig?.spotlightColor, bgConfig?.lightingDirection, colors.accentGlow]);
 
   const bg = colors.bgPrimary;
+  const scene = wallpaper === 'aurora' || wallpaper === 'sunset' || wallpaper === 'midnight'
+    ? scenery[wallpaper] : undefined;
 
   return (
     <div
@@ -70,15 +82,15 @@ export const CharacterEnvironmentBackground: React.FC<CharacterEnvironmentBackgr
       <div
         className="absolute inset-0 transition-opacity duration-700 bg-cover bg-center"
         style={{
-          backgroundImage: `url("${resolvedBgUrl}")`,
-          opacity: 0.45
+          backgroundImage: scene ?? `url("${resolvedBgUrl}")`,
+          opacity: focusActive ? 0.16 : scene ? 0.85 : 0.45
         }}
       />
 
       {/* 2. Directional Accent Lighting & Backlight */}
       <div
         className="absolute inset-0 pointer-events-none transition-all duration-700"
-        style={{ backgroundImage: spotlightGradient, opacity: 0.65 }}
+        style={{ backgroundImage: spotlightGradient, opacity: focusActive ? 0.2 : 0.65 }}
       />
 
       {/* 3. Left-Side Readability Gradient (protects search bar & quick links) */}

@@ -187,6 +187,7 @@ export const DEFAULT_STORAGE_DATA: AppStorageSchema = {
       'github-trending',
       'space',
       'latest-news',
+      'world-news', 'startup-funding',
       'science',
       'cricket'
     ]

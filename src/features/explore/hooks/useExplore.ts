@@ -1,10 +1,10 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import type { ExploreStory, ExplorePreferences } from '../types/explore';
 import { getExploreService } from '../services/exploreService';
 import { DEFAULT_ENABLED_CATEGORIES, EXPLORE_CATEGORIES } from '../constants/categories';
 import { getStorageService } from '../../../core/storage/storageService';
 
-export function useExplore() {
+export function useExplore(isOpen = true) {
   const [activeTab, setActiveTab] = useState<string>('for-you');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [preferences, setPreferences] = useState<ExplorePreferences>({
@@ -51,14 +51,12 @@ export function useExplore() {
   }, [storageService]);
 
   // 2. Fetch live feed based on active tab, search query, and current preferences
+  const sequence = useRef(0);
   const refreshFeed = useCallback(
     async (forceFresh = false) => {
+      const request = ++sequence.current;
       setIsLoading(true);
       setError(null);
-
-      if (forceFresh) {
-        exploreService.invalidateCache();
-      }
 
       try {
         const { featured, stories: list, isCached: wasCached } = await exploreService.getFeed(
@@ -67,23 +65,29 @@ export function useExplore() {
           searchQuery,
           forceFresh
         );
+        if (request !== sequence.current) return;
         setFeaturedStory(featured);
         setStories(list);
         setIsCached(Boolean(wasCached));
       } catch (err: unknown) {
+        if (request !== sequence.current) return;
+        setFeaturedStory(null);
+        setStories([]);
         console.warn('Failed to fetch real-time explore feed:', err);
         const msg = err instanceof Error ? err.message : 'Unable to connect to live external sources.';
         setError(msg);
       } finally {
-        setIsLoading(false);
+        if (request === sequence.current) setIsLoading(false);
       }
     },
     [activeTab, preferences, searchQuery, exploreService]
   );
 
   useEffect(() => {
+    if (!isOpen) return;
     void refreshFeed(false);
-  }, [refreshFeed]);
+    return () => { sequence.current++; };
+  }, [refreshFeed, isOpen]);
 
   // 3. Save updated categories to storage
   const updateEnabledCategories = useCallback(

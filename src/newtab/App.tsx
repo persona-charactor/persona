@@ -191,6 +191,8 @@ export function App() {
     >
       {/* Character-Specific Environmental Backdrop & Atmosphere */}
       <CharacterEnvironmentBackground
+        focusActive={focusSessionHook.status === "running"}
+        wallpaper={preferences.appearance.wallpaper}
         persona={currentPersona}
         activePortrayalId={activePortrayalId}
       />

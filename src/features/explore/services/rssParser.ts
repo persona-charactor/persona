@@ -79,7 +79,7 @@ export function parseRssOrAtom(xmlText: string): RawFeedItem[] {
     // 4. Publication Date
     const dateMatch =
       block.match(/<(?:pubDate|published|updated|dc:date)>([\s\S]*?)<\/(?:pubDate|published|updated|dc:date)>/i);
-    let pubDateIso = new Date().toISOString();
+    let pubDateIso = '';
     if (dateMatch && dateMatch[1]) {
       const parsed = Date.parse(dateMatch[1].trim());
       if (!isNaN(parsed)) {

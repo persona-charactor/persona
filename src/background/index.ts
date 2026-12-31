@@ -1,3 +1,4 @@
+import { FOCUS_EXPIRY, reconcileExpiry } from './focusExpiry';
 import type { FocusSession, FocusSettings } from '../core/types/focus';
 import { APP_STORAGE_KEY } from '../core/constants/defaults';
 import { isDomainBlocked, isFocusBlockingActive } from '../features/focus/utils/domainMatcher';
@@ -8,29 +9,29 @@ let cachedSession: FocusSession | null = null;
 let cachedSettings: FocusSettings | null = null;
 let isCacheInitialized = false;
 
-/**
- * Synchronize local cache from Chrome storage and apply declarative blocking rules
- */
-export async function syncBackgroundState(): Promise<void> {
-  if (typeof chrome === 'undefined' || !chrome.storage?.local) return;
-
-  return new Promise<void>((resolve) => {
-    chrome.storage.local.get(APP_STORAGE_KEY, async (result) => {
-      if (result && result[APP_STORAGE_KEY]) {
-        const state = result[APP_STORAGE_KEY];
-        cachedSession = state.focusSession ?? null;
-        cachedSettings = state.focusSettings ?? null;
-      } else {
-        cachedSession = null;
-        cachedSettings = null;
+// Serialize events so a delayed update cannot reinstate rules after expiry.
+let pending = Promise.resolve();
+export function syncBackgroundState(): Promise<void> {
+  pending = pending.then(async () => {
+    if (typeof chrome === 'undefined' || !chrome.storage?.local) return;
+    const result = await chrome.storage.local.get(APP_STORAGE_KEY);
+    const state = result[APP_STORAGE_KEY];
+    cachedSession = state?.focusSession ?? null;
+    cachedSettings = state?.focusSettings ?? null;
+    isCacheInitialized = true;
+    if (chrome.alarms) {
+      try {
+        await reconcileExpiry(cachedSession, chrome.alarms);
+      } catch (error) {
+        console.error('[Persona] Focus alarm unavailable', error);
       }
-      isCacheInitialized = true;
-
-      // Synchronize Chrome declarativeNetRequest rules with the active session state
-      await syncDeclarativeRules(cachedSession, cachedSettings);
-      resolve();
-    });
+    }
+    await syncDeclarativeRules(cachedSession, cachedSettings);
+  }).catch(error => {
+    isCacheInitialized = false;
+    console.error('[Persona] Focus synchronization failed', error);
   });
+  return pending;
 }
 
 /**
@@ -73,7 +74,6 @@ export async function handleNavigation(
       const domain = parsed.hostname.replace(/^www\./, '');
       chrome.storage.local.set({
         lastBlockedAttempt: {
-          url: targetUrl,
           domain,
           timestamp: Date.now()
         }
@@ -95,6 +95,10 @@ export async function handleNavigation(
 
 // Initialize background listeners in Chrome Extension environment
 if (typeof chrome !== 'undefined' && chrome.runtime) {
+  chrome.alarms?.onAlarm.addListener(alarm => {
+    if (alarm.name === FOCUS_EXPIRY) void syncBackgroundState();
+  });
+
   // 1. Initial sync and declarative rule setup
   syncBackgroundState();
 

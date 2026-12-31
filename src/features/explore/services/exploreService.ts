@@ -33,36 +33,17 @@ export class ExploreService {
     let collectedStories: ExploreStory[] = [];
     let hasFailure = false;
 
-    if (tabId === 'for-you') {
-      // "For You" strictly surfaces stories belonging to the user's enabled personalized categories
-      const categoriesToFetch = userPreferences.enabledCategories.length > 0
-        ? userPreferences.enabledCategories
-        : DEFAULT_ENABLED_CATEGORIES;
-
-      // Limit concurrent fetch to avoid browser request limits
-      const selectedCats = categoriesToFetch.slice(0, 6);
-      const results = await Promise.allSettled(
-        selectedCats.map((catId) => this.provider.getCategoryStories(catId, forceFresh))
-      );
-
-      for (const res of results) {
-        if (res.status === 'fulfilled') {
-          collectedStories.push(...res.value);
-        } else {
-          hasFailure = true;
-        }
-      }
-    } else if (tabId === 'all') {
-      const defaultCats = DEFAULT_ENABLED_CATEGORIES.slice(0, 6);
-      const results = await Promise.allSettled(
-        defaultCats.map((catId) => this.provider.getCategoryStories(catId, forceFresh))
-      );
-
-      for (const res of results) {
-        if (res.status === 'fulfilled') {
-          collectedStories.push(...res.value);
-        } else {
-          hasFailure = true;
+    if (tabId === 'for-you' || tabId === 'all') {
+      const categories = tabId === 'for-you' && userPreferences.enabledCategories.length
+        ? userPreferences.enabledCategories : DEFAULT_ENABLED_CATEGORIES;
+      const unique = [...new Set(categories)];
+      for (let start = 0; start < unique.length; start += 6) {
+        const results = await Promise.allSettled(
+          unique.slice(start, start + 6).map(id => this.provider.getCategoryStories(id, forceFresh))
+        );
+        for (const result of results) {
+          if (result.status === 'fulfilled') collectedStories.push(...result.value);
+          else hasFailure = true;
         }
       }
     } else {
@@ -81,6 +62,10 @@ export class ExploreService {
 
     // 1. Deduplicate and sort newest first
     let filtered = deduplicateAndSortStories(collectedStories);
+
+    if (tabId === 'github-trending') {
+      filtered.sort((a, b) => (b.metrics?.stars ?? 0) - (a.metrics?.stars ?? 0));
+    }
 
     // 2. Search Query Filter (applies across title, summary, source, category, tags)
     const query = searchQuery.trim().toLowerCase();

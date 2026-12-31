@@ -233,7 +233,7 @@ describe('Phase 13: Focus Mode Website Distraction Blocking', () => {
       expect(rules[2]!.id).toBe(FOCUS_RULE_BASE_ID + 2);
 
       // Verify Rule 1 (YouTube)
-      expect(rules[0]!.condition.urlFilter).toBe('||youtube.com');
+      expect(rules[0]!.condition.urlFilter).toBe('||youtube.com^');
       expect(rules[0]!.action.type).toBe('redirect');
       expect(rules[0]!.action.redirect?.extensionPath).toBe('/blocked.html');
       expect(rules[0]!.condition.resourceTypes).toContain('main_frame');
@@ -243,7 +243,7 @@ describe('Phase 13: Focus Mode Website Distraction Blocking', () => {
       const rules = buildDeclarativeRules(['  Instagram.Com  ']);
 
       expect(rules).toHaveLength(1);
-      expect(rules[0]!.condition.urlFilter).toBe('||instagram.com');
+      expect(rules[0]!.condition.urlFilter).toBe('||instagram.com^');
     });
   });
 });

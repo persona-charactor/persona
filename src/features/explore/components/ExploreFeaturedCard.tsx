@@ -29,7 +29,7 @@ export const ExploreFeaturedCard: React.FC<ExploreFeaturedCardProps> = ({ story 
               <div className="absolute inset-0 bg-white/5 animate-pulse" />
             )}
             <img
-              src={story.imageUrl}
+              referrerPolicy="no-referrer" src={story.imageUrl}
               alt={story.title}
               loading="lazy"
               onLoad={() => setImageLoaded(true)}
@@ -116,7 +116,7 @@ export const ExploreFeaturedCard: React.FC<ExploreFeaturedCardProps> = ({ story 
             <div className="flex items-center gap-2">
               <span className="font-semibold text-[var(--text-primary)]">{story.source}</span>
               <span className="opacity-40">•</span>
-              <span>{story.publishedRelative}</span>
+              <span title={story.publishedAt ? new Date(story.publishedAt).toLocaleString() : undefined}>{story.publishedRelative}</span>
               <span className="opacity-40">•</span>
               <span className="flex items-center gap-1">
                 <Clock className="w-3 h-3 opacity-60" />

@@ -64,8 +64,8 @@ describe('Explore Subsystem & Real-Time Content Pipeline', () => {
       expect(domainIds.length).toBe(5);
     });
 
-    it('should register 22 distinct categories with required properties', () => {
-      expect(EXPLORE_CATEGORIES.length).toBe(22);
+    it('should register 23 distinct categories with required properties', () => {
+      expect(EXPLORE_CATEGORIES.length).toBe(23);
       const ids = new Set();
       for (const cat of EXPLORE_CATEGORIES) {
         expect(cat.id).toBeDefined();
