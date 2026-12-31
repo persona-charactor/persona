@@ -20,7 +20,7 @@ A free Chrome extension for choosing a daily mission, protecting focus time and 
 
 ## Try it in one minute
 
-Open a new tab. Press **P** to choose a persona, **M** to set a mission and **F** to start a ten-minute sprint. The background dims while the timer runs. Pause or finish to bring the scene back. Press **E** when you are ready to explore.
+Open a new tab. Press **P** to choose a persona, **M** to set a mission and **F** to start a ten-minute sprint. The background dims while the timer runs. Pause or finish to bring the scene back. Pausing keeps site blocking active until you resume and finish or end the session. Press **E** when you are ready to explore.
 
 | Shortcut | What opens | What to try |
 |---|---|---|

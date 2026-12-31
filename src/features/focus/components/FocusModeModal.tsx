@@ -408,6 +408,7 @@ export const FocusModeModal: React.FC<FocusModeModalProps> = ({
             >
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
               <span>Session Paused</span>
+              {blockingEnabled && blockedDomains.length > 0 && <span>· Site rules stay active</span>}
             </div>
 
             {/* Large Frozen Timer */}
