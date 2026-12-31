@@ -23,18 +23,22 @@ interface GitHubSearchResponse {
 }
 
 export async function fetchGitHubTrendingStories(): Promise<ExploreStory[]> {
-  const url = 'https://api.github.com/search/repositories?q=stars:>500&sort=updated&order=desc&per_page=15';
-  const data = await safeFetchJson<GitHubSearchResponse>(url, 8000, {
-    'User-Agent': 'PersonaNewTab-Explore/1.0'
+  const since = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+  const params = new URLSearchParams({
+    q: `created:>=${since} archived:false fork:false stars:>0`,
+    sort: 'stars', order: 'desc', per_page: '15'
   });
+  const data = await safeFetchJson<GitHubSearchResponse>(
+    'https://api.github.com/search/repositories?' + params, 8000
+  );
 
   if (!data || !Array.isArray(data.items)) {
     return [];
   }
 
   return data.items.map((repo) => {
-    const title = `${repo.full_name}: ${repo.description || 'Open source software'}`;
-    const summary = repo.description || `Trending on GitHub with ${repo.stargazers_count.toLocaleString()} stars.`;
+    const title = `${repo.full_name}: ${repo.description || 'Public repository'}`;
+    const summary = repo.description || `GitHub project with ${repo.stargazers_count.toLocaleString()} stars.`;
     return createNormalizedStory({
       id: `gh-${repo.id}`,
       categoryId: 'github-trending',

@@ -27,7 +27,8 @@ export function canonicalizeUrl(url: string): string {
 
 export function formatRelativeTime(isoOrTimestamp: string | number): string {
   const time = typeof isoOrTimestamp === 'number' ? isoOrTimestamp : Date.parse(isoOrTimestamp);
-  if (isNaN(time)) return 'Just now';
+  if (isNaN(time)) return 'Date unavailable';
+  if (time > Date.now() + 60000) return 'Scheduled';
 
   const elapsedMs = Math.max(0, Date.now() - time);
   const seconds = Math.floor(elapsedMs / 1000);
@@ -65,7 +66,11 @@ export function deduplicateAndSortStories(stories: ExploreStory[]): ExploreStory
     if (!story.sourceUrl || !story.title) continue;
 
     const canonicalUrl = canonicalizeUrl(story.sourceUrl);
-    const normalizedTitle = story.title.toLowerCase().replace(/[^a-z0-9]/g, '');
+    try {
+      const url = new URL(canonicalUrl);
+      if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) continue;
+    } catch { continue; }
+    const normalizedTitle = story.title.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '') || canonicalUrl;
 
     if (seenUrls.has(canonicalUrl) || seenTitles.has(normalizedTitle)) {
       continue;
@@ -110,7 +115,7 @@ export function createNormalizedStory(input: RawStoryInput): ExploreStory {
   const cleanTitle = normalizeStoryTitle(input.title);
   const publishedAt = input.publishedAt && !isNaN(Date.parse(input.publishedAt))
     ? new Date(input.publishedAt).toISOString()
-    : new Date().toISOString();
+    : '';
 
   const id = input.id || `story-${input.categoryId}-${Math.abs(hashString(canonicalUrl))}`;
 

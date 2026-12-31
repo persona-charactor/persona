@@ -5,6 +5,7 @@ import { getAssetUrl } from '../../../core/utils/assetUrl';
 interface CharacterEnvironmentBackgroundProps {
   persona: PersonaDefinition;
   activePortrayalId?: string;
+  focusActive?: boolean;
 }
 
 
@@ -21,7 +22,7 @@ interface CharacterEnvironmentBackgroundProps {
  */
 export const CharacterEnvironmentBackground: React.FC<CharacterEnvironmentBackgroundProps> = ({ 
   persona, 
-  activePortrayalId 
+  activePortrayalId, focusActive = false
 }) => {
   const bgConfig = persona.backgroundConfig;
   const { colors } = persona.theme;
@@ -32,7 +33,7 @@ export const CharacterEnvironmentBackground: React.FC<CharacterEnvironmentBackgr
     portrayals.find((p) => p.id === persona.activePortrayalId) ||
     portrayals[0];
 
-  const atmosphereEffect = bgConfig?.atmosphereEffect ?? 'none';
+  const atmosphereEffect = focusActive ? "none" : bgConfig?.atmosphereEffect ?? 'none';
   const vignetteStrength = bgConfig?.vignetteStrength ?? 0.35;
   const bgAssetPath =
     activePortrayal?.backgroundImage ||
@@ -71,14 +72,14 @@ export const CharacterEnvironmentBackground: React.FC<CharacterEnvironmentBackgr
         className="absolute inset-0 transition-opacity duration-700 bg-cover bg-center"
         style={{
           backgroundImage: `url("${resolvedBgUrl}")`,
-          opacity: 0.45
+          opacity: focusActive ? 0.16 : 0.45
         }}
       />
 
       {/* 2. Directional Accent Lighting & Backlight */}
       <div
         className="absolute inset-0 pointer-events-none transition-all duration-700"
-        style={{ backgroundImage: spotlightGradient, opacity: 0.65 }}
+        style={{ backgroundImage: spotlightGradient, opacity: focusActive ? 0.2 : 0.65 }}
       />
 
       {/* 3. Left-Side Readability Gradient (protects search bar & quick links) */}

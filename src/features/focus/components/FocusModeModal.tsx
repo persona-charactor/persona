@@ -135,12 +135,13 @@ export const FocusModeModal: React.FC<FocusModeModalProps> = ({
               <label className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] text-left">
                 Duration
               </label>
-              <div className="grid grid-cols-4 gap-2 w-full">
-                {([25, 45, 60] as const).map((mins) => (
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 w-full">
+                {([10, 25, 45, 60] as const).map((mins) => (
                   <button
                     key={mins}
                     type="button"
                     onClick={() => setSelectedPreset(mins)}
+                    aria-pressed={selectedPreset === mins}
                     className={`py-2 px-3 rounded-xl font-mono text-xs font-semibold transition-all border cursor-pointer ${
                       selectedPreset === mins
                         ? 'border-[var(--accent)] text-[var(--text-primary)] shadow-sm'

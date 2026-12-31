@@ -10,6 +10,11 @@ interface RssFeedConfig {
 }
 
 export const RSS_CATEGORY_MAP: Record<string, RssFeedConfig> = {
+  'startup-funding': {
+    url: 'https://techcrunch.com/category/startups/feed/',
+    source: 'TechCrunch',
+    domain: 'technology'
+  },
   'latest-news': {
     url: 'https://feeds.bbci.co.uk/news/rss.xml',
     source: 'BBC News',
@@ -82,6 +87,26 @@ export const RSS_CATEGORY_MAP: Record<string, RssFeedConfig> = {
   }
 };
 
+const publisherHosts: Record<string, string[]> = {
+  'latest-news': ['bbc.com', 'bbc.co.uk'],
+  'world-news': ['bbc.com', 'bbc.co.uk'],
+  'startup-funding': ['techcrunch.com']
+};
+
+export function publisherMatches(category: string, link: string): boolean {
+  const hosts = publisherHosts[category];
+  if (!hosts) return false;
+  try {
+    const url = new URL(link);
+    return url.protocol === 'https:' && !url.username && !url.password && !url.port &&
+      hosts.some(h => url.hostname === h || url.hostname.endsWith('.' + h));
+  } catch { return false; }
+}
+
+export function fundingHeadline(title: string): boolean {
+  return /\b(?:funding|fundraising|pre-seed|seed round|series [a-z]\b|raises?|raised|valuation|financing round)\b/i.test(title);
+}
+
 export async function fetchRssCategoryStories(categoryId: string): Promise<ExploreStory[]> {
   const config = RSS_CATEGORY_MAP[categoryId];
   if (!config) {
@@ -91,9 +116,11 @@ export async function fetchRssCategoryStories(categoryId: string): Promise<Explo
   const xmlText = await safeFetchText(config.url, 8000);
   const items = parseRssOrAtom(xmlText);
 
-  return items.slice(0, 15).map((item, index) => {
+  return items.filter(item =>
+    (!publisherHosts[categoryId] || publisherMatches(categoryId, item.link)) &&
+    (categoryId !== 'startup-funding' || fundingHeadline(item.title))
+  ).slice(0, 15).map(item => {
     return createNormalizedStory({
-      id: `rss-${categoryId}-${index}`,
       categoryId,
       domain: config.domain,
       title: item.title,

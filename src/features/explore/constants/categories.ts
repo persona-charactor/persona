@@ -18,9 +18,10 @@ export const EXPLORE_CATEGORIES: ExploreCategory[] = [
   // --- TECHNOLOGY ---
   { id: 'technology', name: 'Technology', domain: 'technology', description: 'Computing, consumer tech, gadgets & breakthroughs' },
   { id: 'ai', name: 'AI', domain: 'technology', description: 'Artificial Intelligence, machine learning & neural models' },
-  { id: 'github-trending', name: 'GitHub Trending', domain: 'technology', description: 'Trending open-source projects and developer tools' },
+  { id: 'github-trending', name: 'GitHub Rising', domain: 'technology', description: 'Most starred public repositories created in the last 30 days' },
   { id: 'programming', name: 'Programming', domain: 'technology', description: 'Languages, architecture, frameworks & engineering practices' },
   { id: 'startups', name: 'Startups', domain: 'technology', description: 'Venture, founder journeys, product launches & market shifts' },
+  { id: 'startup-funding', name: 'Startup Funding', domain: 'technology', description: 'Rounds and fundraising reported by TechCrunch' },
 
   // --- NEWS ---
   { id: 'latest-news', name: 'Latest News', domain: 'news', description: 'Top headlines and breaking stories globally' },
@@ -54,6 +55,7 @@ export const DEFAULT_ENABLED_CATEGORIES: string[] = [
   'github-trending',
   'space',
   'latest-news',
+      'world-news', 'startup-funding',
   'science',
   'cricket'
 ];
