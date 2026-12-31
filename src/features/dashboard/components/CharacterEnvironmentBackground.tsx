@@ -5,7 +5,7 @@ import { getAssetUrl } from '../../../core/utils/assetUrl';
 import type { AppearancePreferences } from '../../../core/types/preferences';
 
 const scenery = {
-  aurora: 'radial-gradient(ellipse at 30% 0%, #38eac4, transparent 54%), radial-gradient(ellipse at 80% 40%, #8654ea, transparent 60%), #07152f',
+  aurora: 'radial-gradient(ellipse at 30% 0%, #38eac4, transparent 54%), radial-gradient(ellipse at 80% 40%, #8654ea, transparent 60%), linear-gradient(#07152f, #07152f)',
   sunset: 'radial-gradient(ellipse at 54% 69%, #ffcf85, transparent 22%), linear-gradient(170deg, #191342, #bd426b 48%, #ff865c 68%, #211535 71%)',
   midnight: 'radial-gradient(ellipse at 60% 15%, #446da6, transparent 53%), linear-gradient(155deg, #081229, #111d3c 53%, #040714)'
 };
