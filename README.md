@@ -56,7 +56,7 @@ Open **Explore → Customize** to enable categories on an existing installation.
 | Feed | What you see |
 |---|---|
 | Latest News and World | BBC headlines with HTTPS publisher-domain checks and links to the original reporting |
-| Startup Funding | TechCrunch startup headlines filtered for financing terms. Coverage is selective and may include related news |
+| Startup Funding | TechCrunch Funding headlines filtered for financing terms. Coverage is selective and may include related news |
 | GitHub Rising | Public repositories created in the past 30 days, ordered by total stars. This is a discovery ranking independent of GitHub Trending |
 | For You | Stories from enabled topics, deduplicated across feeds and ordered by publication date |
 
