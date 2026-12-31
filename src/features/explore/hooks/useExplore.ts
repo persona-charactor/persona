@@ -4,7 +4,7 @@ import { getExploreService } from '../services/exploreService';
 import { DEFAULT_ENABLED_CATEGORIES, EXPLORE_CATEGORIES } from '../constants/categories';
 import { getStorageService } from '../../../core/storage/storageService';
 
-export function useExplore() {
+export function useExplore(isOpen = true) {
   const [activeTab, setActiveTab] = useState<string>('for-you');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [preferences, setPreferences] = useState<ExplorePreferences>({
@@ -84,9 +84,10 @@ export function useExplore() {
   );
 
   useEffect(() => {
+    if (!isOpen) return;
     void refreshFeed(false);
     return () => { sequence.current++; };
-  }, [refreshFeed]);
+  }, [refreshFeed, isOpen]);
 
   // 3. Save updated categories to storage
   const updateEnabledCategories = useCallback(

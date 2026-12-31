@@ -42,7 +42,7 @@ export const ExplorePanel: React.FC<ExplorePanelProps> = ({
     setIsCustomizing,
     refreshFeed,
     activeTabsList
-  } = useExplore();
+  } = useExplore(isOpen);
 
   if (!isOpen) return null;
 

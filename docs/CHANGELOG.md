@@ -525,3 +525,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Add a ten-minute preset, dim focus backgrounds and three offline gradient wallpapers.
 - Add contributor and privacy policies, code licensing, regression coverage and CI. Manual unpacked extension testing and release rights review remain pending.
 - Use a Chrome alarm to reconcile focus rules when the dashboard is closed. Record the blocked hostname without a full URL on new attempts.
+- Defer feed requests until Explore opens. Upgrade Vitest and refresh locked dependencies. CI now checks high and critical npm advisories.
