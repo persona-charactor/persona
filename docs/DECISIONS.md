@@ -355,3 +355,7 @@
 
 
 
+
+## Discovery and focus · 2026-12-31
+
+Keep the github-trending storage key for compatibility while labelling the ranking GitHub Rising. Publisher checks apply only to the configured BBC and funding link domains. No claim verification. Funding uses headline matching. Preserve existing selections and leave wallpaper optional for old profiles. Running focus temporarily reduces visual intensity. Original software uses MIT with separate content review in NOTICE.md.

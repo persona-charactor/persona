@@ -88,6 +88,16 @@ export const ExplorePanel: React.FC<ExplorePanelProps> = ({
             onOpenCustomize={() => setIsCustomizing(true)}
           />
 
+          {['world-news', 'latest-news', 'startup-funding', 'github-trending'].includes(activeTab) && (
+            <p className="px-4 py-2 text-xs text-[var(--text-secondary)]">
+              {activeTab === 'github-trending'
+                ? 'GitHub Rising · New public repositories from the last 30 days, ranked by total stars.'
+                : activeTab === 'startup-funding'
+                  ? 'TechCrunch · Funding headlines from the startup feed. Open the article for round details.'
+                  : 'BBC · Publisher domain checked. Read the original report for context and corrections.'}
+            </p>
+          )}
+
           {/* Cached / Offline Notification Banner */}
           {isCached && !isLoading && (
             <div className="px-4 sm:px-6 py-2 bg-amber-500/10 border-b border-amber-500/20 flex items-center justify-between text-[11px] font-mono text-amber-300/90">
@@ -206,7 +216,7 @@ export const ExplorePanel: React.FC<ExplorePanelProps> = ({
                   <section className="space-y-3">
                     <div className="flex items-center justify-between">
                       <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-[var(--text-secondary)]">
-                        {searchQuery ? `Search Results (${stories.length})` : 'Latest Stories'}
+                        {searchQuery ? `Search Results (${stories.length})` : activeTab === 'github-trending' ? 'More projects' : 'Latest Stories'}
                       </h4>
                       <span className="text-[10px] font-mono text-[var(--text-muted)]">
                         Real-time telemetry

@@ -11,6 +11,7 @@ export type RetroIntensity = 'off' | 'subtle' | 'immersive';
 export type MotionMode = 'system' | 'reduced' | 'normal' | 'expressive';
 
 export interface AppearancePreferences {
+  wallpaper?: "persona" | "aurora" | "sunset" | "midnight";
   themeMode: ThemeModeOption;
   environmentIntensity: EnvironmentIntensity;
   surfaceOpacity: SurfaceOpacity;

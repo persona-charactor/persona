@@ -518,3 +518,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 - Isolated Git repository setup and persistent project memory suite.
+
+## Unreleased · Discovery and focus
+
+- Add Startup Funding, publisher checks for BBC and TechCrunch, undated story labels and GitHub Rising. Load preferences beyond six categories in bounded batches and ignore superseded responses.
+- Add a ten-minute preset, dim focus backgrounds and three offline gradient wallpapers.
+- Add contributor and privacy policies, code licensing, regression coverage and CI. Manual unpacked extension testing and release rights review remain pending.
