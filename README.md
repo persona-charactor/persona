@@ -6,7 +6,7 @@
 
 A free Chrome extension for choosing a daily mission, protecting focus time and catching up with the world between sessions.
 
-[![Persona CI](https://github.com/persona-charactor/persona/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/persona-charactor/persona/actions/workflows/ci.yml)
+
 [![MIT code](https://img.shields.io/badge/code-MIT-87dfbb)](LICENSE)
 ![Chrome Manifest V3](https://img.shields.io/badge/Chrome-Manifest_V3-8caaff)
 
